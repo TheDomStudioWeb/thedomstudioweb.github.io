@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0A0A0A">
+<title>DOMino Escáner · Fotos, archivos y DNI en un solo PDF</title>
+<meta name="description" content="Escaneá documentos con el celular, sumá fotos, PDFs y el DNI frente y dorso, y armá un solo PDF. Gratis, sin subir nada a internet.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icono-192.png">
+<link rel="apple-touch-icon" href="icono-192.png">
+<script src="libs/pdf-lib.min.js"></script>
+<style>
+@font-face{font-family:'Cinzel';font-weight:700;font-display:swap;src:url(fonts/cinzel-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:'Montserrat';font-weight:500;font-display:swap;src:url(fonts/montserrat-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'Montserrat';font-weight:700;font-display:swap;src:url(fonts/montserrat-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:'Montserrat';font-weight:800;font-display:swap;src:url(fonts/montserrat-latin-800-normal.woff2) format('woff2')}
+:root{--noir:#0A0A0A;--panel:#16181C;--crema:#F4F1EA;--oro:#D4AF37;--oro2:#E8C766;--gris:#A7A39A;--linea:#2A2C31;--verde:#4CC38A;--font:'Montserrat',system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--noir);color:var(--crema);font:500 16px/1.5 var(--font);min-height:100vh}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--oro2);outline-offset:2px}
+.wrap{max-width:640px;margin:0 auto;padding:0 16px 40px}
+header{padding:26px 0 6px;display:flex;gap:14px;align-items:center}
+header img{width:54px;height:54px;border-radius:4px;border:1px solid var(--linea)}
+header h1{font:700 26px/1.1 'Cinzel',serif;color:var(--oro)}
+header p{font-size:13px;color:var(--gris)}
+.card{background:var(--panel);border:1px solid var(--linea);padding:16px;margin-top:16px}
+.card h2{font:700 17px/1.2 'Cinzel',serif;color:var(--oro);margin-bottom:12px;display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.card h2 small{font:700 12px var(--font);color:var(--gris)}
+label.campo{display:block;font-size:13px;font-weight:700;color:var(--gris);margin-bottom:6px}
+input[type=text]{width:100%;height:48px;border-radius:4px;border:1.5px solid var(--linea);background:var(--noir);color:var(--crema);padding:0 14px;font-size:16px}
+input[type=text]:focus{border-color:var(--oro);outline:none}
+.captura{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.cap{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:118px;padding:14px 8px;border:1.5px dashed #4a4436;background:#121315;font-weight:800;font-size:15px;cursor:pointer;text-align:center}
+.cap svg{width:32px;height:32px;stroke:var(--oro);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.cap small{font-weight:500;font-size:12px;color:var(--gris)}
+.cap:active{background:#1a1b1e}
+.seguir{display:flex;align-items:flex-start;gap:10px;margin-top:12px;font-size:14px;color:#dcd8cf}
+.seguir input{width:20px;height:20px;accent-color:var(--oro);flex:none;margin-top:2px}
+.consejo{margin-top:12px;font-size:13px;color:var(--gris);border-left:3px solid #6b4a28;padding:2px 0 2px 10px}
+.dni{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.slot{position:relative;aspect-ratio:85.6/54;border:1.5px dashed #4a4436;background:#121315 center/cover no-repeat;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;cursor:pointer;font-weight:800;font-size:14px;text-align:center;padding:6px}
+.slot svg{width:28px;height:28px;stroke:var(--oro);fill:none;stroke-width:1.6}
+.slot small{font-weight:500;font-size:11px;color:var(--gris)}
+.slot.listo{border:1.5px solid var(--verde)}.slot.listo>*{display:none}
+.slot .rehacer{display:none;position:absolute;right:6px;bottom:6px;background:rgba(10,10,10,.85);border:1px solid var(--linea);font-size:12px;font-weight:700;padding:4px 8px}
+.slot.listo .rehacer{display:block}
+.seg{display:flex;border:1px solid var(--linea);margin:14px 0 10px}
+.seg button{flex:1;min-height:40px;border:0;background:none;font-weight:700;font-size:13px;color:var(--gris);cursor:pointer}
+.seg button.on{background:var(--crema);color:var(--noir)}
+.hoja{display:block;width:100%;max-width:220px;margin:0 auto;background:#fff;aspect-ratio:210/297;box-shadow:0 10px 24px rgba(0,0,0,.5)}
+.fila{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+.btn{flex:1 1 140px;min-height:48px;border:0;border-radius:4px;background:var(--oro);color:var(--noir);font-weight:800;font-size:15px;cursor:pointer;padding:0 16px}
+.btn.sec{background:transparent;color:var(--crema);border:1.5px solid var(--oro)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.paginas{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:10px}
+.pg{position:relative;background:#121315;border:1px solid var(--linea);padding:6px}
+.pg .mini{aspect-ratio:210/297;background:#fff center/contain no-repeat;display:grid;place-items:center;color:#333;font-weight:800;font-size:13px;text-align:center}
+.pg .n{position:absolute;top:10px;left:10px;min-width:22px;height:22px;border-radius:11px;background:var(--oro);color:var(--noir);font-size:11px;font-weight:800;display:grid;place-items:center;padding:0 6px}
+.pg .tag{position:absolute;top:10px;right:10px;background:var(--noir);color:var(--oro2);font-size:10px;font-weight:800;padding:2px 6px}
+.pg .her{display:flex;justify-content:space-between;margin-top:6px}
+.pg .her button{width:30px;height:30px;border:0;background:#24262b;cursor:pointer;font-size:13px}
+.pg .her button.x{color:#ff8a80}
+.vacio{color:var(--gris);font-size:14px}
+.listo-pdf{display:none}.listo-pdf.ver{display:block}
+.privado{font-size:13px;color:var(--gris);margin-top:16px;text-align:center}
+.firma{text-align:center;font-size:12px;color:var(--gris);padding:28px 0 0;line-height:1.7}.firma a{color:var(--oro);text-decoration:none}
+.ds-toast-host{position:fixed;left:0;right:0;bottom:calc(24px + env(safe-area-inset-bottom,0px));z-index:9999;display:flex;flex-direction:column;align-items:center;gap:8px;pointer-events:none;padding:0 16px}
+.ds-toast{background:var(--crema);color:var(--noir);font-weight:800;font-size:14px;padding:12px 18px;border-radius:4px;box-shadow:0 10px 24px rgba(0,0,0,.5);max-width:92vw;text-align:center}
+.ds-toast.bad{background:#ffd9d4}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><img src="icono-192.png" alt=""><div><h1>DOMino Escáner</h1><p>Fotos, archivos y DNI en un solo PDF</p></div></header>
+
+<section class="card">
+  <label class="campo" for="nombre">Nombre del PDF</label>
+  <input type="text" id="nombre" placeholder="Ej: Papeles de Juan Pérez" autocomplete="off">
+  <div class="captura">
+    <label class="cap"><svg viewBox="0 0 24 24"><path d="M3 8a2 2 0 0 1 2-2h2l2-2h6l2 2h2a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><circle cx="12" cy="13" r="4"/></svg>Escanear<small>Abre la cámara</small>
+      <input type="file" id="in-cam" accept="image/*" capture="environment" hidden></label>
+    <label class="cap"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M12 18v-6M9 15h6"/></svg>Agregar archivos<small>Fotos o PDF</small>
+      <input type="file" id="in-files" accept="image/*,application/pdf" multiple hidden></label>
+  </div>
+  <label class="seguir"><input type="checkbox" id="seguir" checked><span>Volver a abrir la cámara después de cada hoja. Para terminar, cerrá la cámara sin sacar foto.</span></label>
+  <p class="consejo">Apoyá la hoja sobre algo oscuro y con buena luz: el escáner encuentra los bordes solo y endereza la página. Si no acierta, mové las esquinas con el dedo.</p>
+</section>
+
+<section class="card" id="sec-dni">
+  <h2>DNI en una hoja <small>frente y dorso</small></h2>
+  <div class="dni">
+    <div class="slot" data-lado="0" role="button" tabindex="0"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><circle cx="8" cy="12" r="2.5"/><path d="M13 10h5M13 14h3"/></svg>Frente<small>Tocá para sacar la foto</small><span class="rehacer">Rehacer</span></div>
+    <div class="slot" data-lado="1" role="button" tabindex="0"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M5 15h14M5 12h14M5 9h6"/></svg>Dorso<small>Tocá para sacar la foto</small><span class="rehacer">Rehacer</span></div>
+  </div>
+  <div class="fila" style="margin-top:10px"><button class="btn sec" id="dni-gal" type="button">Elegir de la galería</button></div>
+  <input type="file" id="dni-cam" accept="image/*" capture="environment" hidden>
+  <input type="file" id="dni-file" accept="image/*" hidden>
+  <div id="dni-out" hidden>
+    <div class="seg" id="seg-tam"><button data-v="grande" class="on" type="button">Ampliado</button><button data-v="real" type="button">Tamaño real</button></div>
+    <canvas id="hoja" class="hoja" width="420" height="594"></canvas>
+    <div class="fila"><button class="btn" id="dni-sumar" type="button">Sumar al PDF</button><button class="btn sec" id="dni-solo" type="button">Guardar solo el DNI</button></div>
+  </div>
+</section>
+
+<section class="card" id="sec-pag" hidden>
+  <h2>Páginas <small id="cuenta">0</small></h2>
+  <div class="paginas" id="paginas"></div>
+  <div class="fila"><button class="btn sec" id="vaciar" type="button">Vaciar</button><button class="btn" id="armar" type="button">Armar PDF</button></div>
+</section>
+
+<section class="card listo-pdf" id="listo">
+  <h2>PDF listo <small id="peso"></small></h2>
+  <p class="vacio" id="nombre-pdf"></p>
+  <div class="fila"><button class="btn" id="guardar" type="button">Guardar en el teléfono</button><button class="btn sec" id="compartir" type="button">Compartir</button></div>
+</section>
+
+<p class="privado">Todo se arma en tu teléfono: las fotos y los documentos no se suben a internet.</p>
+<div class="firma">Desarrollado por <a href="https://thedomstudioweb.github.io/" target="_blank" rel="noopener">The DOM Studio Web</a> · <a href="https://wa.me/542613431216" target="_blank" rel="noopener">WhatsApp 261-3431216</a> · <a href="mailto:thedomstudioweb@gmail.com">thedomstudioweb@gmail.com</a></div>
+</div>
+
+<script src="nucleo.js"></script>
+<script src="motor.js"></script>
+<script>
+(() => {
+'use strict';
+const $ = (id) => document.getElementById(id);
+const { PDFDocument } = PDFLib;
+const A4 = [595.28, 841.89];
+let items = []; // {tipo:'img'|'pdf'|'hoja', blob, url, paginas, nombre}
+let pdfFinal = null;
+
+/* ---------- páginas sueltas ---------- */
+async function agregarImagen(file, desdeCamara) {
+  const canvas = await Escaner.abrir(file, { titulo: `Página ${total() + 1}`, filtro: 'color',
+    alUsar: desdeCamara ? () => { if ($('seguir').checked) $('in-cam').click(); } : null });
+  if (!canvas) return;
+  const { blob } = await DS.comprimir(canvas, 2000, 0.82);
+  items.push({ tipo: 'img', blob, url: URL.createObjectURL(blob) }); pintar();
+}
+async function agregarPdf(file) {
+  try {
+    const doc = await PDFDocument.load(await file.arrayBuffer(), { ignoreEncryption: true });
+    items.push({ tipo: 'pdf', blob: file, nombre: file.name, paginas: doc.getPageCount() }); pintar();
+  } catch (e) { DS.toast(`No se pudo leer ${file.name}`, 'bad'); }
+}
+const total = () => items.reduce((s, it) => s + (it.tipo === 'pdf' ? it.paginas : 1), 0);
+try { if (localStorage.getItem('esc_seguir') === '0') $('seguir').checked = false; } catch (e) {}
+$('seguir').addEventListener('change', () => { try { localStorage.setItem('esc_seguir', $('seguir').checked ? '1' : '0'); } catch (e) {} });
+let cola = Promise.resolve();
+$('in-cam').addEventListener('change', (e) => { const f = [...e.target.files]; e.target.value = ''; cola = cola.then(async () => { for (const x of f) await agregarImagen(x, true); }); });
+$('in-files').addEventListener('change', async (e) => {
+  const f = [...e.target.files]; e.target.value = '';
+  for (const x of f) { if (x.type === 'application/pdf') await agregarPdf(x); else if (x.type.startsWith('image/')) await agregarImagen(x); }
+});
+
+function pintar() {
+  pdfFinal = null; $('listo').classList.remove('ver');
+  $('sec-pag').hidden = !items.length;
+  const t = total(); $('cuenta').textContent = `${t} ${t === 1 ? 'página' : 'páginas'}`;
+  let n = 1;
+  $('paginas').innerHTML = items.map((it, i) => {
+    const num = it.tipo === 'pdf' && it.paginas > 1 ? `${n}–${n + it.paginas - 1}` : n;
+    n += it.tipo === 'pdf' ? it.paginas : 1;
+    const mini = it.tipo === 'pdf' ? `<div class="mini">PDF<br><small style="font-weight:500">${it.paginas} pág.</small></div>` : `<div class="mini" style="background-image:url(${it.url})"></div>`;
+    return `<div class="pg"><span class="n">${num}</span>${it.tipo === 'hoja' ? '<span class="tag">DNI</span>' : ''}${mini}
+      <div class="her"><button data-a="izq" data-i="${i}" aria-label="Mover antes" ${i ? '' : 'disabled'}>◀</button><button class="x" data-a="del" data-i="${i}" aria-label="Quitar">✕</button><button data-a="der" data-i="${i}" aria-label="Mover después" ${i < items.length - 1 ? '' : 'disabled'}>▶</button></div></div>`;
+  }).join('');
+}
+$('paginas').addEventListener('click', (e) => {
+  const b = e.target.closest('button[data-a]'); if (!b) return;
+  const i = +b.dataset.i, a = b.dataset.a;
+  if (a === 'del') { const [x] = items.splice(i, 1); if (x.url) URL.revokeObjectURL(x.url); }
+  if (a === 'izq' && i > 0) [items[i - 1], items[i]] = [items[i], items[i - 1]];
+  if (a === 'der' && i < items.length - 1) [items[i + 1], items[i]] = [items[i], items[i + 1]];
+  pintar();
+});
+$('vaciar').addEventListener('click', () => { if (confirm('¿Quitar todas las páginas?')) { items.forEach(x => x.url && URL.revokeObjectURL(x.url)); items = []; pintar(); } });
+
+$('armar').addEventListener('click', async () => {
+  const b = $('armar'); b.disabled = true; b.textContent = 'Armando PDF…';
+  try {
+    const out = await PDFDocument.create();
+    for (const it of items) {
+      if (it.tipo === 'pdf') {
+        const src = await PDFDocument.load(await it.blob.arrayBuffer(), { ignoreEncryption: true });
+        (await out.copyPages(src, src.getPageIndices())).forEach(p => out.addPage(p));
+      } else {
+        const img = await out.embedJpg(await it.blob.arrayBuffer());
+        if (it.tipo === 'hoja') { const p = out.addPage(A4); p.drawImage(img, { x: 0, y: 0, width: A4[0], height: A4[1] }); continue; }
+        const [W, H] = img.width > img.height ? [A4[1], A4[0]] : A4;
+        const p = out.addPage([W, H]), m = 18, d = img.scaleToFit(W - m * 2, H - m * 2);
+        p.drawImage(img, { x: (W - d.width) / 2, y: (H - d.height) / 2, width: d.width, height: d.height });
+      }
+    }
+    out.setTitle($('nombre').value.trim() || 'Documentos'); out.setProducer('DOMino Escáner · The DOM Studio Web');
+    pdfFinal = new Blob([await out.save()], { type: 'application/pdf' });
+    pdfFinal.nombre = `${DS.slug($('nombre').value || 'Documentos')}_${DS.hoyISO()}.pdf`;
+    $('nombre-pdf').textContent = pdfFinal.nombre;
+    $('peso').textContent = (pdfFinal.size / 1048576).toFixed(1).replace('.', ',') + ' MB';
+    $('listo').classList.add('ver'); $('listo').scrollIntoView({ behavior: 'smooth' });
+  } catch (e) { console.error(e); DS.toast('No se pudo armar el PDF', 'bad'); }
+  finally { b.disabled = false; b.textContent = 'Armar PDF'; }
+});
+$('guardar').addEventListener('click', () => pdfFinal && DS.guardarArchivo(pdfFinal, pdfFinal.nombre).then(() => DS.toast('PDF guardado', 'ok')));
+$('compartir').addEventListener('click', () => pdfFinal && DS.compartirArchivo(pdfFinal, pdfFinal.nombre, $('nombre').value));
+
+/* ---------- DNI frente y dorso en una hoja ---------- */
+const lados = [null, null]; let objetivo = 0, tam = 'grande';
+const slots = [...document.querySelectorAll('.slot')];
+slots.forEach(s => { const ir = () => { objetivo = +s.dataset.lado; $('dni-cam').click(); }; s.addEventListener('click', ir); s.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); ir(); } }); });
+$('dni-gal').addEventListener('click', () => { objetivo = lados[0] ? (lados[1] ? 0 : 1) : 0; $('dni-file').click(); });
+async function cargarLado(file) {
+  let c = await Escaner.abrir(file, { titulo: objetivo ? 'Dorso del DNI' : 'Frente del DNI', filtro: 'color' });
+  if (!c) return;
+  if (c.height > c.width) { const r = document.createElement('canvas'); r.width = c.height; r.height = c.width; const g = r.getContext('2d'); g.translate(r.width / 2, r.height / 2); g.rotate(-Math.PI / 2); g.drawImage(c, -c.width / 2, -c.height / 2); c = r; }
+  lados[objetivo] = c; slots[objetivo].classList.add('listo'); slots[objetivo].style.backgroundImage = `url(${c.toDataURL('image/jpeg', .7)})`;
+  if (objetivo === 0 && !lados[1]) { objetivo = 1; DS.toast('Ahora el dorso', '', 1800); }
+  dibujarHoja();
+}
+['dni-cam', 'dni-file'].forEach(id => $(id).addEventListener('change', async (e) => { const f = e.target.files[0]; e.target.value = ''; if (f) await cargarLado(f); }));
+$('seg-tam').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; tam = b.dataset.v; $('seg-tam').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); dibujarHoja(); });
+function cajas() { const w = tam === 'real' ? 85.6 : 170, h = w * 54 / 85.6, x = (210 - w) / 2, gap = tam === 'real' ? 20 : 18, y0 = (297 - (h * 2 + gap)) / 2; return [{ x, y: y0, w, h }, { x, y: y0 + h + gap, w, h }]; }
+function hojaCanvas(ancho) {
+  const cv = document.createElement('canvas'); cv.width = ancho; cv.height = Math.round(ancho * 297 / 210);
+  const g = cv.getContext('2d'), k = cv.width / 210; g.fillStyle = '#fff'; g.fillRect(0, 0, cv.width, cv.height);
+  cajas().forEach((b, i) => { if (lados[i]) g.drawImage(lados[i], b.x * k, b.y * k, b.w * k, b.h * k); else { g.strokeStyle = '#bbb'; g.setLineDash([6, 6]); g.strokeRect(b.x * k, b.y * k, b.w * k, b.h * k); g.setLineDash([]); } });
+  return cv;
+}
+function dibujarHoja() { $('dni-out').hidden = !lados[0]; if (!lados[0]) return; const g = $('hoja').getContext('2d'); g.drawImage(hojaCanvas(420), 0, 0); }
+const faltaDorso = () => !lados[1] && !confirm('Falta el dorso. ¿Seguir solo con el frente?');
+function limpiarDni() { lados[0] = lados[1] = null; slots.forEach(s => { s.classList.remove('listo'); s.style.backgroundImage = ''; }); objetivo = 0; dibujarHoja(); }
+$('dni-sumar').addEventListener('click', async () => {
+  if (faltaDorso()) return;
+  const { blob } = await DS.comprimir(hojaCanvas(1654), 2400, 0.88);
+  items.push({ tipo: 'hoja', blob, url: URL.createObjectURL(blob) }); pintar(); limpiarDni();
+  DS.toast('DNI sumado al PDF', 'ok'); $('sec-pag').scrollIntoView({ behavior: 'smooth' });
+});
+$('dni-solo').addEventListener('click', async () => {
+  if (faltaDorso()) return;
+  const pdf = await PDFDocument.create(), { blob } = await DS.comprimir(hojaCanvas(1654), 2400, 0.88);
+  const img = await pdf.embedJpg(await blob.arrayBuffer()); pdf.addPage(A4).drawImage(img, { x: 0, y: 0, width: A4[0], height: A4[1] });
+  pdf.setTitle('DNI'); pdf.setProducer('DOMino Escáner · The DOM Studio Web');
+  await DS.guardarArchivo(new Blob([await pdf.save()], { type: 'application/pdf' }), `DNI_${DS.slug($('nombre').value || 'titular')}_${DS.hoyISO()}.pdf`); DS.toast('PDF guardado', 'ok');
+});
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+})();
+</script>
+</body>
+</html>
