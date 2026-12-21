@@ -1,0 +1,465 @@
+[
+ {
+  "id": "vital",
+  "nombre": "Vital",
+  "bajada": "Salud y ejercicio en familia",
+  "gondola": "apps",
+  "icono": "ciudad/iconos/vital.svg",
+  "url": "https://vital-familia.web.app",
+  "modelo": "pago",
+  "precio": "Plan familiar $10.000 por mes o $100.000 por año",
+  "descripcion": "Vital acompaña a toda la familia a moverse, ejercitarse y cuidarse. Cada uno sigue su propio plan según su estado y su rutina, y entre familiares solo se comparte la actividad: los datos de salud quedan privados.",
+  "incluye": [
+   "Rutinas por nivel para cada persona",
+   "Desafíos en familia",
+   "Pasos y actividad desde el reloj o el teléfono",
+   "Alimentación con opciones sin TACC, vegetariana y vegana"
+  ],
+  "tipo": "web"
+ },
+ {
+  "id": "tablon",
+  "nombre": "Tablón",
+  "bajada": "Fixture, prode y fútbol fantasía",
+  "gondola": "apps",
+  "icono": "ciudad/iconos/tablon.svg",
+  "url": "https://thedomstudioweb.github.io/Tablon/",
+  "modelo": "mixto",
+  "precio": "Gratis · Pro $4.900 por mes o $29.900 la temporada",
+  "descripcion": "El fútbol argentino 2027 en un solo lugar: Liga Profesional, Primera Nacional y Federal A, con tablas, promedios y copas. Gratis para seguir todo; con Tablón Pro juega el Fútbol de Fantasía de Primera.",
+  "incluye": [
+   "Fixture y tablas de las tres categorías",
+   "Prode entre amigos",
+   "Promedios y copas",
+   "Tablón Pro: Fútbol de Fantasía ($4.900 por mes o $29.900 la temporada, $19.900 de lanzamiento)"
+  ],
+  "tipo": "web"
+ },
+ {
+  "id": "galeria",
+  "nombre": "DOMino Galería",
+  "bajada": "Encuentre cualquier foto de su teléfono",
+  "gondola": "apps",
+  "icono": "ciudad/iconos/galeria.svg",
+  "url": "https://github.com/TheDomStudioWeb/domino-galeria/releases/latest",
+  "modelo": "gratis",
+  "precio": "Gratis",
+  "descripcion": "Indexa las fotos de su teléfono para buscarlas por palabras, marcar las importantes y liberar espacio borrando las repetidas. Todo queda en su teléfono.",
+  "incluye": [
+   "Búsqueda por palabras",
+   "Marcadas para lo importante",
+   "Limpieza de fotos repetidas"
+  ],
+  "aviso": "Por ahora solo para Android. Gratis.",
+  "tipo": "apk"
+ },
+ {
+  "id": "cinta",
+  "nombre": "Cinta Digital",
+  "bajada": "Mida terrenos y ambientes con el celular",
+  "gondola": "apps",
+  "icono": "ciudad/iconos/cinta.png",
+  "url": "https://thedomstudioweb.github.io/cinta-digital/",
+  "modelo": "gratis",
+  "precio": "Gratis",
+  "descripcion": "Mida el perímetro y los desniveles de un terreno caminando con el celular, y con Cinta Interior releve ambientes con la cámara.",
+  "incluye": [
+   "Perímetro y desniveles caminando",
+   "Mapa satelital y vista 3D",
+   "Cinta Interior para ambientes"
+  ],
+  "tipo": "web"
+ },
+ {
+  "id": "arriba",
+  "nombre": "Arriba",
+  "bajada": "Despertador con misiones",
+  "gondola": "apps",
+  "icono": "ciudad/iconos/arriba.svg",
+  "url": "https://github.com/TheDomStudioWeb/despertador-arriba/releases/latest",
+  "modelo": "gratis",
+  "precio": "Gratis",
+  "descripcion": "El despertador que no se apaga hasta que usted se levanta: cada mañana le toca una misión al azar y la alarma sigue sonando hasta que la cumple.",
+  "incluye": [
+   "Misiones al azar todos los días",
+   "Movimiento, fotos y acciones para despertarse de verdad",
+   "Sin publicidad"
+  ],
+  "aviso": "Por ahora solo para Android.",
+  "tipo": "apk"
+ },
+ {
+  "id": "ganancias",
+  "nombre": "DOMino Ganancias",
+  "bajada": "Precios y punto de equilibrio para su comercio",
+  "gondola": "herramientas",
+  "icono": "ciudad/iconos/ganancias.svg",
+  "url": "https://thedomstudioweb.github.io/precios/",
+  "modelo": "gratis",
+  "precio": "Gratis",
+  "descripcion": "Calcule a cuánto vender cada producto y cuánto necesita vender para cubrir sus gastos. Pensada para comercios con productos físicos: kioscos, almacenes, rotiserías, ropa.",
+  "incluye": [
+   "Precio de venta según costo y margen",
+   "Punto de equilibrio con costos fijos y variables",
+   "Opción para responsables inscriptos (IVA)"
+  ],
+  "aviso": "La versión gratis calcula todo. Stock, insumos y ganancia real sobre lo vendido van en una versión paga a medida: consúltenos.",
+  "tipo": "web"
+ },
+ {
+  "id": "servicios",
+  "nombre": "DOMino Ganancias por Servicio",
+  "bajada": "Cuánto cobrar por su trabajo",
+  "gondola": "herramientas",
+  "icono": "ciudad/iconos/servicios.svg",
+  "url": "https://thedomstudioweb.github.io/servicios/",
+  "modelo": "gratis",
+  "precio": "Gratis",
+  "descripcion": "Para quienes elaboran o prestan servicios: pastelería, viandas, mecánica, gas, electricidad, construcción. Sume materiales o ingredientes, su tiempo y sus costos, y obtenga el valor real de cada trabajo.",
+  "incluye": [
+   "Recetas y materiales con cantidades",
+   "Su tiempo y sus costos en el precio",
+   "Precio final sugerido"
+  ],
+  "aviso": "La versión gratis calcula todo. Stock, insumos y ganancia real sobre lo vendido van en una versión paga a medida: consúltenos.",
+  "tipo": "web"
+ },
+ {
+  "id": "vector",
+  "nombre": "DOMino Vector",
+  "bajada": "Pase su logo a SVG",
+  "gondola": "herramientas",
+  "icono": "ciudad/iconos/vector.png",
+  "url": "https://thedomstudioweb.github.io/domino-vector/",
+  "modelo": "gratis",
+  "precio": "Gratis",
+  "descripcion": "Convierta un logo en PNG o JPG a un archivo vectorial SVG, listo para imprenta, cartelería o su web.",
+  "incluye": [
+   "De PNG o JPG a SVG",
+   "Ajuste de colores y detalle",
+   "Descarga directa"
+  ],
+  "tipo": "web"
+ },
+ {
+  "id": "escaner",
+  "nombre": "DOMino Escáner",
+  "bajada": "Fotos, archivos y DNI en un solo PDF",
+  "gondola": "herramientas",
+  "icono": "ciudad/iconos/escaner.svg",
+  "url": "https://thedomstudioweb.github.io/escaner/",
+  "modelo": "gratis",
+  "precio": "Gratis",
+  "descripcion": "Escanee hojas con la cámara del celular y júntelas con fotos y PDFs en un solo archivo. Incluye el DNI en una hoja: saque el frente y el dorso, y súmelo al PDF o guárdelo aparte. Todo se arma en su teléfono.",
+  "incluye": [
+   "Escaneo con la cámara: encuentra los bordes y endereza la hoja",
+   "Fotos y PDF en un solo archivo",
+   "DNI frente y dorso en una hoja, para sumar al PDF",
+   "Nada se sube a internet"
+  ],
+  "tipo": "web"
+ },
+ {
+  "id": "ruta",
+  "nombre": "DOMino Ruta",
+  "bajada": "Navegación GPS en 3D con voz",
+  "gondola": "herramientas",
+  "icono": "ciudad/iconos/ruta.png",
+  "url": "https://thedomstudioweb.github.io/ruta/",
+  "modelo": "gratis",
+  "precio": "Gratis",
+  "descripcion": "Navegue con mapa en 3D, edificios y relieve de montaña, indicaciones por voz en castellano y aviso de radares. Busca direcciones como alguien del lugar. Liviana, sin publicidad y sin suscripciones.",
+  "incluye": [
+   "Mapa 3D con edificios y relieve",
+   "Indicaciones por voz",
+   "Aviso de radares",
+   "Funciona en Android y iPhone"
+  ],
+  "tipo": "web"
+ },
+ {
+  "id": "ensayo",
+  "nombre": "Ensayo de Voces",
+  "bajada": "Separe una canción para ensayar",
+  "gondola": "herramientas",
+  "icono": "ciudad/iconos/ensayo.svg",
+  "url": "https://github.com/TheDomStudioWeb/ensayo-de-voces-app/releases/latest",
+  "modelo": "gratis",
+  "precio": "Gratis",
+  "descripcion": "Cargue una canción y la app la separa en pistas: la música sola y las voces, y si quiere, la voz principal aparte de los coros o la voz femenina aparte de la masculina. Después prenda y apague cada pista, repita un tramo y siga la guía de notas. Todo se procesa dentro del teléfono: no se sube nada a internet.",
+  "incluye": [
+   "Música sola, voces, principal y coros",
+   "Voz femenina y masculina para dúos",
+   "Repetir un tramo (A y B) y guía de notas",
+   "Mandar el ensayo por WhatsApp a otro teléfono"
+  ],
+  "aviso": "Cómo funciona hoy: solo Android y en teléfonos potentes. Separar lleva unos minutos por canción (la de voz femenina y masculina puede pasar la media hora) y sigue en segundo plano. La primera vez descarga el motor (desde 65 MB), así que conviene Wi-Fi. No separa dos voces del mismo tipo que cantan a la vez.",
+  "tipo": "apk"
+ },
+ {
+  "id": "bici",
+  "nombre": "Bicisendas Mendoza",
+  "bajada": "Trayectos seguros en bicicleta",
+  "gondola": "herramientas",
+  "icono": "ciudad/iconos/bici.png",
+  "url": "https://thedomstudioweb.github.io/bici/",
+  "modelo": "gratis",
+  "precio": "Gratis",
+  "descripcion": "Arme su recorrido en bici por Mendoza priorizando bicisendas. Si falta alguna, avísenos desde la app y la sumamos.",
+  "incluye": [
+   "Mapa de bicisendas de Mendoza",
+   "Recorridos que priorizan las bicisendas",
+   "Aportes de los usuarios"
+  ],
+  "tipo": "web"
+ },
+ {
+  "id": "profesional",
+  "nombre": "DOMino Profesional",
+  "bajada": "Estudios profesionales",
+  "gondola": "centros",
+  "icono": "ciudad/iconos/profesional.svg",
+  "url": "https://thedomstudioweb.github.io/domino-profesional/login.html?demo",
+  "modelo": "centro",
+  "precio": "Precio según su negocio",
+  "descripcion": "Gestión documental, vencimientos y portal del cliente para estudios contables, jurídicos, escribanías, arquitectura y más.",
+  "incluye": [
+   "Papeles y vencimientos ordenados",
+   "Portal del cliente",
+   "Equipo con niveles y permisos"
+  ],
+  "tipo": "web"
+ },
+ {
+  "id": "veterinaria",
+  "nombre": "DOMino Veterinaria",
+  "bajada": "Veterinarias",
+  "gondola": "centros",
+  "icono": "ciudad/iconos/veterinaria.svg",
+  "url": "https://thedomstudioweb.github.io/domino-veterinaria/login.html?demo",
+  "modelo": "centro",
+  "precio": "Precio según su negocio",
+  "descripcion": "Ficha de cada mascota con su dueño, turnos y recordatorios.",
+  "incluye": [
+   "Ficha de mascotas y dueños",
+   "Turnos y recordatorios",
+   "Historia clínica",
+   "Turnos online con confirmación (DOMino Turnos)"
+  ],
+  "tipo": "web"
+ },
+ {
+  "id": "bienestar",
+  "nombre": "DOMino Bienestar",
+  "bajada": "Gimnasios, peluquerías y estética",
+  "gondola": "centros",
+  "icono": "ciudad/iconos/bienestar.svg",
+  "url": "https://thedomstudioweb.github.io/domino-bienestar/login.html?demo",
+  "modelo": "centro",
+  "precio": "Precio según su negocio",
+  "descripcion": "Clases con cupos, turnos por puesto, cuotas y aptos médicos para centros de bienestar.",
+  "incluye": [
+   "Clases con cupos y salones",
+   "Turnos por silla, camilla o cabina",
+   "Cuotas y aptos médicos",
+   "Turnos online con confirmación (DOMino Turnos)"
+  ],
+  "tipo": "web"
+ },
+ {
+  "id": "inmobiliaria",
+  "nombre": "DOMino Inmobiliaria",
+  "bajada": "Inmobiliarias",
+  "gondola": "centros",
+  "icono": "ciudad/iconos/inmobiliaria.svg",
+  "url": "https://thedomstudioweb.github.io/Domino-Inmobiliaria/",
+  "modelo": "centro",
+  "precio": "Precio según su negocio",
+  "descripcion": "Propiedades, propietarios, inquilinos, contratos y alquileres, con planos y recorrido en 3D.",
+  "incluye": [
+   "Fichas de propiedades, propietarios e inquilinos",
+   "Contratos y ajustes de alquiler",
+   "Planos y recorrido 3D"
+  ],
+  "tipo": "web"
+ },
+ {
+  "id": "hub",
+  "nombre": "Hub Comercial",
+  "bajada": "Equipos de venta",
+  "gondola": "centros",
+  "icono": "ciudad/iconos/hub.svg",
+  "url": "https://thedomstudioweb.github.io/hub-comercial-demo/",
+  "modelo": "centro",
+  "precio": "Precio según su negocio",
+  "descripcion": "Un tablero para que cada consulta avance por el embudo: a quién llamar hoy, entrevistas, contratos y números del equipo desde el celular.",
+  "incluye": [
+   "Clientes y consultas en un tablero",
+   "A quién llamar hoy",
+   "Entrevistas, contratos e informes"
+  ],
+  "aviso": "Para entrar a la demo: usuario «Andrea Gerencia» y clave «demo».",
+  "tipo": "web"
+ },
+ {
+  "id": "planos",
+  "nombre": "DOMino Planos 3D",
+  "bajada": "Diseñe su casa desde el celular",
+  "gondola": "apps",
+  "icono": "ciudad/iconos/planos.svg",
+  "modelo": "pronto",
+  "precio": "Próximamente",
+  "descripcion": "Dibuje el plano de una vivienda en el celular y mírela en maqueta 3D, con recorrido animado por cada ambiente y cálculo de materiales de obra gruesa.",
+  "incluye": [
+   "Plano 2D con paredes curvas",
+   "Maqueta 3D y recorrido",
+   "Materiales de obra gruesa"
+  ],
+  "tipo": "web"
+ },
+ {
+  "id": "calendario",
+  "nombre": "DOM Calendario",
+  "bajada": "Su agenda a pantalla completa",
+  "gondola": "apps",
+  "icono": "ciudad/iconos/calendario.svg",
+  "modelo": "pronto",
+  "precio": "Próximamente",
+  "descripcion": "Calendario con widget a pantalla completa para Android: vista de día, semana y mes con un toque, y varias cuentas de Gmail en el mismo teléfono.",
+  "incluye": [
+   "Widget a pantalla completa",
+   "Día, semana y mes",
+   "Varias cuentas de Gmail"
+  ],
+  "tipo": "apk"
+ },
+ {
+  "id": "launcher",
+  "nombre": "Launcher Noir",
+  "bajada": "Su pantalla de inicio, en negro y oro",
+  "gondola": "apps",
+  "modelo": "pronto",
+  "precio": "Gratis · muy pronto",
+  "descripcion": "Pantalla de inicio para Android con estilo noir: la pantalla queda limpia hasta que toca el índice de letras, y suma widgets de reloj, clima, calendario y música. Funciona en teléfonos y tablets.",
+  "incluye": [
+   "Índice alfabético siempre a mano",
+   "Widgets de reloj, clima, calendario y música",
+   "Usted elige qué widgets ver",
+   "Teléfono y tablet, vertical u horizontal"
+  ],
+  "tipo": "apk"
+ },
+ {
+  "id": "redes",
+  "nombre": "DOMino Redes",
+  "bajada": "Sus redes en piloto automático",
+  "gondola": "centros",
+  "icono": "ciudad/iconos/redes.svg",
+  "modelo": "centro",
+  "precio": "Precio según su negocio",
+  "descripcion": "Planifique, apruebe y publique en Instagram, Facebook y LinkedIn desde un solo lugar, con recordatorios de lo que hay que grabar o publicar cada día.",
+  "incluye": [
+   "Calendario de publicaciones",
+   "Aprobar antes de publicar",
+   "Publicación automática"
+  ],
+  "tipo": "web"
+ },
+ {
+  "id": "simulador",
+  "nombre": "Simulador de Inversión",
+  "bajada": "Para empresas de crédito y financiación",
+  "gondola": "centros",
+  "icono": "ciudad/iconos/simulador.svg",
+  "modelo": "centro",
+  "precio": "Precio según su empresa",
+  "descripcion": "Muéstrele al cliente cuánto avanza lo que aporta frente al valor del bien y cuánto le falta para obtenerlo. Pensado para empresas de crédito, financiación y planes.",
+  "incluye": [
+   "Avance de lo aportado frente al valor del bien",
+   "Cuánto falta para llegar",
+   "Con los datos y la marca de su empresa"
+  ],
+  "tipo": "web"
+ },
+ {
+  "id": "claudio",
+  "nombre": "Claudio",
+  "bajada": "Asistente de voz para su día y su negocio",
+  "gondola": "centros",
+  "icono": "ciudad/iconos/claudio.svg",
+  "modelo": "centro",
+  "precio": "USD 200 de instalación + USD 20 por mes",
+  "descripcion": "Asistente de voz que maneja el teléfono, le cuenta los pendientes del día, transcribe y resume reuniones, y se suma a los centros de gestión para recordar llamados y entrevistas.",
+  "incluye": [
+   "Resumen de pendientes a la mañana",
+   "Modo reunión: transcribe y resume",
+   "Recordatorios de llamados y entrevistas",
+   "Android y Windows"
+  ],
+  "tipo": "web"
+ },
+ {
+  "id": "padrinos",
+  "nombre": "Club de Padrinos",
+  "bajada": "Sus clientes le traen clientes",
+  "gondola": "centros",
+  "monograma": "P",
+  "modelo": "pronto",
+  "precio": "Próximamente",
+  "descripcion": "Tarjeta de padrino con puntos y carga de referidos que entran directo a su sistema de ventas. Cada cliente recibe su tarjeta por WhatsApp, sin claves.",
+  "incluye": [
+   "Tarjeta personal por enlace",
+   "Puntos, canjes y vencimientos",
+   "Referidos que entran como consulta"
+  ],
+  "tipo": "web"
+ },
+ {
+  "id": "gestoria",
+  "nombre": "DOMino Gestoría",
+  "bajada": "Los papeles de cada vehículo en orden",
+  "gondola": "centros",
+  "monograma": "G",
+  "modelo": "pronto",
+  "precio": "Próximamente",
+  "descripcion": "Para gestores: legajo digital de cada vehículo, formularios y seguimiento de cada trámite hasta la entrega.",
+  "incluye": [
+   "Legajo digital por vehículo",
+   "Formularios listos para completar",
+   "Estado de cada trámite"
+  ],
+  "tipo": "web"
+ },
+ {
+  "id": "agenda-excel",
+  "nombre": "Agenda a Excel",
+  "bajada": "Su agenda de papel, ordenada en una planilla",
+  "gondola": "herramientas",
+  "monograma": "A",
+  "modelo": "pronto",
+  "precio": "Próximamente",
+  "descripcion": "Sáquele fotos a su agenda escrita a mano: la app reconoce nombres, teléfonos y notas y los ordena en una planilla lista para importar.",
+  "incluye": [
+   "Lectura de agendas manuscritas",
+   "Nombre, teléfono y observaciones",
+   "Planilla lista para importar"
+  ],
+  "tipo": "web"
+ },
+ {
+  "id": "correo",
+  "nombre": "DOMino Correo",
+  "bajada": "Todas sus casillas en un solo lugar",
+  "gondola": "herramientas",
+  "monograma": "C",
+  "modelo": "pronto",
+  "precio": "Próximamente",
+  "descripcion": "Junte Gmail, Yahoo y la casilla de su empresa en una sola bandeja, sin perderse lo que llega.",
+  "incluye": [
+   "Varias casillas en una bandeja",
+   "Avisos de lo nuevo",
+   "Responder desde la misma app"
+  ],
+  "tipo": "web"
+ }
+]
