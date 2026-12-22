@@ -292,12 +292,28 @@ const EDIFICIOS = {
     t.torre(2.4, 3.6, 2.4, '#b8543f', 0, 0, 0, { cols: 2 }); t.disco(1.75, 1.3, '#c9604a', 0, 5, 0); t.disco(1.45, 1.4, PAPEL, 0, 5, 0, 0, 1.15); t.caja(.1, 1, .06, OSCURO, 0, 5, .74).caja(.75, .1, .06, OSCURO, .34, 4.95, .74); for (let i = 0; i < 12; i++) t.caja(.08, .2, .05, OSCURO, Math.sin(i * .5236) * 1.2, 4.9 + Math.cos(i * .5236) * 1.2, .72, 0, 0, 0, -i * .5236);
     for (const s of [-1, 1]) t.pieza(new THREE.SphereGeometry(.62, 18, 10, 0, 6.2832, 0, 1.5708), ORO, s * 1.15, 6.5, 0, 0, 0, 0, -s * .6); t.caja(.5, .22, .22, OSCURO, 0, 6.85, 0);
     a.sala(2.2, 2.2, '#efcdbf', MADERA); a.caja(1.2, .4, 1.5, PAPEL, .2, .1, -.1).caja(1.1, .12, .9, AZUL, .2, .5, .2).caja(.7, .16, .3, CREMA, .2, .5, -.6); a.persona(-.65, .6, OCRE); }],
-  planos: [27, 18, obra(2, '#4f7fae', -.5)], calendario: [9, 27, obra(3, OCRE, -.5)], launcher: [18, 27, obra(2, OSCURO, -.3)]
+  planos: [27, 18, obra(2, '#4f7fae', -.5)], calendario: [9, 27, (t, a) => {
+    t.torre(5, 2.4, 3.4, PETROLEO, 0, 0, 0, { cols: 5, filas: 1, marco: .74 }); t.caja(5.3, .22, 3.7, PAPEL, 0, 2.4, 0);
+    // el almanaque gigante de la terraza
+    t.caja(4.6, 4.3, .5, PAPEL, 0, 2.7, 0).caja(4.6, .95, .56, LADRILLO, 0, 6.05, 0); for (let i = 0; i < 6; i++) t.aro(.24, .05, GRAFITO, -1.75 + i * .7, 7, 0, Math.PI / 2); t.caja(2, .2, .04, PAPEL, 0, 6.42, .29);
+    for (let i = 0; i < 28; i++) t.caja(.48, .56, .05, i === 16 ? ORO : i % 7 > 4 ? '#d9cbb0' : CREMA, -1.83 + i % 7 * .61, 5.28 - Math.floor(i / 7) * .74, .27, 0, i === 16 ? 1.5 : 0);
+    a.sala(4.6, 3, '#c9dad5', MADERA); a.caja(2.5, 1.5, .05, PAPEL, .4, .65, -1.35).caja(2.5, .26, .04, LADRILLO, .4, 1.9, -1.32); for (let i = 0; i < 21; i++) a.caja(.27, .3, .03, i === 9 ? ORO : [CREMA, '#8fb3a8', CREMA, CREMA, '#d9a08a'][i * 3 % 5], -.62 + i % 7 * .34, 1.48 - Math.floor(i / 7) * .37, -1.31, 0, i === 9 ? 1.5 : 0);
+    a.mesa(1.5, .7, .6, .4).monitor(.8, .75, .3, -.2).persona(.5, -.35).persona(-1.3, .6, OCRE); }],
+  launcher: [18, 27, (t, a) => {
+    t.caja(4.4, .5, 3.4, GRAFITO, 0, 0, 0).caja(4.5, .1, 3.5, ORO, 0, .5, 0);
+    // un teléfono del tamaño de un edificio: pantalla limpia, reloj, clima y el índice de letras
+    t.caja(3.9, 7.2, .9, OSCURO, 0, .6, 0); for (const x of [-1.93, 1.93]) t.caja(.1, 7.2, .96, ORO, x, .6, 0); for (const y of [.6, 7.7]) t.caja(3.9, .1, .96, ORO, 0, y, 0); t.caja(3.56, 6.7, .04, '#101114', 0, .86, .46);
+    t.caja(.9, .09, .05, GRAFITO, 0, 7.36, .49); const g = '#e3c25a', H = (x, y) => t.caja(.36, .08, .05, g, x, y, .5, 0, 1.6), P = (x, y) => t.caja(.08, .36, .05, g, x, y, .5, 0, 1.6); for (const [x, d] of [[-1.05, 1], [-.52, 0], [.2, 1], [.73, 0]]) { P(x + .16, 5.62); P(x + .16, 6); if (!d) { P(x - .16, 5.62); P(x - .16, 6); H(x, 5.58); H(x, 6.32); } } for (const y of [5.82, 6.08]) t.caja(.09, .09, .05, g, -.1, y, .5, 0, 1.6);
+    t.disco(.42, .06, ORO, -.85, 4.55, .5, 0, 1.6); for (let i = 0; i < 8; i++) t.caja(.07, .2, .04, ORO, -.85 + Math.sin(i * .785) * .62, 4.45 + Math.cos(i * .785) * .62, .5, 0, 1.5, 0, -i * .785); t.caja(1, .14, .04, PAPEL, .55, 4.6, .5, 0, 1.2).caja(.7, .1, .04, '#8d8a82', .4, 4.35, .5, 0, 1.1);
+    for (let i = 0; i < 14; i++) t.caja(.13, .13, .05, i === 5 ? ORO : '#8d8a82', 1.52, 1.5 + i * .38, .5, 0, i === 5 ? 1.8 : 1.1); for (let i = 0; i < 3; i++) t.caja(.5, .5, .05, [ORO, '#8d8a82', ORO][i], -1.1 + i * .75, 1.25, .5, 0, 1.15);
+    a.sala(4, 3, '#3a3d44', '#2c2e33'); a.caja(2.2, 1.3, .05, '#101114', .3, .7, -1.35); for (let i = 0; i < 4; i++) a.caja(.32, .32, .04, i % 2 ? '#8d8a82' : ORO, -.4 + i * .46, 1.15, -1.31, 0, 1.4); a.mesa(1.3, .7, .3, .3).caja(.22, .04, .4, OSCURO, .2, .76, .3).caja(.18, .02, .34, ORO, .2, .8, .3, 0, 1.6); a.persona(.3, -.4).persona(-1.2, .5, OCRE); }]
 };
 EDIFICIOS.escaner[2] = (t, a) => {
   t.torre(4.2, 5.4, 2, '#dcd3bf', 0, 0, 0, { cols: 1, filas: 6, marco: .74, vidrio: '#7d7768' }); t.prisma([[0, 0], [1.1, 0], [0, 1.1]], 2.06, '#cfc4ac', 1.02, 5.38, 0); t.caja(3.15, 1.1, 2, '#dcd3bf', -.52, 5.4, 0);
   a.sala(3.8, 1.8, '#e9e2d2'); a.mesa(1.7, .7, .3, .2).caja(.45, .02, .6, PAPEL, 0, .76, .2).caja(.45, .02, .6, PAPEL, .6, .76, .2, .2); a.persona(-1, .3).persona(1.5, .2, AZUL);
 };
+// Mientras su ficha diga «pronto» se ve la obra; al cambiar el modelo en proyectos.json aparece el edificio terminado
+const EN_OBRA = { calendario: obra(3, OCRE, -.5), launcher: obra(2, OSCURO, -.3) };
 const ESTUDIO = [10, -10], LOTE = [24, -11];
 const BARRIOS = { centros: [-24, -17], herramientas: [-18, 18], apps: [18, 18] };
 
@@ -335,10 +351,10 @@ export async function crearCiudad(canvas, proyectos, { quieto = false } = {}) {
     mat.uniforms.uLamp.value.set(x + .9, 2.5, z + 1.3); casco.geometry.computeBoundingBox(); const b = casco.geometry.boundingBox;
     const click = new THREE.Mesh(new THREE.BoxGeometry(b.max.x - b.min.x, b.max.y, b.max.z - b.min.z)); click.position.set(x, b.max.y / 2, z); click.userData.id = id; click.updateMatrixWorld();
     let vida = null; if (conVida) { const G = new THREE.Group(); G.visible = false; g.add(G); const nuevo = (f, en = G) => { const q = new Taller(); f(q); const m = new THREE.Mesh(unir(q.p), mat); if (en !== G && !en.parent) G.add(en); en.add(m); return m; }, letra = (tx, w, h, f, c, en = G) => { const m = letrero(tx, w, h, f, c); en.add(m); return m; }; vida = { G, ...ESCENAS[conVida](nuevo, letra) }; G.traverse(o => o.layers.enable(1)); }
-    if (adentro) { adentro.layers.enable(1); mat.uniforms.uCuarto.value = 1; }
+    if (adentro) { adentro.visible = id !== 'launcher'; adentro.layers.enable(1); mat.uniforms.uCuarto.value = 1; }
     return lugares[id] = { id, x, z, g, casco, adentro, vida, mat, alto: b.max.y, abre: 0, baja: 0, click };
   };
-  for (const p of proyectos) { const e = EDIFICIOS[p.id]; if (e) { const l = alzar(p.id, e[0], e[1], e[2], 0, e[3]); l.gondola = p.gondola; l.obra = p.modelo === 'pronto'; } }
+  for (const p of proyectos) { const e = EDIFICIOS[p.id]; if (e) { const l = alzar(p.id, e[0], e[1], p.modelo === 'pronto' && EN_OBRA[p.id] || e[2], 0, e[3]); l.gondola = p.gondola; l.obra = p.modelo === 'pronto'; } }
   alzar('estudio', ...ESTUDIO, armarEstudio);
   const medalla = await new THREE.TextureLoader().loadAsync('ciudad/medallon.webp').catch(() => null); let sello;
   if (medalla) { medalla.colorSpace = THREE.SRGBColorSpace; medalla.anisotropy = 8; sello = new THREE.Mesh(new THREE.CircleGeometry(1.7, 56), new THREE.MeshBasicMaterial({ map: medalla, transparent: true })); sello.position.set(-.1, 13.6 + 2.8, -1.9); lugares.estudio.g.add(sello); lugares.estudio.alto = 18.5; }
@@ -444,7 +460,7 @@ export async function crearCiudad(canvas, proyectos, { quieto = false } = {}) {
       const sx = Math.sin(az), cx = Math.cos(az); if (!sel?.vida) texto = '';
       for (const l of Object.values(lugares)) {
         const es = l === sel; l.abre = ir(l.abre, es && k > .6 ? 1 : 0, .32); if (l.abre > .002 && l.abre < .998) quiere = 1; const ab = l.abre * l.abre * (3 - 2 * l.abre);
-        if (l.adentro) { l.casco.position.y = ab * (l.id === 'tablon' ? .01 : l.vida ? 13 : 3); l.casco.visible = !(l.vida && l.id !== 'tablon' && ab > .97); }
+        if (l.adentro) { if (l.id === 'launcher') l.adentro.visible = ab > .01; l.casco.position.y = ab * (l.id === 'tablon' ? .01 : l.vida ? 13 : 3); l.casco.visible = !(l.vida && l.id !== 'tablon' && ab > .97); }
         if (l.vida) { const V = l.vida; V.G.visible = ab > .01; if (V.G.visible) { if (!l.desde && ab > .75) l.desde = t; const s = quieto ? V.foto : l.desde ? (t - l.desde) % V.dura : 0; V.mover(s); if (es) texto = ab > .75 ? V.textos.filter(x => x[0] <= s).at(-1)[1] : ''; } } l.mat.uniforms.uLuz.value = ab * (l.adentro ? 1 : .35);
         let tapa = 0; if (sel && !es) { const dx = l.x - sel.x, dz = l.z - sel.z, d = dx * sx + dz * cx, lat = Math.abs(dx * cx - dz * sx); if (d > 2 && d < 44 && lat < 10) tapa = 1; }
         l.baja = ir(l.baja, tapa, .22); if (Math.abs(l.baja - tapa) > .004) quiere = 1; l.g.scale.y = 1 - .94 * suave(0, 1, l.baja); l.mat.uniforms.uApaga.value = es ? 0 : kk * .6;
