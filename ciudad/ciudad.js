@@ -395,13 +395,14 @@ export async function crearCiudad(canvas, proyectos, { quieto = false } = {}) {
 
   // ---------- carteles: una ficha con el ícono de la tienda ----------
   const at = document.createElement('canvas'), ax = at.getContext('2d'); at.width = at.height = 1024; const pos = [], uv = []; ax.fillStyle = '#f6f1e6'; ax.fillRect(0, 0, 1024, 1024);
-    await Promise.all(proyectos.map(async (p, i) => { const cx = i % 6 * 170, cy = Math.floor(i / 6) * 170;
-    if (p.icono) { const im = new Image(); im.src = p.icono; await im.decode().catch(() => {}); if (im.naturalWidth || im.complete) try { ax.drawImage(im, cx + 14, cy + 14, 142, 142); return; } catch {} }
+  // La ciudad abre sin esperar los íconos: cada cartel se completa cuando llega el suyo
+  let tx = null; const iconos = Promise.all(proyectos.map(async (p, i) => { const cx = i % 6 * 170, cy = Math.floor(i / 6) * 170;
+    if (p.icono) { const im = new Image(); im.src = p.icono; await im.decode().catch(() => {}); if (im.naturalWidth || im.complete) try { ax.drawImage(im, cx + 14, cy + 14, 142, 142); if (tx) tx.needsUpdate = true; return; } catch {} }
     ax.fillStyle = '#16181c'; ax.fillRect(cx + 14, cy + 14, 142, 142); ax.fillStyle = ORO; ax.font = '700 92px Cinzel, serif'; ax.textAlign = 'center'; ax.textBaseline = 'middle'; ax.fillText(p.monograma || p.nombre[0], cx + 85, cy + 92); }));
   const postes = new Taller();
   proyectos.forEach((p, i) => { const l = lugares[p.id]; if (!l) return; const cx = i % 6 * 170 / 1024, cy = 1 - Math.floor(i / 6) * 170 / 1024, q = 170 / 1024, bx = l.x - 2.75, bz = l.z + 3.15, w = .72, y0 = .75, y1 = 2.19; postes.caja(1.6, 1.62, .16, PAPEL, bx, .66, bz - .1).caja(.12, .8, .12, GRAFITO, bx, 0, bz - .1);
     const P = [[-w, y0], [w, y0], [w, y1], [-w, y0], [w, y1], [-w, y1]], U = [[0, 1], [1, 1], [1, 0], [0, 1], [1, 0], [0, 0]]; P.forEach(([x, y], k) => { pos.push(bx + x, y, bz); uv.push(cx + U[k][0] * q, cy - U[k][1] * q); }); });
-  const gC = new THREE.BufferGeometry(); gC.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); gC.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); const tx = new THREE.CanvasTexture(at); tx.colorSpace = THREE.SRGBColorSpace; tx.anisotropy = 8;
+  const gC = new THREE.BufferGeometry(); gC.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); gC.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); tx = new THREE.CanvasTexture(at); tx.colorSpace = THREE.SRGBColorSpace; tx.anisotropy = 8;
   const carteles = new THREE.Mesh(gC, new THREE.MeshBasicMaterial({ map: tx })); escena.add(carteles, new THREE.Mesh(unir(postes.p), suelo.material));
 
   // ---------- cielo y cordillera ----------
@@ -433,7 +434,7 @@ export async function crearCiudad(canvas, proyectos, { quieto = false } = {}) {
   const rayo = new THREE.Raycaster(), v3 = new THREE.Vector3(), tmp = new THREE.Color();
   const vistaDe = l => l.id === 'estudio' ? { ...PARADAS[1] } : l.id === 'lote' ? { ...PARADAS[6] } : l.vida && l.id !== 'tablon' ? { x: l.x + .15, y: 1.6, z: l.z, w: 7.6, h: 4.9, az: l.id === 'hub' ? .68 : .5, el: .34 } : { x: l.x + .4, y: Math.max(2.6, (l.alto + (l.obra ? 0 : 3)) / 2 - .4), z: l.z, w: 9.6, h: Math.max(7.5, l.alto + (l.obra ? 1 : 3.9)), az: .42, el: l.id === 'tablon' ? .72 : .3 };
 
-  return {
+  return { iconos,
     lugares, PARADAS: PARADAS.length, ir(v) { p = v; }, girar(v) { giro = v; }, elegir(id) { sel = lugares[id] || null; if (sel) sel.desde = 0; if (sel && k < .02) act = vistaDe(sel); }, get texto() { return texto; }, interno: { gl, escena, cam },
     calidad(n) { for (const m of materiales) { if (n > 1) m.defines.ALTA = 1; else delete m.defines.ALTA; m.needsUpdate = true; } for (const m of peatones) m.visible = n > 1; },
     // cuánto tarda de verdad este equipo en dibujar la ciudad, en milisegundos

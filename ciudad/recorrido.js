@@ -60,7 +60,7 @@ let fijada = 'auto', escalon = 0; try { fijada = localStorage.getItem('calidad')
 function subirA(i) { escalon = i; const [n, d] = ESCALONES[i]; nitidez = Math.min(devicePixelRatio || 1, d); ciudad.calidad(n); medir(); }
 function contar(extra = '') { const n = lista ? 0 : ESCALONES[escalon][0]; $$('[data-cal]').forEach(b => b.setAttribute('aria-pressed', b.dataset.cal === fijada)); $('#cal-dice').textContent = (fijada === 'auto' ? `Elegimos la versión ${NOMBRES[n].toLowerCase()} para este equipo.` : `Está viendo la versión ${NOMBRES[n].toLowerCase()}.`) + extra; $('#aviso-dib').hidden = !lista; }
 async function levantar() { if (ciudad) return true; $('#carga').hidden = false;
-  return cargando ||= (async () => { try { const { crearCiudad } = await import('./ciudad.js'); ciudad = await crearCiudad(lienzo, proyectos, { quieto: calmo.matches }); lienzo.addEventListener('webglcontextlost', () => { ciudad = null; cargando = null; enLista(true); contar(); }); return true; } catch (error) { console.warn('Sin 3D, va la versión dibujada:', error); cargando = null; return false; } })(); }
+  return cargando ||= (async () => { try { const { crearCiudad } = await import('./ciudad.js'); ciudad = await crearCiudad(lienzo, proyectos, { quieto: calmo.matches }); ciudad.iconos.then(() => despertar()); lienzo.addEventListener('webglcontextlost', () => { ciudad = null; cargando = null; enLista(true); contar(); }); return true; } catch (error) { console.warn('Sin 3D, va la versión dibujada:', error); cargando = null; return false; } })(); }
 async function aplicarCalidad() {
   if (fijada === '0') { enLista(true); return contar(); }
   const flojo = navigator.connection?.saveData || (navigator.deviceMemory || 8) <= 2;
