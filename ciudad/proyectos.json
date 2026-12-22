@@ -338,6 +338,7 @@
  {
   "id": "launcher",
   "nombre": "Launcher Noir",
+  "icono": "ciudad/iconos/launcher.svg",
   "bajada": "Su pantalla de inicio, en negro y oro",
   "gondola": "apps",
   "modelo": "gratis",
