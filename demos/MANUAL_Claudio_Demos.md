@@ -10,7 +10,9 @@ Una página con todas las demos que se pueden probar sin cuenta, desde el celula
 | DOMino Profesional | Estudios contables, jurídicos, escribanías | Elegir Senior, Mid Senior o Asistente (dirección con `?demo`) |
 | DOMino Veterinaria | Veterinarias | Elegir Dirección, Veterinario/a o Recepción (dirección con `?demo`) |
 | DOMino Bienestar | Gimnasios, spa, estética, peluquería | Elegir Dirección, Profesor/a o Recepción (dirección con `?demo`) |
-| Hub comercial, Calendario, Claudio, Simulador de inversión | Equipos de ventas y comercios | En la página principal, sección «Herramientas en acción» |
+| DOMino Redes | Negocios que publican en redes | https://domino-redes-app.web.app/?demo (no publica nada) |
+| Hub comercial, Calendario | Equipos de ventas y comercios | En la página principal, edificio «El estudio» |
+| Claudio, Simulador de inversión | Equipos de ventas y comercios | En la página principal, en su edificio, «Probar un ejemplo» |
 | DOMino Ganancias | Comercios con productos físicos | thedomstudioweb.github.io/precios |
 | DOMino Ganancias por servicio | Elaboración y servicios | thedomstudioweb.github.io/servicios |
 

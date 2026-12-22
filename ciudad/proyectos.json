@@ -356,14 +356,18 @@
   "gondola": "centros",
   "icono": "ciudad/iconos/redes.svg",
   "modelo": "centro",
-  "precio": "Precio según su negocio",
-  "descripcion": "Planifique, apruebe y publique en Instagram, Facebook y LinkedIn desde un solo lugar, con recordatorios de lo que hay que grabar o publicar cada día.",
+  "precio": "$180.000 + $45.000 por mes",
+  "descripcion": "Prepare las publicaciones de la semana, apruébelas y saldrán a su hora en Instagram, Facebook y LinkedIn. Lo que va a mano, como TikTok o los Estados de WhatsApp, se lo recuerda por Telegram. Se instala en sus propias cuentas: los datos y los permisos son suyos. La instalación se paga una sola vez; el mes cubre el mantenimiento y las consultas.",
   "incluye": [
    "Calendario de publicaciones",
    "Aprobar antes de publicar",
-   "Publicación automática"
+   "Publicación automática o con un botón",
+   "Comentarios y métricas en el mismo lugar",
+   "Avisos por Telegram"
   ],
-  "tipo": "web"
+  "tipo": "web",
+  "url": "https://domino-redes-app.web.app/?demo",
+  "aviso": "La demo usa datos inventados y no publica nada."
  },
  {
   "id": "simulador",

@@ -108,5 +108,7 @@ if (pedidoInicial === 'estudio' || porId[pedidoInicial]) abrir(pedidoInicial); e
 // El precio y las capturas los manda la tienda: si se cambian en su Panel, acá se actualizan solos. Sin respuesta, queda la copia de proyectos.json.
 import('https://domstore.web.app/catalogo.js').then(m => m.leerCatalogo()).then(l => {
   for (const x of l) { const a = porId[x.id]; if (!a) continue; if (x.precio) a.precio = x.precio.replace(/\btu (negocio|empresa)\b/g, 'su $1'); a.fotos = (x.fotos || []).filter(Boolean); }
+  // si la ficha ya estaba abierta (por un enlace directo), se completa ahí mismo
+  const precio = ficha.querySelector('.precio'); if (porId[abierto] && precio) precio.textContent = porId[abierto].precio;
   if (porId[abierto] && !ficha.querySelector('.fotos')) ficha.querySelector('.acts').insertAdjacentHTML('afterend', verFotos(porId[abierto]));
 }).catch(e => console.warn('La tienda no respondió, sigue la copia propia:', e));
