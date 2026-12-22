@@ -340,8 +340,8 @@
   "nombre": "Launcher Noir",
   "bajada": "Su pantalla de inicio, en negro y oro",
   "gondola": "apps",
-  "modelo": "pronto",
-  "precio": "Gratis · muy pronto",
+  "modelo": "gratis",
+  "precio": "PRECIO A DEFINIR",
   "descripcion": "Pantalla de inicio para Android con estilo noir: la pantalla queda limpia hasta que toca el índice de letras, y suma widgets de reloj, clima, calendario y música. Funciona en teléfonos y tablets.",
   "incluye": [
    "Índice alfabético siempre a mano",
@@ -349,7 +349,9 @@
    "Usted elige qué widgets ver",
    "Teléfono y tablet, vertical u horizontal"
   ],
-  "tipo": "apk"
+  "tipo": "apk",
+  "url": "https://github.com/TheDomStudioWeb/DOM-Store/raw/descargas/LauncherNoir.apk",
+  "aviso": "Por ahora solo para Android. El clima usa la ubicación aproximada del teléfono."
  },
  {
   "id": "redes",
