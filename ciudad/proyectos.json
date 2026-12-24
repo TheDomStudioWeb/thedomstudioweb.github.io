@@ -377,6 +377,26 @@
   "aviso": "Para Android 8 o más nuevo. Se instala desde el archivo descargado: el teléfono le pedirá permiso para instalarlo. El clima usa la ubicación aproximada del teléfono."
  },
  {
+  "id": "ciudad",
+  "nombre": "Ciudad de Aplicaciones",
+  "bajada": "Su pantalla de inicio, hecha ciudad",
+  "gondola": "apps",
+  "icono": "ciudad/iconos/ciudad.svg",
+  "url": "",
+  "modelo": "pronto",
+  "precio": "Próximamente",
+  "descripcion": "Pantalla de inicio en 3D para teléfonos Android de gama alta. Cada aplicación es un edificio y los barrios se arman solos: Comunicación, Banca, Entretenimiento. Toca un edificio, la cámara baja, cruza la puerta y la aplicación se abre.",
+  "incluye": [
+   "Una ciudad en 3D con sus propias aplicaciones",
+   "Cuatro temas: Azul, Ámbar, Cobre y Oblea",
+   "Pantallas de reloj, clima, música, calendario y mensajes",
+   "Pantalla exterior en teléfonos plegables",
+   "Sus widgets de siempre, dentro de la ciudad"
+  ],
+  "tipo": "apk",
+  "aviso": "Para teléfonos de gama alta con Android 11 o más nuevo."
+ },
+ {
   "id": "redes",
   "nombre": "DOMino Redes",
   "bajada": "Sus redes en piloto automático",

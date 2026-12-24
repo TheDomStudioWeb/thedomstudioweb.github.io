@@ -321,8 +321,16 @@ EDIFICIOS.vida = [36, 9, (t, a) => {
   [[-.35, .32, CORAL], [.55, .62, MENTA], [1.5, .95, PAPEL]].forEach(([x, giro, c]) => t.caja(.36, 2.2, 1.2, c, x + Math.sin(giro) * .75, 2.5 - (1 - Math.cos(giro)) * .72, 0, 0, 1.08, 0, -giro));
   a.sala(4.8, 3, '#cfe3d8', MADERA); a.caja(2.7, 1.45, .05, BOSQUE, .5, .72, -1.36); for (let i = 0; i < 4; i++) a.caja(.2, .2, .04, i < 3 ? CORAL : '#7d9a8c', -.6, 1.85 - i * .32, -1.32, 0, i < 3 ? 1.4 : 0).caja([1.5, 1.1, 1.7, 1.3][i], .09, .03, PAPEL, -.3 + [1.5, 1.1, 1.7, 1.3][i] / 2, 1.9 - i * .32, -1.32);
   a.mesa(1.6, .7, .7, .45).monitor(.9, .75, .35, -.2, MENTA).silla(.6, -.3).persona(.6, -.3, CORAL, .1).persona(-1.3, .6, MENTA); a.tubo(.2, .16, .36, PAPEL, 1.95, .1, -1).bola(.34, VERDE, 1.95, .78, -1); }];
+EDIFICIOS.ciudad = [36, 18, (t, a) => {
+  const PLACA = '#12304c', NOCHE = '#0d2238', CELESTE = '#38c6ff', AZUL2 = '#2f86ff', HIELO = '#a6f3ff';
+  // un chip del tamaño de una manzana, con sus patas, y encima la ciudad del ícono
+  t.caja(5, 2.2, 4, PLACA, 0, .25, 0).caja(4.5, .16, 3.5, NOCHE, 0, 2.45, 0); for (let i = 0; i < 7; i++) for (const l of [-1, 1]) t.caja(.3, .12, .5, '#8fb4cc', -2.1 + i * .7, .95, l * 2.2).caja(.3, .95, .12, '#8fb4cc', -2.1 + i * .7, 0, l * 2.42); for (let i = 0; i < 5; i++) for (const l of [-1, 1]) t.caja(.5, .12, .3, '#8fb4cc', l * 2.7, .95, -1.4 + i * .7).caja(.12, .95, .3, '#8fb4cc', l * 2.92, 0, -1.4 + i * .7);
+  for (let i = 0; i < 6; i++) t.caja(.07, .03, 1.1, CELESTE, -1.9 + i * .76, 2.61, 1.2, 0, 1.7); t.caja(4.1, .03, .07, CELESTE, 0, 2.61, .66, 0, 1.7); t.caja(2.9, .06, .04, CELESTE, 0, 1.3, 2.01, 0, 1.6);
+  [[-1.35, 2.7, AZUL2], [0, 5, CELESTE], [1.35, 3.8, HIELO]].forEach(([x, h, c], i) => { t.caja(1.05, h, 1.3, NOCHE, x, 2.6, -.4).caja(1.15, .14, 1.4, c, x, 2.6 + h, -.4, 0, 1.6); for (let f = 0; f < Math.floor(h / .55) - 1; f++) for (const l of [-.25, .25]) t.caja(.28, .3, .05, c, x + l, 2.95 + f * .55, .27, 0, (f * 3 + i + (l > 0 ? 1 : 0)) % 4 ? 1.45 : 0).caja(.05, .3, .3, c, x + .54, 2.95 + f * .55, -.4 + l, 0, (f + i) % 3 ? 1.35 : 0); });
+  a.sala(4.4, 3.2, '#1b3a58', '#16283c'); a.mesa(2.2, 1.3, .35, -.1, NOCHE); for (const [x, z, h, c] of [[-.4, -.3, .5, AZUL2], [.1, .1, .8, CELESTE], [.65, -.35, .6, HIELO], [1.05, .15, .35, AZUL2], [-.35, .3, .3, HIELO]]) a.caja(.28, h, .28, c, x, .75, z, 0, 1.35);
+  a.caja(1.5, 1.2, .05, NOCHE, .4, 1, -1.5); for (let i = 0; i < 6; i++) a.caja(.3, .3, .04, [AZUL2, CELESTE, HIELO][i % 3], -.05 + i % 3 * .45, 1.7 - Math.floor(i / 3) * .45, -1.46, 0, 1.4); a.persona(-1.4, .5, HIELO).persona(.4, 1.1, OCRE); }];
 // Mientras su ficha diga «pronto» se ve la obra; al cambiar el modelo en proyectos.json aparece el edificio terminado
-const EN_OBRA = { calendario: obra(3, OCRE, -.5), launcher: obra(2, OSCURO, -.3) };
+const EN_OBRA = { calendario: obra(3, OCRE, -.5), launcher: obra(2, OSCURO, -.3), ciudad: obra(3, '#38c6ff', -.4) };
 const ESTUDIO = [10, -10], LOTE = [24, -11];
 const BARRIOS = { centros: [-24, -17], herramientas: [-18, 18], apps: [22.5, 18] };
 

@@ -2,7 +2,7 @@
 
 ## Qué es
 La web oficial de The DOM Studio Web: https://thedomstudioweb.github.io/
-Es una ciudad en miniatura en 3D. Cada edificio es un proyecto de la DOM Store: hay 28. Al bajar por la página se recorren los barrios mientras pasa del día a la noche.
+Es una ciudad en miniatura en 3D. Cada edificio es un proyecto de la DOM Store: hay 29. Al bajar por la página se recorren los barrios mientras pasa del día a la noche.
 
 ## Para quién
 Dueños de negocios y profesionales que quieren ver qué herramientas hace The DOM antes de consultar. La web habla de usted.
@@ -37,7 +37,7 @@ La página mide cuánto tarda el equipo en dibujar y elige sola. Se cambia a man
 ## Enlace directo a un edificio
 Se agrega `#` y el nombre corto al final de la dirección. Sirve para mandar por privado.
 Ejemplo: https://thedomstudioweb.github.io/#veterinaria
-Nombres: hub, claudio, redes, simulador, profesional, bienestar, veterinaria, inmobiliaria, padrinos, gestoria, ganancias, servicios, vector, escaner, ruta, ensayo, bici, agenda-excel, correo, cinta, tablon, vital, galeria, arriba, planos, calendario, launcher, vida, estudio.
+Nombres: hub, claudio, redes, simulador, profesional, bienestar, veterinaria, inmobiliaria, padrinos, gestoria, ganancias, servicios, vector, escaner, ruta, ensayo, bici, agenda-excel, correo, cinta, tablon, vital, galeria, arriba, planos, calendario, launcher, vida, ciudad, estudio.
 
 ## Preguntas frecuentes
 - **«Me anda lenta»:** al pie de la página, elegir Liviana o Dibujada.
