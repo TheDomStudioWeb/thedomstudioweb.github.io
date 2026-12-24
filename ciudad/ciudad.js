@@ -312,10 +312,19 @@ EDIFICIOS.escaner[2] = (t, a) => {
   t.torre(4.2, 5.4, 2, '#dcd3bf', 0, 0, 0, { cols: 1, filas: 6, marco: .74, vidrio: '#7d7768' }); t.prisma([[0, 0], [1.1, 0], [0, 1.1]], 2.06, '#cfc4ac', 1.02, 5.38, 0); t.caja(3.15, 1.1, 2, '#dcd3bf', -.52, 5.4, 0);
   a.sala(3.8, 1.8, '#e9e2d2'); a.mesa(1.7, .7, .3, .2).caja(.45, .02, .6, PAPEL, 0, .76, .2).caja(.45, .02, .6, PAPEL, .6, .76, .2, .2); a.persona(-1, .3).persona(1.5, .2, AZUL);
 };
+EDIFICIOS.vida = [36, 9, (t, a) => {
+  const BOSQUE = '#1d4a3a', CORAL = '#ff9d85', MENTA = '#a5dcb9';
+  t.caja(5.4, 2.3, 3.4, BOSQUE, 0, 0, 0); for (let i = 0; i < 5; i++) t.caja(.7, 1.15, .06, VIDRIO, -2.04 + i * 1.02, .62, 1.72, 0, .2 + i * .15); t.caja(5.7, .2, 3.7, PAPEL, 0, 2.3, 0);
+  // en la terraza, la fila de fichas: cada tarea hecha empuja a la que sigue
+  const pinta = (x, y, z, r, c) => t.disco(r, .06, c, x, y, z, 0, 1.25);
+  t.caja(1.5, 3, .5, BOSQUE, -1.75, 2.5, 0).caja(1.3, .06, .04, CORAL, -1.75, 3.97, .27, 0, 1.4); for (const [x, y, r] of [[-2.08, 4.95, .15], [-1.42, 4.45, .15], [-1.75, 3.25, .26]]) pinta(x, y, .27, r, CORAL);
+  [[-.35, .32, CORAL], [.55, .62, MENTA], [1.5, .95, PAPEL]].forEach(([x, giro, c]) => t.caja(.36, 2.2, 1.2, c, x + Math.sin(giro) * .75, 2.5 - (1 - Math.cos(giro)) * .72, 0, 0, 1.08, 0, -giro));
+  a.sala(4.8, 3, '#cfe3d8', MADERA); a.caja(2.7, 1.45, .05, BOSQUE, .5, .72, -1.36); for (let i = 0; i < 4; i++) a.caja(.2, .2, .04, i < 3 ? CORAL : '#7d9a8c', -.6, 1.85 - i * .32, -1.32, 0, i < 3 ? 1.4 : 0).caja([1.5, 1.1, 1.7, 1.3][i], .09, .03, PAPEL, -.3 + [1.5, 1.1, 1.7, 1.3][i] / 2, 1.9 - i * .32, -1.32);
+  a.mesa(1.6, .7, .7, .45).monitor(.9, .75, .35, -.2, MENTA).silla(.6, -.3).persona(.6, -.3, CORAL, .1).persona(-1.3, .6, MENTA); a.tubo(.2, .16, .36, PAPEL, 1.95, .1, -1).bola(.34, VERDE, 1.95, .78, -1); }];
 // Mientras su ficha diga «pronto» se ve la obra; al cambiar el modelo en proyectos.json aparece el edificio terminado
 const EN_OBRA = { calendario: obra(3, OCRE, -.5), launcher: obra(2, OSCURO, -.3) };
 const ESTUDIO = [10, -10], LOTE = [24, -11];
-const BARRIOS = { centros: [-24, -17], herramientas: [-18, 18], apps: [18, 18] };
+const BARRIOS = { centros: [-24, -17], herramientas: [-18, 18], apps: [22.5, 18] };
 
 // El estudio: el edificio en corte del primer prototipo, ahora en el centro de la ciudad
 function armarEstudio(t) {
@@ -429,7 +438,7 @@ export async function crearCiudad(canvas, proyectos, { quieto = false } = {}) {
   const HORAS = [[0, '#c6cdca', '#f4e7cc', [1.72, 1.55, 1.28], [.5, .54, .6], 0], [2.1, '#c3cbc9', '#f4e3c2', [1.74, 1.5, 1.18], [.5, .52, .57], 0], [3.2, '#a99a92', '#f0bf85', [1.8, 1.2, .75], [.42, .39, .45], .16], [4, '#5d4c50', '#db945a', [1.5, .85, .48], [.36, .32, .4], .45], [4.9, '#12141b', '#3a2f36', [.35, .34, .45], [.2, .21, .3], .92], [6, '#0a0a0a', '#1c1f2a', [.26, .3, .42], [.13, .145, .21], 1]].map(([p, a, b, sol, amb, n]) => ({ p, a: C(a), b: C(b), sol: new THREE.Color(...sol), amb: new THREE.Color(...amb), n }));
   const PARADAS = [
     { x: -2, y: 1, z: 1, w: 74, h: 34, az: .38, el: .27 }, { x: 10, y: 8.6, z: -10, w: 15, h: 22, az: .42, el: .24 }, { x: BARRIOS.centros[0], y: 3, z: BARRIOS.centros[1], w: 39, h: 27, az: .34, el: .6 },
-    { x: BARRIOS.herramientas[0], y: 2, z: BARRIOS.herramientas[1], w: 32, h: 26, az: .4, el: .62 }, { x: BARRIOS.apps[0], y: 2, z: BARRIOS.apps[1], w: 32, h: 26, az: .3, el: .62 }, { x: -2, y: 1, z: 2, w: 78, h: 48, az: -.35, el: .62 }, { x: 22.5, y: 6.6, z: -11, w: 19, h: 21, az: .5, el: .22 }];
+    { x: BARRIOS.herramientas[0], y: 2, z: BARRIOS.herramientas[1], w: 32, h: 26, az: .4, el: .62 }, { x: BARRIOS.apps[0], y: 2, z: BARRIOS.apps[1], w: 41, h: 26, az: .3, el: .62 }, { x: -2, y: 1, z: 2, w: 78, h: 48, az: -.35, el: .62 }, { x: 22.5, y: 6.6, z: -11, w: 19, h: 21, az: .5, el: .22 }];
   let ancho = 1, alto = 1, movil = false, p = 0, giro = 0, sel = null, k = 0, act = null, ultimo = 0, quiere = 0, inicio = 0, texto = '';
   const rayo = new THREE.Raycaster(), v3 = new THREE.Vector3(), tmp = new THREE.Color();
   const vistaDe = l => l.id === 'estudio' ? { ...PARADAS[1] } : l.id === 'lote' ? { ...PARADAS[6] } : l.vida && l.id !== 'tablon' ? { x: l.x + .15, y: 1.6, z: l.z, w: 7.6, h: 4.9, az: l.id === 'hub' ? .68 : .5, el: .34 } : { x: l.x + .4, y: Math.max(2.6, (l.alto + (l.obra ? 0 : 3)) / 2 - .4), z: l.z, w: 9.6, h: Math.max(7.5, l.alto + (l.obra ? 1 : 3.9)), az: .42, el: l.id === 'tablon' ? .72 : .3 };

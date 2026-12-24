@@ -13,9 +13,31 @@
    "Rutinas por nivel para cada persona",
    "Desafíos en familia",
    "Pasos y actividad desde el reloj o el teléfono",
-   "Alimentación con opciones sin TACC, vegetariana y vegana"
+   "Alimentación con opciones sin TACC, vegetariana y vegana",
+   "DOMino Vida incluida con el plan pago"
   ],
   "tipo": "web"
+ },
+ {
+  "id": "vida",
+  "nombre": "DOMino Vida",
+  "bajada": "Organice su día, a su ritmo",
+  "gondola": "apps",
+  "icono": "ciudad/iconos/vida.svg",
+  "url": "https://domino-vida.web.app",
+  "modelo": "pago",
+  "precio": "$4.900 por mes o $49.000 por año · Incluida con Vital",
+  "descripcion": "Tareas, hábitos, metas y energía en un solo lugar. Escribe o dicta «dentista el viernes a las 9:30» y queda anotado en su día. Marca cómo viene de energía y la aplicación le propone qué hacer hoy y qué puede esperar. Si ya tiene Vital con un plan pago, está incluida para usted y su familia.",
+  "incluye": [
+   "Tareas escritas o dictadas como se habla",
+   "Hábitos con meta por semana: un mal día no le quita nada",
+   "Metas por pasos y ahorros, anotados a mano",
+   "Tablero del año y resumen del mes para compartir",
+   "Recordatorios en el teléfono",
+   "Funciona sin conexión"
+  ],
+  "tipo": "web",
+  "aviso": "Se instala desde el navegador en Android, iPhone y PC. Los recordatorios pueden llegar hasta 5 minutos tarde."
  },
  {
   "id": "tablon",
