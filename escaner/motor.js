@@ -28,6 +28,17 @@
   .xs-cancel{background:#1c2026;color:#fff}.xs-rot{background:#1c2026;color:#fff;flex:0 0 56px!important}.xs-ok{background:var(--oro);color:#0A0A0A}
   .xs-prev{max-width:100%;max-height:100%;object-fit:contain}
   .xs-busy{position:absolute;inset:0;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.55);font-weight:600}
+  /* Pantalla ancha: la foto a la izquierda y los controles en un panel a la derecha */
+  @media (min-width:1000px) and (min-height:520px){
+    .xs-bg{display:grid;grid-template-columns:minmax(0,1fr) 340px;grid-template-rows:auto minmax(0,1fr)}
+    .xs-stage{grid-area:1/1/3/2;padding:32px}
+    .xs-top{grid-area:1/2;background:#0b0c0f;padding:32px 28px 8px;border-left:1px solid #2a2f37}
+    .xs-top b{font-size:1.25rem}.xs-top span{display:inline-block;margin-top:6px;font-size:.9rem;line-height:1.45}
+    .xs-bar{grid-area:2/2;padding:20px 28px 28px;border-left:1px solid #2a2f37}
+    .xs-f{flex-direction:column;gap:8px}.xs-f button{flex:none;padding:14px 16px;text-align:left;font-size:.95rem;border-radius:4px}
+    .xs-a{margin-top:auto;flex-wrap:wrap}.xs-a button{border-radius:4px;cursor:pointer}.xs-f button{cursor:pointer}
+    .xs-ok{order:-1;flex:1 0 100%!important}
+  }
   `;
   let estiloListo = false;
   function inyectarEstilo() { if (estiloListo) return; const s = document.createElement('style'); s.textContent = css; document.head.appendChild(s); estiloListo = true; }
@@ -266,6 +277,8 @@
       });
       const soltar = () => { drag = -1; loupe.style.display = 'none'; };
       stage.addEventListener('pointerup', soltar); stage.addEventListener('pointercancel', soltar);
+      const onKey = (e) => { if (e.key === 'Escape') btnCancel.click(); };
+      window.addEventListener('keydown', onKey);
       const onResize = () => { if (fase === 'ajuste') ubicar(); };
       window.addEventListener('resize', onResize);
 
@@ -288,8 +301,9 @@
       };
       bg.querySelector('.xs-cancel').onclick = () => { if (fase === 'filtro') iniciarAjuste(); else cerrar(null); };
 
-      function cerrar(v) { window.removeEventListener('resize', onResize); bg.remove(); resolve(v); }
+      function cerrar(v) { window.removeEventListener('keydown', onKey); window.removeEventListener('resize', onResize); bg.remove(); resolve(v); }
       iniciarAjuste();
+      if (matchMedia('(min-width:1000px) and (hover:hover) and (pointer:fine)').matches) btnOk.focus();
     });
   }
 

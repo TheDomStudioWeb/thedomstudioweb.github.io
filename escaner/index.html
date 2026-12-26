@@ -43,8 +43,8 @@ input[type=text]:focus{border-color:var(--oro);outline:none}
 .slot{position:relative;aspect-ratio:85.6/54;border:1.5px dashed #4a4436;background:#121315 center/cover no-repeat;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;cursor:pointer;font-weight:800;font-size:14px;text-align:center;padding:6px}
 .slot svg{width:28px;height:28px;stroke:var(--oro);fill:none;stroke-width:1.6}
 .slot small{font-weight:500;font-size:11px;color:var(--gris)}
-.slot.listo{border:1.5px solid var(--verde)}.slot.listo>*{display:none}
-.slot .rehacer{display:none;position:absolute;right:6px;bottom:6px;background:rgba(10,10,10,.85);border:1px solid var(--linea);font-size:12px;font-weight:700;padding:4px 8px}
+.slot.listo{border:1.5px solid var(--verde)}.slot.listo{color:transparent}.slot.listo>*{display:none}
+.slot .rehacer{display:none;color:var(--crema);position:absolute;right:6px;bottom:6px;background:rgba(10,10,10,.85);border:1px solid var(--linea);font-size:12px;font-weight:700;padding:4px 8px}
 .slot.listo .rehacer{display:block}
 .seg{display:flex;border:1px solid var(--linea);margin:14px 0 10px}
 .seg button{flex:1;min-height:40px;border:0;background:none;font-weight:700;font-size:13px;color:var(--gris);cursor:pointer}
@@ -69,32 +69,116 @@ input[type=text]:focus{border-color:var(--oro);outline:none}
 .ds-toast-host{position:fixed;left:0;right:0;bottom:calc(24px + env(safe-area-inset-bottom,0px));z-index:9999;display:flex;flex-direction:column;align-items:center;gap:8px;pointer-events:none;padding:0 16px}
 .ds-toast{background:var(--crema);color:var(--noir);font-weight:800;font-size:14px;padding:12px 18px;border-radius:4px;box-shadow:0 10px 24px rgba(0,0,0,.5);max-width:92vw;text-align:center}
 .ds-toast.bad{background:#ffd9d4}
+.solo-pc,.mesa-vacia{display:none}
+/* ---------- Pantalla ancha (PC, notebook, tablet apaisada): panel a la izquierda y mesa con las hojas ---------- */
+@media (min-width:1000px) and (min-height:520px){
+  body{height:100vh;overflow:hidden}
+  .wrap{max-width:none;height:100vh;padding:0;display:grid;grid-template-columns:clamp(350px,27vw,430px) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;grid-template-areas:"marca mesa" "panel mesa" "pie pie"}
+  header{grid-area:marca;padding:20px 24px 16px;background:var(--panel)}
+  header img{width:48px;height:48px}
+  header h1{font-size:24px}
+  .panel{grid-area:panel;background:var(--panel);overflow-y:auto;padding:0 24px 20px;scrollbar-width:thin;scrollbar-color:#3a3d44 transparent}
+  .panel .card{background:none;border:0;border-top:1px solid var(--linea);padding:18px 0 0;margin:0 0 20px}
+  .mesa{grid-area:mesa;display:flex;flex-direction:column;min-height:0;border-left:1px solid var(--linea)}
+  .mesa .card{margin:0;border:0;background:none}
+  #sec-pag:not([hidden]){flex:1;min-height:0;display:grid;grid-template-columns:1fr auto;grid-template-rows:auto minmax(0,1fr);padding:0}
+  #sec-pag h2{margin:0;padding:0 0 0 32px;font-size:22px;align-items:center;justify-content:flex-start;gap:16px;min-height:84px}
+  #sec-pag h2 small{font-size:14px}
+  #sec-pag .fila{grid-area:1/2;margin:0;padding:0 32px 0 0;align-items:center;flex-wrap:nowrap}
+  #sec-pag .btn{flex:none;min-width:150px}
+  #sec-pag #vaciar{min-width:0;border-color:var(--linea)}
+  .paginas{grid-column:1/-1;overflow-y:auto;grid-template-columns:repeat(auto-fill,minmax(clamp(150px,12vw,300px),1fr));gap:30px 28px;padding:12px 32px 36px;align-content:start;scrollbar-width:thin;scrollbar-color:#3a3d44 transparent}
+  .pg{background:none;border:0;padding:0}
+  .pg .nom{display:block;font-weight:500;padding:6px 12px 0;overflow-wrap:anywhere}
+  .pg .mini{align-content:center;box-shadow:0 14px 30px rgba(0,0,0,.6)}
+  .pg .n{top:-9px;left:-9px}
+  .pg .her{justify-content:center;gap:6px;margin-top:10px}
+  .pg .her button{width:38px;height:34px;border-radius:4px}
+  .pg .her button:disabled{opacity:.3}
+  #listo.ver{flex:none;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:4px 24px;background:var(--panel);border-top:2px solid var(--oro);padding:16px 32px}
+  #listo h2{margin:0;font-size:19px;gap:12px}
+  #listo .fila{margin:0;flex-wrap:nowrap}
+  #listo .btn{flex:none}
+  #nombre-pdf{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  /* La hoja del DNI al lado de sus botones, para que entre sin bajar */
+  #dni-out:not([hidden]){display:grid;grid-template-columns:128px 1fr;gap:0 16px;margin-top:16px}
+  #dni-out .hoja{grid-area:1/1/3/2}
+  #dni-out .seg{grid-area:1/2;margin:0}
+  #dni-out .fila{grid-area:2/2;flex-direction:column;flex-wrap:nowrap;justify-content:flex-end;margin:10px 0 0}
+  #dni-out .btn{flex:none;min-height:44px;font-size:14px}
+  /* Mesa vacía: una hoja por encuadrar, con las esquinas del escáner */
+  .mesa-vacia{flex:1;min-height:0;display:grid;place-items:center;padding:32px}
+  #sec-pag:not([hidden])~.mesa-vacia{display:none}
+  .encuadre{position:relative;height:min(100%,600px);aspect-ratio:210/297;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:28px;background:#121315;transition:background .2s}
+  .encuadre i{position:absolute;width:44px;height:44px;border:solid var(--oro);border-width:0;transition:transform .2s}
+  .encuadre i:nth-of-type(1){left:-10px;top:-10px;border-width:3px 0 0 3px}
+  .encuadre i:nth-of-type(2){right:-10px;top:-10px;border-width:3px 3px 0 0}
+  .encuadre i:nth-of-type(3){right:-10px;bottom:-10px;border-width:0 3px 3px 0}
+  .encuadre i:nth-of-type(4){left:-10px;bottom:-10px;border-width:0 0 3px 3px}
+  .encuadre b{font:700 24px/1.25 'Cinzel',serif}
+  .encuadre p{font-size:15px;color:var(--gris);max-width:26ch}
+  .encuadre .btn{flex:none;margin-top:6px}
+  .soltando .encuadre{background:#1d1b14}
+  .soltando .encuadre i:nth-of-type(1){transform:translate(8px,8px)}
+  .soltando .encuadre i:nth-of-type(2){transform:translate(-8px,8px)}
+  .soltando .encuadre i:nth-of-type(3){transform:translate(-8px,-8px)}
+  .soltando .encuadre i:nth-of-type(4){transform:translate(8px,-8px)}
+  .soltando .mesa{box-shadow:inset 0 0 0 3px var(--oro)}
+  .pie{grid-area:pie;display:flex;justify-content:space-between;align-items:center;gap:24px;padding:10px 24px;border-top:1px solid var(--linea)}
+  .privado,.firma{margin:0;padding:0;text-align:left;font-size:12px}
+  .ds-toast-host{top:20px;bottom:auto}
+  .slot.soltar-aca{border:2px solid var(--oro);background-color:#1d1b14}
+}
+/* Con mouse: textos y controles de computadora en lugar de los de cámara y dedo */
+@media (min-width:1000px) and (min-height:520px) and (hover:hover) and (pointer:fine){
+  .solo-cel{display:none!important}
+  .solo-pc{display:revert}
+  .captura{grid-template-columns:1fr}
+  .cap{min-height:96px}
+  .cap:hover,.slot:hover{border-color:var(--oro);background-color:#1a1b1e}
+  .btn:hover:not(:disabled){background:var(--oro2)}
+  .btn.sec:hover:not(:disabled){background:#24262b}
+  .pg .her button:hover:not(:disabled){background:#363942}
+  .pg{cursor:grab}
+  .pg.llevando{opacity:.35}
+  .pg.antes::before,.pg.despues::before{content:'';position:absolute;top:0;bottom:44px;width:4px;background:var(--oro)}
+  .pg.antes::before{left:-16px}
+  .pg.despues::before{right:-16px}
+}
+@media (min-width:1000px) and (max-width:1199px) and (min-height:520px){
+  #listo.ver{grid-template-columns:minmax(0,1fr) auto}
+  #listo h2{justify-content:flex-start}
+  #listo .fila{grid-area:1/2/3/3}
+}
+@media (prefers-reduced-motion:reduce){.encuadre,.encuadre i{transition:none}}
 </style>
 </head>
 <body>
 <div class="wrap">
 <header><img src="icono-192.png" alt=""><div><h1>DOMino Escáner</h1><p>Fotos, archivos y DNI en un solo PDF</p></div></header>
 
+<div class="panel">
 <section class="card">
   <label class="campo" for="nombre">Nombre del PDF</label>
   <input type="text" id="nombre" placeholder="Ej: Papeles de Juan Pérez" autocomplete="off">
   <div class="captura">
-    <label class="cap"><svg viewBox="0 0 24 24"><path d="M3 8a2 2 0 0 1 2-2h2l2-2h6l2 2h2a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><circle cx="12" cy="13" r="4"/></svg>Escanear<small>Abre la cámara</small>
+    <label class="cap solo-cel"><svg viewBox="0 0 24 24"><path d="M3 8a2 2 0 0 1 2-2h2l2-2h6l2 2h2a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><circle cx="12" cy="13" r="4"/></svg>Escanear<small>Abre la cámara</small>
       <input type="file" id="in-cam" accept="image/*" capture="environment" hidden></label>
     <label class="cap"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M12 18v-6M9 15h6"/></svg>Agregar archivos<small>Fotos o PDF</small>
       <input type="file" id="in-files" accept="image/*,application/pdf" multiple hidden></label>
   </div>
-  <label class="seguir"><input type="checkbox" id="seguir" checked><span>Volver a abrir la cámara después de cada hoja. Para terminar, cerrá la cámara sin sacar foto.</span></label>
-  <p class="consejo">Apoyá la hoja sobre algo oscuro y con buena luz: el escáner encuentra los bordes solo y endereza la página. Si no acierta, mové las esquinas con el dedo.</p>
+  <label class="seguir solo-cel"><input type="checkbox" id="seguir" checked><span>Volver a abrir la cámara después de cada hoja. Para terminar, cerrá la cámara sin sacar foto.</span></label>
+  <p class="consejo solo-cel">Apoyá la hoja sobre algo oscuro y con buena luz: el escáner encuentra los bordes solo y endereza la página. Si no acierta, mové las esquinas con el dedo.</p>
+  <p class="consejo solo-pc">También podés pegar una imagen con Ctrl + V. Para escanear con la cámara, abrí esta misma página en el celular.</p>
 </section>
 
 <section class="card" id="sec-dni">
   <h2>DNI en una hoja <small>frente y dorso</small></h2>
   <div class="dni">
-    <div class="slot" data-lado="0" role="button" tabindex="0"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><circle cx="8" cy="12" r="2.5"/><path d="M13 10h5M13 14h3"/></svg>Frente<small>Tocá para sacar la foto</small><span class="rehacer">Rehacer</span></div>
-    <div class="slot" data-lado="1" role="button" tabindex="0"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M5 15h14M5 12h14M5 9h6"/></svg>Dorso<small>Tocá para sacar la foto</small><span class="rehacer">Rehacer</span></div>
+    <div class="slot" data-lado="0" role="button" tabindex="0"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><circle cx="8" cy="12" r="2.5"/><path d="M13 10h5M13 14h3"/></svg>Frente<small class="solo-cel">Tocá para sacar la foto</small><small class="solo-pc">Elegí o soltá la foto</small><span class="rehacer">Rehacer</span></div>
+    <div class="slot" data-lado="1" role="button" tabindex="0"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M5 15h14M5 12h14M5 9h6"/></svg>Dorso<small class="solo-cel">Tocá para sacar la foto</small><small class="solo-pc">Elegí o soltá la foto</small><span class="rehacer">Rehacer</span></div>
   </div>
-  <div class="fila" style="margin-top:10px"><button class="btn sec" id="dni-gal" type="button">Elegir de la galería</button></div>
+  <div class="fila solo-cel" style="margin-top:10px"><button class="btn sec" id="dni-gal" type="button">Elegir de la galería</button></div>
   <input type="file" id="dni-cam" accept="image/*" capture="environment" hidden>
   <input type="file" id="dni-file" accept="image/*" hidden>
   <div id="dni-out" hidden>
@@ -103,21 +187,30 @@ input[type=text]:focus{border-color:var(--oro);outline:none}
     <div class="fila"><button class="btn" id="dni-sumar" type="button">Sumar al PDF</button><button class="btn sec" id="dni-solo" type="button">Guardar solo el DNI</button></div>
   </div>
 </section>
+</div>
 
+<main class="mesa">
 <section class="card" id="sec-pag" hidden>
   <h2>Páginas <small id="cuenta">0</small></h2>
   <div class="paginas" id="paginas"></div>
   <div class="fila"><button class="btn sec" id="vaciar" type="button">Vaciar</button><button class="btn" id="armar" type="button">Armar PDF</button></div>
 </section>
 
+<div class="mesa-vacia"><div class="encuadre"><i></i><i></i><i></i><i></i>
+  <b><span class="solo-pc">Soltá acá tus fotos o PDF</span><span class="solo-cel">Acá van a aparecer tus hojas</span></b><p class="solo-pc">Se acomodan como hojas y las ordenás arrastrándolas.</p><p class="solo-cel">Escaneá con la cámara o elegí fotos y PDF.</p>
+  <button class="btn" id="elegir-pc" type="button">Elegir archivos</button></div></div>
+
 <section class="card listo-pdf" id="listo">
   <h2>PDF listo <small id="peso"></small></h2>
   <p class="vacio" id="nombre-pdf"></p>
-  <div class="fila"><button class="btn" id="guardar" type="button">Guardar en el teléfono</button><button class="btn sec" id="compartir" type="button">Compartir</button></div>
+  <div class="fila"><button class="btn" id="guardar" type="button">Guardar<span class="solo-cel"> en el teléfono</span><span class="solo-pc"> en la computadora</span></button><button class="btn sec" id="compartir" type="button">Compartir</button></div>
 </section>
+</main>
 
-<p class="privado">Todo se arma en tu teléfono: las fotos y los documentos no se suben a internet.</p>
+<div class="pie">
+<p class="privado">Todo se arma en tu <span class="solo-cel">teléfono:</span><span class="solo-pc">computadora:</span> las fotos y los documentos no se suben a internet.</p>
 <div class="firma">Desarrollado por <a href="https://thedomstudioweb.github.io/" target="_blank" rel="noopener">The DOM Studio Web</a> · <a href="https://wa.me/542613431216" target="_blank" rel="noopener">WhatsApp 261-3431216</a> · <a href="mailto:thedomstudioweb@gmail.com">thedomstudioweb@gmail.com</a></div>
+</div>
 </div>
 
 <script src="nucleo.js"></script>
@@ -130,6 +223,7 @@ const { PDFDocument } = PDFLib;
 const A4 = [595.28, 841.89];
 let items = []; // {tipo:'img'|'pdf'|'hoja', blob, url, paginas, nombre}
 let pdfFinal = null;
+const conMouse = matchMedia('(min-width:1000px) and (min-height:520px) and (hover:hover) and (pointer:fine)');
 
 /* ---------- páginas sueltas ---------- */
 async function agregarImagen(file, desdeCamara) {
@@ -149,12 +243,21 @@ const total = () => items.reduce((s, it) => s + (it.tipo === 'pdf' ? it.paginas 
 try { if (localStorage.getItem('esc_seguir') === '0') $('seguir').checked = false; } catch (e) {}
 $('seguir').addEventListener('change', () => { try { localStorage.setItem('esc_seguir', $('seguir').checked ? '1' : '0'); } catch (e) {} });
 let cola = Promise.resolve();
-$('in-cam').addEventListener('change', (e) => { const f = [...e.target.files]; e.target.value = ''; cola = cola.then(async () => { for (const x of f) await agregarImagen(x, true); }); });
-$('in-files').addEventListener('change', async (e) => {
-  const f = [...e.target.files]; e.target.value = '';
-  for (const x of f) { if (x.type === 'application/pdf') await agregarPdf(x); else if (x.type.startsWith('image/')) await agregarImagen(x); }
-});
+// Una foto por vez; si una falla (por ejemplo, HEIC en la computadora) avisa y sigue con las demás.
+const enCola = (tarea) => { cola = cola.then(tarea).catch((e) => { console.error(e); DS.toast('No se pudo abrir ese archivo', 'bad'); }); return cola; };
+const esPdf = (f) => f.type === 'application/pdf' || /\.pdf$/i.test(f.name);
+function sumarArchivos(files) {
+  for (const x of files) {
+    if (esPdf(x)) enCola(() => agregarPdf(x));
+    else if (x.type.startsWith('image/')) enCola(() => agregarImagen(x));
+    else DS.toast(`${x.name}: solo se suman fotos o PDF`, 'bad');
+  }
+}
+$('in-cam').addEventListener('change', (e) => { const f = [...e.target.files]; e.target.value = ''; enCola(async () => { for (const x of f) await agregarImagen(x, true); }); });
+$('in-files').addEventListener('change', (e) => { const f = [...e.target.files]; e.target.value = ''; sumarArchivos(f); });
+$('elegir-pc').addEventListener('click', () => $('in-files').click());
 
+const esc = (t) => String(t).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 function pintar() {
   pdfFinal = null; $('listo').classList.remove('ver');
   $('sec-pag').hidden = !items.length;
@@ -163,8 +266,8 @@ function pintar() {
   $('paginas').innerHTML = items.map((it, i) => {
     const num = it.tipo === 'pdf' && it.paginas > 1 ? `${n}–${n + it.paginas - 1}` : n;
     n += it.tipo === 'pdf' ? it.paginas : 1;
-    const mini = it.tipo === 'pdf' ? `<div class="mini">PDF<br><small style="font-weight:500">${it.paginas} pág.</small></div>` : `<div class="mini" style="background-image:url(${it.url})"></div>`;
-    return `<div class="pg"><span class="n">${num}</span>${it.tipo === 'hoja' ? '<span class="tag">DNI</span>' : ''}${mini}
+    const mini = it.tipo === 'pdf' ? `<div class="mini">PDF<br><small style="font-weight:500">${it.paginas} pág.</small><small class="solo-pc nom">${esc(it.nombre)}</small></div>` : `<div class="mini" style="background-image:url(${it.url})"></div>`;
+    return `<div class="pg" data-i="${i}" draggable="${conMouse.matches}"><span class="n">${num}</span>${it.tipo === 'hoja' ? '<span class="tag">DNI</span>' : ''}${mini}
       <div class="her"><button data-a="izq" data-i="${i}" aria-label="Mover antes" ${i ? '' : 'disabled'}>◀</button><button class="x" data-a="del" data-i="${i}" aria-label="Quitar">✕</button><button data-a="der" data-i="${i}" aria-label="Mover después" ${i < items.length - 1 ? '' : 'disabled'}>▶</button></div></div>`;
   }).join('');
 }
@@ -206,6 +309,36 @@ $('armar').addEventListener('click', async () => {
 $('guardar').addEventListener('click', () => pdfFinal && DS.guardarArchivo(pdfFinal, pdfFinal.nombre).then(() => DS.toast('PDF guardado', 'ok')));
 $('compartir').addEventListener('click', () => pdfFinal && DS.compartirArchivo(pdfFinal, pdfFinal.nombre, $('nombre').value));
 
+/* ---------- Computadora: ordenar arrastrando, soltar archivos y pegar ---------- */
+let llevo = -1;
+const limpiarMarcas = () => $('paginas').querySelectorAll('.antes,.despues').forEach(x => x.classList.remove('antes', 'despues'));
+const lugar = (e) => { const p = e.target.closest('.pg'); if (!p) return null; const r = p.getBoundingClientRect(); return { p, i: +p.dataset.i, despues: e.clientX > r.left + r.width / 2 }; };
+$('paginas').addEventListener('dragstart', (e) => { const p = e.target.closest('.pg'); if (!p) return; llevo = +p.dataset.i; e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', ''); p.classList.add('llevando'); });
+$('paginas').addEventListener('dragover', (e) => { if (llevo < 0) return; e.preventDefault(); limpiarMarcas(); const l = lugar(e); if (l && l.i !== llevo) l.p.classList.add(l.despues ? 'despues' : 'antes'); });
+$('paginas').addEventListener('drop', (e) => {
+  if (llevo < 0) return; e.preventDefault();
+  const l = lugar(e); if (!l || l.i === llevo) return;
+  let a = l.i + (l.despues ? 1 : 0); if (a > llevo) a--;
+  if (a !== llevo) { items.splice(a, 0, items.splice(llevo, 1)[0]); pintar(); }
+});
+$('paginas').addEventListener('dragend', () => { llevo = -1; limpiarMarcas(); $('paginas').querySelectorAll('.llevando').forEach(x => x.classList.remove('llevando')); });
+const traeArchivos = (e) => e.dataTransfer && [...e.dataTransfer.types].includes('Files');
+const marcarSoltar = (e) => {
+  const s = e && e.target.closest ? e.target.closest('.slot') : null;
+  document.body.classList.toggle('soltando', !!e && !s);
+  document.querySelectorAll('.slot').forEach(x => x.classList.toggle('soltar-aca', x === s));
+};
+window.addEventListener('dragover', (e) => { if (!traeArchivos(e)) return; e.preventDefault(); marcarSoltar(e); });
+window.addEventListener('dragleave', (e) => { if (!e.relatedTarget) marcarSoltar(null); });
+window.addEventListener('drop', (e) => {
+  if (!traeArchivos(e)) return; e.preventDefault(); marcarSoltar(null);
+  const f = [...e.dataTransfer.files], s = e.target.closest('.slot');
+  if (!s) return sumarArchivos(f);
+  const foto = f.find(x => x.type.startsWith('image/'));
+  if (foto) enCola(() => { objetivo = +s.dataset.lado; return cargarLado(foto); }); else DS.toast('Para el DNI hace falta una foto', 'bad');
+});
+window.addEventListener('paste', (e) => { const f = [...(e.clipboardData ? e.clipboardData.files : [])]; if (f.length) { e.preventDefault(); sumarArchivos(f); } });
+
 /* ---------- DNI frente y dorso en una hoja ---------- */
 const lados = [null, null]; let objetivo = 0, tam = 'grande';
 const slots = [...document.querySelectorAll('.slot')];
@@ -218,8 +351,9 @@ async function cargarLado(file) {
   lados[objetivo] = c; slots[objetivo].classList.add('listo'); slots[objetivo].style.backgroundImage = `url(${c.toDataURL('image/jpeg', .7)})`;
   if (objetivo === 0 && !lados[1]) { objetivo = 1; DS.toast('Ahora el dorso', '', 1800); }
   dibujarHoja();
+  if (conMouse.matches) $('dni-out').scrollIntoView({ block: 'nearest' });
 }
-['dni-cam', 'dni-file'].forEach(id => $(id).addEventListener('change', async (e) => { const f = e.target.files[0]; e.target.value = ''; if (f) await cargarLado(f); }));
+['dni-cam', 'dni-file'].forEach(id => $(id).addEventListener('change', async (e) => { const f = e.target.files[0]; e.target.value = ''; if (f) enCola(() => cargarLado(f)); }));
 $('seg-tam').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; tam = b.dataset.v; $('seg-tam').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); dibujarHoja(); });
 function cajas() { const w = tam === 'real' ? 85.6 : 170, h = w * 54 / 85.6, x = (210 - w) / 2, gap = tam === 'real' ? 20 : 18, y0 = (297 - (h * 2 + gap)) / 2; return [{ x, y: y0, w, h }, { x, y: y0 + h + gap, w, h }]; }
 function hojaCanvas(ancho) {
