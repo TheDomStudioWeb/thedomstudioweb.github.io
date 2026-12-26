@@ -1,0 +1,174 @@
+/* Vista de PC compartida por /precios y /servicios. En el celular los
+   contenedores nuevos no existen para el diseño (display:contents). */
+.lado,.mesa,.vista,.col{display:contents}
+#cuenta,#cierre,.pasos,.ladopie{display:none}
+
+@media screen and (min-width:1100px){
+.conpc{--pc:var(--goldt)}
+.conpc.serv{--pc:var(--acct)}
+.conpc body{padding:0}
+.conpc .wrap{max-width:none;grid-template-columns:320px minmax(0,1fr);gap:0;min-height:100vh}
+
+/* La cuenta: cada paso es un renglón con su importe, y abajo el resultado */
+.conpc .lado{display:flex;flex-direction:column;position:sticky;top:0;height:100vh;overflow-y:auto;padding:28px 24px 22px;border-right:1px solid var(--line);background:var(--panel)}
+.conpc .lado header{gap:12px;padding-bottom:22px}
+.conpc .lado header h1{font-size:21px}
+.conpc .lado header p{font-size:12px;letter-spacing:0;line-height:1.35}
+.conpc #cuenta{display:grid;border-top:1px solid var(--line)}
+.conpc #cuenta button{display:flex;align-items:baseline;gap:8px;width:100%;min-height:50px;padding:14px 0 12px;background:none;border:0;border-bottom:1px solid var(--line);color:var(--fg);font:500 14px/1.4 'Montserrat',sans-serif;text-align:left;cursor:pointer}
+.conpc #cuenta i{flex:1;min-width:12px;border-bottom:1px dotted var(--mut);transform:translateY(-3px);opacity:.7}
+.conpc #cuenta b{font-weight:600;white-space:nowrap;color:var(--mut);font-variant-numeric:tabular-nums}
+.conpc #cuenta b:empty{display:none}
+.conpc #cuenta i:has(+b:empty){visibility:hidden}
+.conpc #cuenta button:hover .cn{color:var(--pc)}
+.conpc #cuenta button[aria-current]{color:var(--pc);font-weight:700;border-bottom-color:var(--pc)}
+.conpc #cuenta button[aria-current] b{color:var(--pc)}
+.conpc #cuenta button[aria-current] i{border-color:var(--pc)}
+.conpc #cuenta button:focus-visible{outline:2px solid var(--pc);outline-offset:2px}
+.conpc #cierre{display:grid;gap:14px;padding:22px 0}
+.conpc #cierre span{display:block;font-size:13px;color:var(--mut)}
+.conpc #cierre b{font:600 16px/1.3 'Montserrat',sans-serif;font-variant-numeric:tabular-nums}
+.conpc #cierre div:first-child b{font:700 29px/1.2 'Cinzel',Georgia,serif}
+.conpc #cierre .ok{color:var(--ok)}.conpc #cierre .bad{color:var(--bad)}
+.conpc .ladopie{display:grid;gap:6px;margin-top:auto;font-size:13px;color:var(--mut)}
+.conpc .ladopie a{color:var(--pc)}
+
+/* La mesa de trabajo: un paso por vez */
+.conpc .mesa{display:flex;flex-direction:column;gap:20px;min-width:0;max-width:1400px;padding:28px 36px 24px}
+.conpc .vista{display:none}
+.conpc .vista.on{display:grid;gap:20px;grid-template-columns:minmax(0,1fr);align-content:start}
+.conpc:not([data-paso="0"]) .intro{display:none}
+.conpc .manual{display:none}
+.conpc .lead{max-width:92ch;font-size:15px}
+.conpc .bar-ex{background:none;border-width:0 0 1px;padding:0 0 16px;order:-1}
+.conpc .bar-ex span{font-size:13px}
+.conpc section.card{padding:0;background:none;border:0;gap:16px}
+.conpc section.card>h2{font-size:28px}
+.conpc section.card>h2:focus{outline:0}
+.conpc section.card>.hint{max-width:100ch;font-size:14px}
+.conpc .pasos{display:flex;gap:12px;border-top:1px solid var(--line);padding-top:18px;margin-top:4px}
+.conpc .pasos :is(.pri,.sig){margin-left:auto}
+.conpc .mesa>footer{margin-top:auto;padding-top:18px}
+.conpc .in input,.conpc .txt{min-height:42px;padding-block:8px;font-size:15px}
+.conpc .in input{min-height:40px}
+.conpc textarea.txt{min-height:110px;font-size:14px}
+.conpc .x{min-height:42px}
+
+/* Dos columnas: lo que se carga a la izquierda, cómo se usa a la derecha */
+.conpc .dos{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:44px;align-items:start}
+.conpc .dos>.col{display:grid;gap:16px;min-width:0;align-content:start}
+.conpc .dos>.col+.col{position:relative}
+.conpc .dos>.col+.col:before{content:"";position:absolute;left:-22px;top:0;bottom:0;border-left:1px solid var(--line)}
+
+/* Las filas repetidas se leen como planilla: los rótulos van una sola vez */
+.conpc .fix+.fix label,.conpc .cat+.cat label,.conpc .row+.row label,.conpc .lrow+.lrow label,.conpc .rv+.rv .rv-in label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.conpc .fix+.fix{position:relative}
+}
+
+/* ---------- DOMino Ganancias ---------- */
+@media screen and (min-width:1100px){
+.conpc .cat{position:relative;display:flex;background:none;border:0;padding:0}
+.conpc .cat .nm{display:contents}
+.conpc .cat .fld{flex:1 1 0}
+.conpc .cat .nm .fld{flex-grow:1.5}
+.conpc .cat .x{order:9;flex:none;width:44px}
+.conpc #cats{gap:8px!important}
+.conpc .opt{padding:10px 12px}
+
+.conpc .lhead,.conpc .prow{grid-template-columns:minmax(0,2.4fr) minmax(0,1.2fr) 110px 90px 130px 120px}
+.conpc .lhead{font-size:13px;letter-spacing:0}
+.conpc .plist{gap:0;border-top:1px solid var(--line)}
+.conpc .prow{min-height:46px;padding:8px 12px;font-size:14px;background:none;border:0;border-bottom:1px solid var(--line);border-radius:0;font-variant-numeric:tabular-nums}
+.conpc .prow:hover{background:var(--panel)}
+.conpc .prow[aria-expanded=true]{background:var(--panel2);box-shadow:inset 3px 0 var(--gold)}
+.conpc .prods{display:flex;flex-wrap:wrap;gap:12px;align-items:end}
+.conpc .prods .fld{flex:none;width:220px}
+.conpc .prods .tools{flex:1;min-width:420px}
+.conpc .prods .chips{order:3;width:100%;flex-wrap:wrap}
+
+/* Producto abierto: la lista queda a la izquierda y la ficha al lado */
+.conpc .plist:has(.ped){grid-template-columns:minmax(0,1fr) minmax(500px,1.15fr);grid-template-rows:repeat(var(--filas),auto) 1fr;column-gap:24px}
+.conpc .plist:has(.ped) .prow{grid-column:1;grid-template-columns:minmax(0,1fr) 84px 104px}
+.conpc .lista:has(.ped) .lhead{grid-template-columns:minmax(0,1fr) 84px 104px;width:calc((100% - 24px)*1/2.15);max-width:calc(100% - 524px)}
+.conpc .lista:has(.ped) .lhead :is(:nth-child(2),:nth-child(4),:nth-child(6)),.conpc .plist:has(.ped) :is(.rr,.rm,.rg){display:none}
+.conpc .ped{grid-column:2;grid-row:1/-1;align-self:start;position:sticky;top:20px;grid-template-columns:minmax(0,1fr);gap:16px;max-height:calc(100vh - 40px);overflow-y:auto;margin:0;padding:0 20px 20px}
+.conpc .ped .ptop{order:-1;position:sticky;top:0;z-index:1;margin:0 -20px;padding:14px 20px;border:0;border-bottom:1px solid var(--gold);border-radius:0;background:var(--panel2)}
+.conpc .ped .ptop .pt-l{letter-spacing:0;text-transform:none;font-size:13px}
+.conpc .ped .res{border-left:0;padding:16px 0 0;border-top:1px solid var(--line)}
+.conpc .ped .res .big{display:none}
+
+.conpc .rv{grid-template-columns:minmax(0,1.1fr) 190px minmax(0,2.4fr);column-gap:28px;align-items:center;background:none;border-width:0 0 1px;border-radius:0;margin:0;padding:12px 0;position:relative}
+.conpc .rv-h{display:block}
+.conpc .rv-c{display:block}
+.conpc .rv-k{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:28px}
+.conpc .rv-k b{white-space:nowrap}
+.conpc #rvsum{display:grid;gap:12px}
+.conpc #rvlist{border-top:1px solid var(--line)}
+.conpc #rvsum .kv{grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.conpc #rvsum .kv div{display:flex;flex-direction:column;justify-content:space-between;gap:4px}
+.conpc #rvsum .kv b{font-size:19px}
+
+.conpc .cierre{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:36px 44px;align-items:start}
+.conpc .cierre>.col{display:grid;gap:32px;min-width:0}
+.conpc .cierre>.col+.col section+section{border-top:1px solid var(--line);padding-top:28px}
+.conpc .cierre .card>h2{font-size:23px}
+.conpc table{font-size:14px}
+.conpc .oferta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.conpc .oferta>*{padding:28px;align-content:start;gap:16px}
+.conpc .oferta h2{font-size:22px}
+.conpc .oferta p{font-size:15px}
+.conpc .upg .btn{display:inline-grid;place-items:center;text-decoration:none}
+}
+
+/* ---------- DOMino Ganancias por Servicio ---------- */
+@media screen and (min-width:1100px){
+.conpc .row{position:relative;grid-template-columns:minmax(0,1.9fr) 80px 128px 138px 92px minmax(0,1.9fr) 44px;gap:10px;padding:7px 0}
+.conpc .row:first-child{border-top:0}
+.conpc .row .cu{grid-column:6;grid-row:1;align-self:end;min-height:42px;display:grid;align-content:center;line-height:1.35;padding-left:6px}
+.conpc .row .x{grid-column:7;grid-row:1}
+.conpc .row.falta{border-left:0;box-shadow:inset 3px 0 var(--bad);padding-left:10px}
+.conpc .fld:has(>#q-ins){max-width:420px}
+.conpc .vista section+.dos{border-top:1px solid var(--line);padding-top:24px}
+.conpc .vista section+.dos .card>h2{font-size:23px}
+.conpc.serv .mesa>footer{border:0}
+.conpc.serv .fine{margin:0}
+
+.conpc .it{margin:0;background:none;border-width:0 0 1px}
+.conpc #litems{border-top:1px solid var(--line)}
+.conpc .it>summary{padding:12px 4px}
+.conpc .it>summary:hover b{color:var(--pc)}
+.conpc .it[open]>summary b{font-size:18px}
+.conpc .it .bd{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:32px;padding:8px 4px 26px;align-items:start}
+.conpc .it .bd>.col{display:grid;gap:16px;min-width:0;align-content:start}
+.conpc .it .bd>.col+.col{position:sticky;top:20px}
+.conpc .it .res{order:-1;padding:18px 20px;background:var(--panel)}
+.conpc .it .g3{grid-template-columns:repeat(2,minmax(0,1fr))}
+.conpc .it .g3+.g3{grid-template-columns:repeat(3,minmax(0,1fr));align-items:end}
+.conpc .res .sub span{letter-spacing:0;text-transform:none;font-size:12px}
+.conpc .lrow{position:relative;grid-template-columns:minmax(0,2fr) 76px minmax(0,1.1fr) 90px 44px}
+.conpc .lc{align-self:end;min-height:42px;display:grid;align-items:center;justify-items:end}
+.conpc .kpi{grid-template-columns:repeat(4,minmax(0,1fr)) minmax(0,1.3fr);gap:0;border-block:1px solid var(--line)}
+.conpc .kpi div{background:none;border:0;padding:16px 16px 16px 0;display:flex;flex-direction:column;gap:4px}
+.conpc .kpi small{letter-spacing:0;text-transform:none;font-size:13px}
+}
+
+/* ---------- Notebooks chicas y tablets acostadas ---------- */
+@media screen and (min-width:1100px) and (max-width:1380px){
+.conpc .wrap{grid-template-columns:264px minmax(0,1fr)}
+.conpc .lado{padding:22px 18px 18px}
+.conpc .lado header h1{font-size:18px}
+.conpc #cuenta button{min-height:46px;padding:12px 0 10px;font-size:13.5px}
+.conpc #cierre div:first-child b{font-size:25px}
+.conpc .mesa{padding:24px 26px 20px}
+}
+@media screen and (min-width:1100px) and (max-width:1240px){
+.conpc .plist:has(.ped){grid-template-columns:minmax(0,1fr) 450px}
+.conpc .plist:has(.ped) .prow{grid-template-columns:minmax(0,1fr) 92px}
+.conpc .lista:has(.ped) .lhead{grid-template-columns:minmax(0,1fr) 92px;width:auto;max-width:calc(100% - 474px)}
+.conpc .lista:has(.ped) .lhead :nth-child(3),.conpc .plist:has(.ped) .rk{display:none}
+.conpc .row{grid-template-columns:minmax(0,1fr) 80px 128px 138px 92px 44px}
+.conpc .row .x{grid-column:6}
+.conpc .row .cu{grid-column:1/-1;grid-row:2;min-height:0;padding-left:0}
+.conpc .it .bd{grid-template-columns:minmax(0,1fr)}
+.conpc .it .bd>.col+.col{position:static}
+}
