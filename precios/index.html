@@ -101,7 +101,7 @@ select.txt{appearance:auto}
 .warn{margin:0;background:var(--panel);border:1px solid var(--bad);color:var(--fg);padding:10px 12px;font-size:14px}
 .warn b{color:var(--bad)}
 .pager{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
-details.how p{margin:8px 0 0;font-size:13.5px}details.how ul{margin:8px 0;padding-left:20px;display:grid;gap:4px;font-size:13.5px}.upg{border:1px dashed var(--gold,var(--line));padding:14px;display:grid;gap:8px;background:var(--panel)}.upg h2{font-size:17px;margin:0}.upg p{margin:0;font-size:14px}details.how{border:1px solid var(--line);padding:10px 12px;background:var(--panel)}details.how summary{cursor:pointer;font-weight:600;font-size:14px;min-height:32px}details.how ol{margin:8px 0;padding-left:20px}.imp{background:var(--panel2);border:1px solid var(--line);padding:14px;display:grid;gap:10px}
+details.how p{margin:8px 0 0;font-size:13.5px}details.how ul{margin:8px 0;padding-left:20px;display:grid;gap:4px;font-size:13.5px}.upg{border:1px dashed var(--gold,var(--line));padding:14px;display:grid;gap:8px;background:var(--panel)}.upg h2{font-size:17px;margin:0}.upg p{margin:0;font-size:14px}.upg .row{display:flex;flex-wrap:wrap;gap:10px}.upg a.btn{display:inline-grid;place-items:center;text-decoration:none}details.how{border:1px solid var(--line);padding:10px 12px;background:var(--panel)}details.how summary{cursor:pointer;font-weight:600;font-size:14px;min-height:32px}details.how ol{margin:8px 0;padding-left:20px}.imp{background:var(--panel2);border:1px solid var(--line);padding:14px;display:grid;gap:10px}
 .copybox{width:100%;min-height:130px;background:var(--field);color:var(--fg);border:1px solid var(--fieldline);font:13px/1.5 'Montserrat',sans-serif;padding:10px;border-radius:3px}
 .tbl{overflow-x:auto}
 table{border-collapse:collapse;width:100%;font-size:13px}
@@ -248,7 +248,7 @@ select.txt{appearance:auto}
 .warn{margin:0;background:var(--panel);border:1px solid var(--bad);color:var(--fg);padding:10px 12px;font-size:14px}
 .warn b{color:var(--bad)}
 .pager{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
-details.how p{margin:8px 0 0;font-size:13.5px}details.how ul{margin:8px 0;padding-left:20px;display:grid;gap:4px;font-size:13.5px}.upg{border:1px dashed var(--gold,var(--line));padding:14px;display:grid;gap:8px;background:var(--panel)}.upg h2{font-size:17px;margin:0}.upg p{margin:0;font-size:14px}details.how{border:1px solid var(--line);padding:10px 12px;background:var(--panel)}details.how summary{cursor:pointer;font-weight:600;font-size:14px;min-height:32px}details.how ol{margin:8px 0;padding-left:20px}.imp{background:var(--panel2);border:1px solid var(--line);padding:14px;display:grid;gap:10px}
+details.how p{margin:8px 0 0;font-size:13.5px}details.how ul{margin:8px 0;padding-left:20px;display:grid;gap:4px;font-size:13.5px}.upg{border:1px dashed var(--gold,var(--line));padding:14px;display:grid;gap:8px;background:var(--panel)}.upg h2{font-size:17px;margin:0}.upg p{margin:0;font-size:14px}.upg .row{display:flex;flex-wrap:wrap;gap:10px}.upg a.btn{display:inline-grid;place-items:center;text-decoration:none}details.how{border:1px solid var(--line);padding:10px 12px;background:var(--panel)}details.how summary{cursor:pointer;font-weight:600;font-size:14px;min-height:32px}details.how ol{margin:8px 0;padding-left:20px}.imp{background:var(--panel2);border:1px solid var(--line);padding:14px;display:grid;gap:10px}
 .copybox{width:100%;min-height:130px;background:var(--field);color:var(--fg);border:1px solid var(--fieldline);font:13px/1.5 'Montserrat',sans-serif;padding:10px;border-radius:3px}
 .tbl{overflow-x:auto}
 table{border-collapse:collapse;width:100%;font-size:13px}
@@ -451,12 +451,12 @@ footer a{color:var(--goldt)}
   <textarea class="copybox" id="copybox" readonly hidden aria-label="Texto para copiar"></textarea>
 
   </div>
-  <div class="vista" id="a-medida" data-nombre="Versión a medida">
+  <div class="vista" id="a-medida" data-nombre="Cobrar y controlar stock">
   <div class="col oferta">
   <section class="upg" aria-labelledby="hup">
-    <h2 id="hup">Esta es la versión gratuita</h2>
-    <p>Calcula tus precios y tu punto de equilibrio. Si querés una versión que <b>controle tu stock</b> y te muestre la <b>ganancia real sobre lo que vendiste</b>, escribinos y la armamos para tu negocio.</p>
-    <div class="row"><a class="btn pri" id="upgwa" href="https://wa.me/5492613431216?text=Hola%2C%20us%C3%A9%20DOMino%20Ganancias%20y%20quiero%20la%20versi%C3%B3n%20con%20stock%20y%20ganancia%20real%20sobre%20lo%20vendido." target="_blank" rel="noopener">Quiero la versión con stock y ganancia real</a></div>
+    <h2 id="hup">¿Tenés un kiosco o almacén? Sumale DOMino Caja</h2>
+    <p>Acá calculás a cuánto vender. Con DOMino Caja cobrás con esos precios desde el celular, <b>controlás tu stock</b> y ves cada día la <b>ganancia real sobre lo que vendiste</b>. Tus productos y gastos se pasan de una a la otra. La probás 30 días gratis.</p>
+    <div class="row"><a class="btn pri" href="https://thedomstudioweb.github.io/caja/" target="_blank" rel="noopener">Probar DOMino Caja</a><a class="btn" href="https://thedomstudioweb.github.io/caja/?demo" target="_blank" rel="noopener">Ver un ejemplo</a></div>
   </section>
 
   <div class="cta">
