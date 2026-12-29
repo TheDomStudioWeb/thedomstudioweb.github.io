@@ -382,9 +382,9 @@
   "bajada": "Su pantalla de inicio, hecha ciudad",
   "gondola": "apps",
   "icono": "ciudad/iconos/ciudad.svg",
-  "url": "",
-  "modelo": "pronto",
-  "precio": "Próximamente",
+  "url": "https://github.com/TheDomStudioWeb/DOM-Store/raw/descargas/CiudadDeAplicaciones.apk",
+  "modelo": "pago",
+  "precio": "$24.900, pago único por teléfono",
   "descripcion": "Pantalla de inicio en 3D para teléfonos Android de gama alta. Cada aplicación es un edificio y los barrios se arman solos: Comunicación, Banca, Entretenimiento. Toca un edificio, la cámara baja, cruza la puerta y la aplicación se abre.",
   "incluye": [
    "Una ciudad en 3D con sus propias aplicaciones",
@@ -394,7 +394,7 @@
    "Sus widgets de siempre, dentro de la ciudad"
   ],
   "tipo": "apk",
-  "aviso": "Para teléfonos de gama alta con Android 11 o más nuevo."
+  "aviso": "Para teléfonos de gama alta con Android 11 o más nuevo. Se instala desde el archivo descargado: el teléfono le pedirá permiso para instalarlo. Si no la compra, a los 30 días la ciudad se cierra y le queda la lista de sus aplicaciones."
  },
  {
   "id": "redes",
