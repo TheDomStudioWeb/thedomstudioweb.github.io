@@ -9,7 +9,7 @@ $('#planes').innerHTML = [['Presencia', 'Su vitrina digital.', ['DiseÃ±o de estÃ
   .map(([n, b, l]) => `<div class="plan"><div><h3>${n}</h3><p>${b}</p></div><ul>${l.map(x => `<li>${x}</li>`).join('')}</ul><a class="btn" href="${wa(`Hola Daniel, quiero consultar por el Paquete ${n}.`)}" ${fuera}>Consultar</a></div>`).join('');
 
 const proyectos = await (await fetch('ciudad/proyectos.json')).json(), porId = Object.fromEntries(proyectos.map(x => [x.id, x]));
-const corto = n => n.replace(/^DOMino /, ''), esObra = a => a.modelo === 'pronto', BARRIO = { centros: 2, herramientas: 3, apps: 4 };
+const corto = n => n.replace(/^DOMino |:.*$/g, ''), esObra = a => a.modelo === 'pronto', BARRIO = { centros: 2, herramientas: 3, apps: 4 };
 const orden = ['centros', 'herramientas', 'apps'].flatMap(g => proyectos.filter(a => a.gondola === g));
 const letras = ['cero', 'una', 'dos', 'tres', 'cuatro', 'cinco', 'seis', 'siete', 'ocho', 'nueve', 'diez'], num = n => letras[n] || n, May = t => t[0].toUpperCase() + t.slice(1);
 const nG = proyectos.filter(a => a.gondola === 'herramientas' && a.modelo === 'gratis').length, nO = proyectos.filter(esObra).length;
