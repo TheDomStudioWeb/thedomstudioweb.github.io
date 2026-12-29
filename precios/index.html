@@ -1,4 +1,4 @@
-<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="icon" type="image/png" href="../imagenes/favicon-64.png"><link rel="apple-touch-icon" href="../imagenes/icono-512.png"><meta name="description" content="DOMino Ganancias: calculadora de precios y punto de equilibrio para negocios con muchos productos."><title>DOMino Ganancias</title>
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="icon" type="image/png" href="../imagenes/favicon-64.png"><link rel="apple-touch-icon" href="../imagenes/icono-512.png"><meta name="description" content="DOMino Ganancias: poné lo que te cuesta y a cuánto lo vendés, y mirá cuánto te queda después de pagar los gastos."><title>DOMino Ganancias</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -283,6 +283,21 @@ footer a{color:var(--goldt)}
   .ped .res{border-top:0;padding-top:0;border-left:1px solid var(--line);padding-left:20px}
 }
 @media (max-width:380px){.grid2,.ped-h{grid-template-columns:minmax(0,1fr)}.grid3{grid-template-columns:minmax(0,1fr)}.cat{grid-template-columns:minmax(0,1fr)}}
+.ped .sum div,.reparto div{padding:5px 0;font-size:14px;font-variant-numeric:tabular-nums}
+.sum b{white-space:nowrap}
+.sum div.fin{border-bottom:0;font-weight:700;font-size:17px}
+.ped .sum{gap:0}
+.gran{font:700 38px/1.15 'Cinzel',Georgia,serif;color:var(--goldt);font-variant-numeric:tabular-nums}
+.frase{margin:0;font-size:15px}
+.ptop .pt-l{letter-spacing:0;text-transform:none;font-size:13px}
+.ped-h+.ped-h{margin-top:10px}
+.aviso{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;border:1px solid var(--gold);padding:10px 12px;font-size:14px}
+details.how .cuerpo{display:grid;gap:12px;padding-top:12px}
+.conpc #mes{max-width:640px}
+.manual .btn{display:inline-grid;place-items:center;text-decoration:none}
+#veravz{justify-self:start}
+@media (max-width:1099.9px){.avz:not(.abierta)>:not(h2,#avzhint,#veravz){display:none}}
+@media (min-width:1100px){#veravz{display:none}}
 </style>
 <link rel="stylesheet" href="../calculadoras/pc.css">
 
@@ -290,95 +305,64 @@ footer a{color:var(--goldt)}
   <div class="lado">
   <header>
     <img alt="The DOM Studio Web" src="data:image/webp;base64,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">
-    <div><h1>DOMino Ganancias</h1><p>Calculadora de precios y punto de equilibrio</p></div>
+    <div><h1>DOMino Ganancias</h1><p>Cuánto te queda de lo que vendés</p></div>
   </header>
   <nav id="cuenta" aria-label="Pasos"></nav>
   <div id="cierre" aria-live="polite"></div>
   <div class="ladopie"><a href="manual-domino-ganancias.pdf" target="_blank" rel="noopener">Manual (PDF)</a><a href="../servicios/">¿Elaborás o prestás servicios? Usá Ganancias por Servicio</a></div>
   </div>
   <div class="mesa">
-  <p class="lead intro">Calculá cuánto tenés que cobrar para no perder y ganar lo que querés, aunque tengas cientos de productos. No te pide registro y los datos quedan solo en este dispositivo.</p>
+  <p class="lead intro">Poné lo que te cuesta cada producto y a cuánto lo vendés, y mirá cuánto te queda después de pagar los gastos. No te pide registro y los datos quedan solo en este dispositivo.</p>
   <div class="manual"><a class="btn pri" id="manual" href="https://thedomstudioweb.github.io/precios/manual-domino-ganancias.pdf" target="_blank" rel="noopener">Descargar el manual (PDF)</a></div>
   <div class="bar-ex"><span id="barmsg"></span><div id="barbtns"></div></div>
 
-  <div class="vista" id="costos" data-nombre="Costos fijos">
+  <div class="vista" id="costos" data-nombre="Gastos del mes">
   <section class="card" aria-labelledby="h1">
     <div class="step">Paso 1</div>
-    <h2 id="h1">Tus costos fijos del mes</h2>
-    <p class="hint">Lo que pagás todos los meses, vendas mucho o poco. Incluí lo que querés cobrar vos de sueldo.</p>
-    <details class="how"><summary>¿Qué es un costo fijo y qué es uno variable?</summary>
-      <p><b>Fijo:</b> lo pagás todos los meses <b>aunque no vendas nada</b>. Va acá, en el Paso 1.</p>
-      <ul><li>Alquiler, sueldos, tu propio sueldo, luz, internet, contador, seguros, cuota del monotributo.</li></ul>
-      <p><b>Variable:</b> aparece <b>solo cuando vendés</b> y crece con cada venta. No va acá: se carga en cada producto o en cada rubro.</p>
-      <ul><li><b>En el producto (Paso 3):</b> lo que te cuesta reponer la mercadería, y en «Otros costos» el envase, la etiqueta o el flete de cada unidad.</li><li><b>En el rubro (Paso 2):</b> la comisión de venta (tarjeta, Mercado Pago, plataformas) y los impuestos sobre la venta (por ejemplo Ingresos Brutos).</li></ul>
-      <p>Para no contar dos veces: si algo lo pagás por cada venta, es variable; si lo pagás igual vendas o no, es fijo. Si dudás, preguntate: «¿y si este mes no vendo nada, lo pago igual?». Si la respuesta es sí, es fijo.</p></details>
+    <h2 id="h1">Lo que pagás por mes</h2>
+    <p class="hint">Alquiler, luz, sueldos: lo que pagás todos los meses, vendas mucho o poco. Poné también tu sueldo. Si no sabés el número justo, poné uno aproximado. Después lo podés cambiar.</p>
     <div class="col dos"><div class="col">
     <div id="fijos" style="display:grid;gap:8px"></div>
-    <div><button class="btn sm" type="button" id="addfijo">+ Agregar costo fijo</button></div>
-    <div class="tot"><span>Total de costos fijos por mes</span><span id="totfijos"></span></div>
+    <div><button class="btn sm" type="button" id="addfijo">Agregar gasto</button></div>
+    <div class="tot"><span>Total de gastos por mes</span><span id="totfijos"></span></div>
+    <div class="fld" style="max-width:260px"><label for="dias">¿Cuántos días por mes abrís?</label><div class="in"><input id="dias" inputmode="numeric" autocomplete="off"></div></div>
+    <p class="hint" id="gdia" role="status"></p>
     </div><div class="col">
-    <div>
-      <div class="lab">¿Cómo repartimos esos costos entre tus productos?</div>
-      <div class="modo">
-        <button class="opt" type="button" data-modo="ventas" aria-pressed="false"><b>Según lo que vendo por mes</b><small>Recomendado si tenés muchos productos. Solo necesitás saber cuánto entra a la caja en un mes normal.</small></button>
-        <button class="opt" type="button" data-modo="unidad" aria-pressed="false"><b>Según las unidades de cada producto</b><small>Recomendado si tenés pocos productos y sabés cuántos vendés de cada uno.</small></button>
-      </div>
-    </div>
-    <div class="fld" id="ventasbox" style="max-width:380px"><label for="ventas">Ventas estimadas por mes (en pesos)</label><div class="in"><b>$</b><input id="ventas" inputmode="decimal" autocomplete="off"></div><div class="hint" style="margin-top:3px;font-size:12px">Lo que entra a la caja en un mes normal, antes de pagar nada.</div></div>
+    <details class="how" id="detcom"><summary>Comisiones e impuestos por venta</summary><div class="cuerpo">
+      <div class="grid2"><div class="fld"><label for="gcom">Comisión de tarjeta y QR</label><div class="in"><input id="gcom" data-gen="com" inputmode="decimal" autocomplete="off"><b>%</b></div></div>
+      <div class="fld"><label for="gimp">Impuestos sobre la venta</label><div class="in"><input id="gimp" data-gen="imp" inputmode="decimal" autocomplete="off"><b>%</b></div></div></div>
+      <p class="hint">Valen para todos tus productos. Si cambian según el rubro, se cargan en las opciones avanzadas. Si sos monotributista, poné la cuota como gasto del mes.</p></div></details>
+    <details class="how" id="detfac"><summary>Opcional: ver la parte de los gastos en cada venta</summary><div class="cuerpo">
+      <p class="hint" style="margin:0">Si querés ver cómo se reparten tus gastos dentro de tus ventas, contame cuánto vendiste en total. Si preferís no ponerlo, igual te digo cuánto tenés que vender para cubrirlos.</p>
+      <div class="grid2" id="ventasbox"><div class="fld"><label for="ventas">Total vendido</label><div class="in"><b>$</b><input id="ventas" inputmode="decimal" autocomplete="off"></div></div>
+      <div class="fld"><label for="meses">En</label><select class="txt" id="meses"><option value="1">1 mes</option><option value="6">6 meses</option></select></div></div>
+      <p class="hint" id="unihint" hidden>Elegiste repartir los gastos según las unidades de cada producto. Se cambia en las opciones avanzadas.</p></div></details>
     <p class="warn" id="fixwarn" role="status" hidden></p>
+    <details class="how"><summary>¿Qué va acá y qué no?</summary>
+      <p><b>Va acá</b> lo que pagás aunque un mes no vendas nada: alquiler, sueldos, luz, internet, contador, seguros, cuota del monotributo.</p>
+      <p><b>No va acá</b> lo que crece con cada venta: la mercadería y el envase se cargan en cada producto; la comisión de la tarjeta y los impuestos por venta, en el cuadro de arriba.</p></details>
     </div></div>
-  </section>
-
-  </div>
-  <div class="vista" id="rubros" data-nombre="Rubros">
-  <section class="card" aria-labelledby="h2r">
-    <div class="step">Paso 2</div>
-    <h2 id="h2r">Tus rubros</h2>
-    <p class="hint">Agrupá tus productos (por ejemplo carnicería, kiosco, almacén). Cada rubro define el margen, la comisión y los impuestos que usan <b>todos</b> sus productos, así no los cargás uno por uno. Si un producto es distinto, lo cambiás solo en ese producto.</p>
-    
-    <div class="col dos reglas"><div class="col">
-    <div class="lab" style="margin:10px 0 4px">¿Sos responsable inscripto en IVA?</div>
-    <div class="modo">
-      <button class="opt" type="button" data-ri="0" aria-pressed="true"><b>No (monotributo u otro)</b><small>El IVA de tus compras es un costo más: cargalo adentro del costo.</small></button>
-      <button class="opt" type="button" data-ri="1" aria-pressed="false"><b>Sí, soy responsable inscripto</b><small>Cargás los costos sin IVA y te muestro el precio sin IVA y con IVA.</small></button>
-    </div>
-    <p class="hint" id="rihelp"></p>
-    <details class="how"><summary>¿Cómo cambia el IVA el costo del producto? Un ejemplo</summary>
-      <p>Comprás un producto a <b>$1.210</b> con IVA (21 %): $1.000 de neto + $210 de IVA.</p>
-      <ul><li><b>Monotributo u otro:</b> el IVA no lo podés recuperar, así que tu costo es <b>$1.210</b>. Cargás $1.210 y el precio que ves es el que cobrás.</li><li><b>Responsable inscripto:</b> ese IVA lo recuperás contra el que cobrás en tus ventas, así que tu costo real es <b>$1.000</b>. Cargás $1.000 (el neto de la factura) y te muestro el precio sin IVA y el precio final con IVA.</li></ul>
-      <p>La comisión, los impuestos y los costos fijos se calculan sobre el precio <b>sin IVA</b>, porque el IVA que cobrás no es tuyo: lo ingresás a ARCA. Cada rubro tiene su alícuota (21 % en general, 10,5 % en algunos alimentos): confirmala con tu contador.</p></details>
-    </div><div class="col">
-    <div class="lab" style="margin:10px 0 4px">¿Cómo querés cargar tu ganancia?</div>
-    <div class="modo">
-      <button class="opt" type="button" data-mm="margen" aria-pressed="true"><b>Margen sobre el precio</b><small>De cada $100 que cobrás, cuántos te quedan limpios.</small></button>
-      <button class="opt" type="button" data-mm="recargo" aria-pressed="false"><b>Recargo sobre el costo</b><small>El «le pongo 100 %» de siempre: cuánto le sumás a lo que te costó. Puede ser 100 %, 1.000 % o más.</small></button>
-    </div>
-    <p class="hint" id="mmhelp"></p>
-    </div></div>
-    <div id="cats" style="display:grid;gap:10px"></div>
-    <div><button class="btn sm" type="button" id="addcat">+ Agregar rubro</button></div>
   </section>
 
   </div>
   <div class="vista" id="productos" data-nombre="Productos">
   <section class="card" aria-labelledby="h2">
-    <div class="step">Paso 3</div>
+    <div class="step">Paso 2</div>
     <h2 id="h2">Tus productos</h2>
-    <p class="hint">Cargá el costo de <b>reponer</b> cada producto, no lo que te costó la última vez: es lo que vas a pagar para volver a tenerlo. <b>Si no sos responsable inscripto, el costo lleva el IVA incluido</b> (tal cual lo pagaste); si lo sos, va <b>sin IVA</b>. Filtrá por rubro o buscá por nombre para encontrar cualquier producto rápido.</p>
+    <p class="hint" id="prodhint"></p>
+    <div class="aviso" id="avisopct" hidden><span>Estás calculando los precios desde un porcentaje de ganancia.</span><button class="btn sm" type="button" data-desde="publico">Partir de mi valor al público</button></div>
     <div class="col prods">
-    <div class="fld" style="max-width:340px"><label for="round">Redondear los precios hacia arriba a</label>
-      <select class="txt" id="round"><option value="0">Sin redondeo</option><option value="10">$ 10</option><option value="50">$ 50</option><option value="100">$ 100</option><option value="500">$ 500</option></select></div>
     <div class="chips" id="chips" role="group" aria-label="Filtrar por rubro"></div>
     <div class="tools">
       <input class="txt" id="qs" type="search" placeholder="Buscar producto…" aria-label="Buscar producto" autocomplete="off">
-      <button class="btn pri" type="button" id="addprod">+ Producto</button>
+      <button class="btn pri" type="button" id="addprod">Agregar producto</button>
       <button class="btn" type="button" id="btnimp">Importar de Excel</button>
     </div>
     </div>
     <div class="imp" id="imp" hidden>
       <div class="lab" style="margin:0">Pegá tus productos desde Excel o una planilla</div>
-      <p class="hint">Una fila por producto, con estas columnas en este orden: <b>Producto, Rubro, Costo, Otros costos, Unidades por mes, Cantidad comprada</b>. Todas menos Producto y Costo son opcionales (con o sin encabezado funciona igual). Copiá las celdas en Excel y pegalas acá, o elegí un archivo .csv.</p>
-      <textarea class="copybox" id="imptxt" aria-label="Productos para importar" placeholder="Aceite girasol 900 ml&#9;Almacén&#9;2400"></textarea>
+      <p class="hint">Una fila por producto. Con encabezado, las columnas van en cualquier orden: <b>Producto, Rubro, Costo, Valor al público, Otros costos, Unidades por mes, Cantidad comprada</b>. Solo hacen falta Producto y Costo. Copiá las celdas en Excel y pegalas acá, o elegí un archivo .csv.</p>
+      <textarea class="copybox" id="imptxt" aria-label="Productos para importar" placeholder="Producto&#9;Costo&#9;Valor al público&#10;Aceite girasol 900 ml&#9;2400&#9;3000"></textarea>
       <div class="tools">
         <input type="file" id="impfile" accept=".csv,.txt,.tsv,text/csv,text/plain" aria-label="Elegir archivo CSV">
         <button class="btn sm" type="button" id="imphead">Copiar encabezado</button>
@@ -390,56 +374,45 @@ footer a{color:var(--goldt)}
 <p class="hint">Próximamente: sacar la foto acá mismo, sin salir de la herramienta.</p>
     </div>
     <div class="col lista">
-    <div class="lhead" aria-hidden="true"><span>Producto</span><span>Rubro</span><span>Costo</span><span>Margen</span><span>Precio</span><span>Ganancia</span></div>
+    <div class="lhead" aria-hidden="true"><span>Producto</span><span>Rubro</span><span>Te cuesta</span><span>Te deja</span><span>Valor al público</span><span>Tu ganancia</span></div>
     <div class="plist" id="plist"></div>
     </div>
     <div class="pager"><span class="hint" id="pcount"></span><button class="btn sm" type="button" id="more" hidden>Mostrar más</button></div>
   </section>
 
   </div>
-  <div class="vista" id="precios" data-nombre="Precios de hoy">
-  <section class="card" aria-labelledby="h2rv">
-    <div class="step">Paso 4</div>
-    <h2 id="h2rv">Revisá tus precios de hoy</h2>
-    <p class="hint">Escribí a cuánto vendés hoy cada producto y te digo <b>cuánto ganás de verdad</b> (después de comisión, impuestos y costos fijos) y si es un buen negocio. Es el cálculo inverso: en vez de partir del margen, parte de tu precio. Ejemplo: comprás a $1.000 y vendés a $2.000 es un <b>recargo del 100 % sobre el costo</b>, pero tu margen sobre el precio es del 50 % antes de pagar costos fijos.</p>
-    <div id="rvsum"></div>
-    <div id="rvlist"></div>
-    <div class="pager"><span class="hint" id="rvcount"></span><button class="btn sm" type="button" id="rvmore" hidden>Mostrar más</button></div>
-  </section>
-
-  </div>
-  <div class="vista" id="resumen" data-nombre="Resumen y pruebas">
+  <div class="vista" id="resumen" data-nombre="Tu ganancia">
   <div class="col cierre"><div class="col">
   <section class="card" aria-labelledby="h3">
-    <div class="step">Paso 5</div>
-    <h2 id="h3">El resumen de tu negocio</h2>
+    <div class="step">Paso 3</div>
+    <h2 id="h3">Tu ganancia del mes</h2>
     <div id="warns"></div>
-    <div class="tbl"><table><thead><tr><th>Rubro</th><th>Productos</th><th>Margen real</th></tr></thead><tbody id="tbody"></tbody></table></div>
-    <div class="sum" id="sum"></div>
-    <div id="be" class="hint" style="font-size:15px;color:var(--fg)"></div>
+    <div id="mes" style="display:grid;gap:12px" aria-live="polite"></div>
+  </section>
+
+  <section class="card" aria-labelledby="h3r" id="porrubro">
+    <h2 id="h3r">Cuánto deja cada rubro</h2>
+    <div class="tbl"><table><thead><tr><th>Rubro</th><th>Productos</th><th id="thdeja"></th></tr></thead><tbody id="tbody"></tbody></table></div>
+    <p class="hint" id="flojos"></p>
   </section>
 
   </div><div class="col">
-  <section class="card" aria-labelledby="h4">
-    <div class="step">Paso 6</div>
-    <h2 id="h4">¿Y si vendés menos (o más)?</h2>
-    <p class="hint">Movela para ver qué pasa con tu resultado del mes si vendés distinto a lo que pensaste.</p>
+  <section class="card" aria-labelledby="h4" id="simula">
+    <h2 id="h4">¿Y si vendés menos, o más?</h2>
+    <p class="hint">Movela para ver qué pasa con tu mes.</p>
     <div><label for="esc">Ventas del mes: <span id="escv"></span></label><input type="range" id="esc" min="0" max="150" step="5"></div>
     <div class="kv" id="simkv"></div>
     <div id="simres" class="pill" style="font-size:17px"></div>
   </section>
 
   <section class="card" aria-labelledby="h5">
-    <div class="step">Paso 7</div>
-    <h2 id="h5">¿Y si suben tus costos?</h2>
-    <p class="hint">Con inflación, los costos se mueven. Probá un aumento: cada producto te muestra su precio nuevo al abrirlo. Suponemos que tus ventas suben junto con los precios.</p>
+    <h2 id="h5">¿Te aumentó el proveedor?</h2>
+    <p class="hint" id="aumhint"></p>
     <div class="grid2" style="max-width:520px">
-      <div class="fld"><label for="aum">Aumento de costos (%)</label><div class="in"><input id="aum" inputmode="decimal" autocomplete="off"><b>%</b></div></div>
+      <div class="fld"><label for="aum">Aumento</label><div class="in"><input id="aum" inputmode="decimal" autocomplete="off"><b>%</b></div></div>
       <div class="fld"><label for="aumscope">Aplicar a</label><select class="txt" id="aumscope"></select></div>
     </div>
-    <div id="aumtxt" style="font-size:15px"></div>
-    <div class="tools"><button class="btn" type="button" id="aumgo">Subir el costo de esos productos</button><span class="hint" id="aummsg" role="status"></span></div>
-    <p class="hint">Eso cambia el costo de los productos elegidos y recalcula todos los precios. No toca tus costos fijos.</p>
+    <div class="tools"><button class="btn" type="button" id="aumgo"></button><span class="hint" id="aummsg" role="status"></span></div>
   </section>
 
   </div></div>
@@ -451,11 +424,53 @@ footer a{color:var(--goldt)}
   <textarea class="copybox" id="copybox" readonly hidden aria-label="Texto para copiar"></textarea>
 
   </div>
+  <div class="vista" id="rubros" data-nombre="Opciones avanzadas">
+  <section class="card avz" id="avz" aria-labelledby="h2r">
+    <h2 id="h2r">Opciones avanzadas</h2>
+    <p class="hint" id="avzhint">No hace falta tocar nada de esto para saber cuánto te queda. Sirve para ordenar por rubros, separar el IVA o calcular el precio desde un porcentaje.</p>
+    <button class="btn sm" type="button" id="veravz" aria-expanded="false">Ver opciones</button>
+    <h3>Tus rubros</h3>
+    <p class="hint" style="margin-top:-8px">Agrupá tus productos (kiosco, almacén, carnicería). Cada rubro puede tener su comisión y sus impuestos.</p>
+    <div id="cats" style="display:grid;gap:10px"></div>
+    <div><button class="btn sm" type="button" id="addcat">Agregar rubro</button></div>
+    <div class="col dos reglas"><div class="col">
+    <h3>¿De dónde sale el precio?</h3>
+    <div class="modo">
+      <button class="opt" type="button" data-desde="publico" aria-pressed="true"><b>De mi valor al público</b><small>Vos ponés a cuánto lo vendés y te digo cuánto te queda.</small></button>
+      <button class="opt" type="button" data-desde="porcentaje" aria-pressed="false"><b>De un porcentaje de ganancia</b><small>Vos ponés cuánto querés ganar y te digo a cuánto venderlo.</small></button>
+    </div>
+    <div id="pctbox" style="display:grid;gap:12px" hidden>
+    <div class="lab" style="margin:0">¿Cómo querés cargar ese porcentaje?</div>
+    <div class="modo">
+      <button class="opt" type="button" data-mm="margen" aria-pressed="true"><b>Margen sobre el precio</b><small>De cada $100 que cobrás, cuántos te quedan limpios.</small></button>
+      <button class="opt" type="button" data-mm="recargo" aria-pressed="false"><b>Recargo sobre el costo</b><small>Cuánto querés que te quede limpio en relación a lo que te costó.</small></button>
+    </div>
+    <p class="hint" id="mmhelp"></p>
+    <div class="tools"><button class="btn sm" type="button" id="usemarg">Usar el porcentaje que me dejan mis valores de hoy</button><span class="hint" id="usemsg" role="status"></span></div>
+    </div>
+    <div class="fld" style="max-width:340px"><label for="round">Redondear los precios calculados hacia arriba a</label>
+      <select class="txt" id="round"><option value="0">Sin redondeo</option><option value="10">$ 10</option><option value="50">$ 50</option><option value="100">$ 100</option><option value="500">$ 500</option></select></div>
+    </div><div class="col">
+    <h3>¿Sos responsable inscripto en IVA?</h3>
+    <div class="modo">
+      <button class="opt" type="button" data-ri="0" aria-pressed="true"><b>No (monotributo u otro)</b><small>Lo que te cuesta va con el IVA incluido, tal cual lo pagaste.</small></button>
+      <button class="opt" type="button" data-ri="1" aria-pressed="false"><b>Sí, soy responsable inscripto</b><small>Lo que te cuesta va sin IVA. El valor al público, con IVA.</small></button>
+    </div>
+    <p class="hint" id="rihelp"></p>
+    <h3>¿Cómo se reparten los gastos del mes?</h3>
+    <div class="modo">
+      <button class="opt" type="button" data-modo="ventas" aria-pressed="false"><b>Según lo que vendo por mes</b><small>Lo más simple si tenés muchos productos.</small></button>
+      <button class="opt" type="button" data-modo="unidad" aria-pressed="false"><b>Según las unidades de cada producto</b><small>Si tenés pocos productos y sabés cuántos vendés de cada uno.</small></button>
+    </div>
+    </div></div>
+  </section>
+
+  </div>
   <div class="vista" id="a-medida" data-nombre="Cobrar y controlar stock">
   <div class="col oferta">
   <section class="upg" aria-labelledby="hup">
     <h2 id="hup">¿Tenés un kiosco o almacén? Sumale DOMino Caja</h2>
-    <p>Acá calculás a cuánto vender. Con DOMino Caja cobrás con esos precios desde el celular, <b>controlás tu stock</b> y ves cada día la <b>ganancia real sobre lo que vendiste</b>. Tus productos y gastos se pasan de una a la otra. La probás 30 días gratis.</p>
+    <p>Acá ves cuánto te queda de cada producto. Con DOMino Caja cobrás con esos precios desde el celular, <b>controlás tu stock</b> y ves cada día la <b>ganancia real sobre lo que vendiste</b>. Tus productos y gastos se pasan de una a la otra. La probás 30 días gratis.</p>
     <div class="row"><a class="btn pri" href="https://thedomstudioweb.github.io/caja/" target="_blank" rel="noopener">Probar DOMino Caja</a><a class="btn" href="https://thedomstudioweb.github.io/caja/?demo" target="_blank" rel="noopener">Ver un ejemplo</a></div>
   </section>
 
@@ -482,33 +497,41 @@ footer a{color:var(--goldt)}
 var KEY='domino_precios_v2';
 var PAGE=25;
 function uid(){return 'x'+Date.now().toString(36)+Math.random().toString(36).slice(2,6)}
-function P(n,cat,c,o,q,L){return {id:uid(),n:n,cat:cat,c:c,o:o==null?'':o,com:'',imp:'',m:'',k:'',q:q==null?'':q,ref:'',L:L==null?'':L,u:'',mer:''}}
+function P(n,cat,c,o,q,L,ref){return {id:uid(),n:n,cat:cat,c:c,o:o==null?'':o,com:'',imp:'',m:'',k:'',q:q==null?'':q,ref:ref==null?'':ref,L:L==null?'':L,u:'',mer:''}}
 function exAlmacen(){
   var a={id:'ca',n:'Almacén',m:8,com:0,imp:3},k={id:'ck',n:'Kiosco',m:12,com:0,imp:3},c={id:'cc',n:'Carnicería',m:10,com:0,imp:3},e={id:'ce',n:'Comida elaborada',m:25,com:0,imp:3},g={id:'cg',n:'Cigarrillos',m:2,com:0,imp:3};
-  return {modo:'ventas',ventas:22000000,
+  return {desde:'publico',dias:26,modo:'ventas',ventas:22000000,
     fijos:[{n:'Sueldos',v:1200000},{n:'Alquiler',v:450000},{n:'Servicios (luz, gas, internet)',v:180000},{n:'Otros',v:120000}],
     cats:[a,k,c,e,g],
-    prods:[P('Aceite de girasol 900 ml','ca',2400),P('Fideos secos 500 g','ca',1100),P('Arroz 1 kg','ca',1500),P('Yerba mate 1 kg','ca',4200),P('Azúcar 1 kg','ca',1300),
-      P('Alfajor triple','ck',900),P('Gaseosa 500 ml','ck',1100),P('Papas fritas 80 g','ck',1000),P('Chicles','ck',350),
-      P('Carne picada (kg)','cc',7200),P('Milanesa de pollo (kg)','cc',6800),
-      P('Empanada de carne','ce',1200),P('Porción de pizza','ce',1500),
-      P('Cigarrillos (caja 20)','cg',3800)],
+    prods:[P('Aceite de girasol 900 ml','ca',2400,'','','',3000),P('Fideos secos 500 g','ca',1100,'','','',1400),P('Arroz 1 kg','ca',1500,'','','',1900),P('Yerba mate 1 kg','ca',4200,'','','',5200),P('Azúcar 1 kg','ca',1300,'','','',1600),
+      P('Alfajor triple','ck',900,'','','',1300),P('Gaseosa 500 ml','ck',1100,'','','',1600),P('Papas fritas 80 g','ck',1000,'','','',1400),P('Chicles','ck',350,'','','',500),
+      P('Carne picada (kg)','cc',7200,'','','',9200),P('Milanesa de pollo (kg)','cc',6800,'','','',8900),
+      P('Empanada de carne','ce',1200,'','','',2000),P('Porción de pizza','ce',1500,'','','',2500),
+      P('Cigarrillos (caja 20)','cg',3800,'','','',4300)],
     round:10,aum:10,esc:100,ejemplo:'almacen',filtro:'todos'};
 }
 function exVelas(){
-  return {modo:'unidad',ventas:'',
+  return {desde:'publico',dias:26,modo:'unidad',ventas:'',
     fijos:[{n:'Tu sueldo',v:600000},{n:'Alquiler',v:250000},{n:'Servicios (luz, internet)',v:90000},{n:'Otros',v:60000}],
     cats:[{id:'cv',n:'Velas y aromas',m:35,com:12,imp:3}],
-    prods:[P('Vela de soja 200 g','cv',2800,600,150),P('Difusor de ambiente','cv',5200,900,60)],
+    prods:[P('Vela de soja 200 g','cv',2800,600,150,'',14000),P('Difusor de ambiente','cv',5200,900,60,'',18500)],
     round:10,aum:10,esc:100,ejemplo:'velas',filtro:'todos'};
 }
 function blank(){
-  return {modo:'ventas',ventas:'',fijos:[{n:'Tu sueldo',v:''},{n:'Alquiler',v:''},{n:'Servicios',v:''},{n:'Otros',v:''}],
+  return {desde:'publico',dias:26,modo:'ventas',ventas:'',fijos:[{n:'Tu sueldo',v:''},{n:'Alquiler',v:''},{n:'Servicios',v:''},{n:'Otros',v:''}],
     cats:[{id:uid(),n:'General',m:'',com:'',imp:''}],prods:[],round:10,aum:10,esc:100,ejemplo:false,filtro:'todos'};
 }
 var S,FIL='todos',QS='',SHOWN=PAGE,OPEN=null;
 try{var raw=localStorage.getItem(KEY);S=raw?JSON.parse(raw):null}catch(e){S=null}
 if(!S||!S.prods||!S.fijos||!S.cats||!S.cats.length)S=exAlmacen();
+/* Antes el precio salía siempre de un porcentaje. Quien ya lo usaba así conserva sus precios y puede pasarse cuando quiera. */
+if(!S.desde){
+  if(S.ejemplo)S=S.ejemplo==='velas'?exVelas():exAlmacen();
+  else{
+    var hayPct=S.cats.concat(S.prods).some(function(x){return has(x.m)||has(x.k)}),faltaRef=S.prods.some(function(p){return !(num(p.ref)>0)});
+    S.desde=hayPct&&S.prods.length&&faltaRef?'porcentaje':'publico';
+  }
+}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 function $(i){return document.getElementById(i)}
 function esc(t){return String(t==null?'':t).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
@@ -524,6 +547,9 @@ var nf0=new Intl.NumberFormat('es-AR',{maximumFractionDigits:0});
 var nf2=new Intl.NumberFormat('es-AR',{minimumFractionDigits:2,maximumFractionDigits:2});
 var nfi=new Intl.NumberFormat('es-AR',{maximumFractionDigits:2});
 function money(n){if(!isFinite(n))return '—';var a=Math.abs(n),s=(a>=1000||Math.abs(a-Math.round(a))<0.005)?nf0.format(Math.round(a)):nf2.format(a);return (n<0?'-':'')+'$ '+s}
+/* pesos redondos, para lo que se dice en una frase */
+function mr(n){return money(Math.abs(n)>=1?Math.round(n):n)}
+function arriba(n,p){return money(Math.ceil(n/p)*p)}
 function pct1(n){return isFinite(n)?(Math.round(n*10)/10).toString().replace('.',',')+' %':'—'}
 function fv(v){var n=num(v);return n>0?nfi.format(n):(v==null?'':v)}
 function rup(x,step){return step>0?Math.ceil(x/step-1e-9)*step:x}
@@ -532,6 +558,8 @@ function catOf(p){for(var i=0;i<S.cats.length;i++)if(S.cats[i].id===p.cat)return
 function mermaOf(p){var v=num(p.mer)/100;return v>0?Math.min(v,0.9):0}
 function cst(p){return (num(p.c)+num(p.o))/(1-mermaOf(p))}
 function ivaOf(p){if(!S.ri)return 0;var c=catOf(p);var v=has(c.iva)?num(c.iva):21;return v>0?v/100:0}
+function pub(){return S.desde!=='porcentaje'}
+function diasMes(){var d=num(S.dias);return d>=1&&d<=31?d:26}
 function mk(){return S.mm==='recargo'?'k':'m'}
 function eff(p,k){return has(p[k])?num(p[k]):num(catOf(p)[k])}
 function prodById(id){for(var i=0;i<S.prods.length;i++)if(S.prods[i].id===id)return S.prods[i];return null}
@@ -544,59 +572,68 @@ function calc(){
   S.prods.forEach(function(p){Q+=num(p.q)});
   var fu=(!ven&&Q>0)?F/Q:0,fp=(ven&&Y>0)?F/Y:0,step=num(S.round),a=num(S.aum)/100;
   var R={F:F,Y:Y,Q:Q,fu:fu,fp:fp,ven:ven,byId:{},rows:[],cat:{}};
-  var nok=0,sumCR=0,sumCost=0,sumFee=0,rev=0,vc=0,fee=0,contrib=0;
+  var nok=0,sumCR=0,sumCost=0,sumFee=0,sumCom=0,rev=0,vc=0,fee=0,com=0,contrib=0;
+  R.sabe=F>0&&(ven?fp>0:fu>0); /* ¿se puede saber qué parte de los gastos le toca a cada venta? */
   S.prods.forEach(function(p){
     var c=cst(p),r=(eff(p,'com')+eff(p,'imp'))/100,m=eff(p,'m')/100,k=eff(p,'k')/100,q=num(p.q),rec=S.mm==='recargo';
     var o={id:p.id,c:c,r:r,m:m,q:q,ok:true,cat:catOf(p).id};
     var den=rec?(ven?(1-r-fp):(1-r)):(ven?(1-r-m-fp):(1-r-m));
-    if(den<=0.0001){
+    o.com=eff(p,'com')/100;
+    if(pub()){
+      var P0=num(p.ref);o.falta=c<=0?'costo':P0<=0?'precio':'';
+      if(r>=0.9999){o.ok=false;o.err='La comisión y los impuestos suman 100 % o más. Bajalos.'}
+      else if(o.falta){o.ok=false;o.err=null}
+      else completar(P0);
+    }
+    else if(den<=0.0001){
       o.ok=false;
       var base0=1-r-m,avail=1-r-(ven?fp:0);
       if(avail<=0.0001){
-        o.err=ven?'Entre la comisión ('+pct1(eff(p,'com'))+'), los impuestos ('+pct1(eff(p,'imp'))+') y tus costos fijos ('+pct1(fp*100)+' de tus ventas: '+money(F)+' sobre '+money(Y)+') se va todo el precio. Subí las <b>ventas estimadas</b> o revisá los <b>costos fijos</b> (Paso 1).':'La comisión y los impuestos suman 100 % o más. Bajalos.';
+        o.err=ven?'Entre la comisión ('+pct1(eff(p,'com'))+'), los impuestos ('+pct1(eff(p,'imp'))+') y tus gastos del mes ('+pct1(fp*100)+' de tus ventas: '+money(F)+' sobre '+money(Y)+') se va todo el precio. Subí el <b>total vendido</b> o revisá los <b>gastos</b> (Paso 1).':'La comisión y los impuestos suman 100 % o más. Bajalos.';
       }else if(ven&&base0>0.0001&&fp>0&&fp>=base0){
-        o.err='Con un margen de '+pct1(m*100)+', '+pct1(eff(p,'com'))+' de comisión y '+pct1(eff(p,'imp'))+' de impuestos, del precio solo queda '+pct1(base0*100)+' para pagar los costos fijos, y los tuyos son el '+pct1(fp*100)+' de tus ventas ('+money(F)+' sobre '+money(Y)+'). Bajá el <b>margen</b>, subí las <b>ventas estimadas</b> o revisá los <b>costos fijos</b>.';
+        o.err='Con un margen de '+pct1(m*100)+', '+pct1(eff(p,'com'))+' de comisión y '+pct1(eff(p,'imp'))+' de impuestos, del precio solo queda '+pct1(base0*100)+' para pagar los gastos del mes, y los tuyos son el '+pct1(fp*100)+' de tus ventas ('+money(F)+' sobre '+money(Y)+'). Bajá el <b>margen</b>, subí el <b>total vendido</b> o revisá los <b>gastos</b>.';
         o.sinFijos=rup(c/base0,step);
       }else{
-        o.err='El margen de '+pct1(m*100)+' no se puede cobrar: con '+pct1(eff(p,'com'))+' de comisión, '+pct1(eff(p,'imp'))+' de impuestos'+(ven?' y '+pct1(fp*100)+' de costos fijos':'')+', el <b>máximo posible es '+pct1(Math.max(avail,0)*100)+'</b>. El margen se calcula sobre el precio de venta, por eso nunca puede llegar a 100 %. Bajalo por debajo de ese máximo.'+(ven&&fp>0.3?' Ojo: tus costos fijos ('+pct1(fp*100)+' de las ventas) son lo que más empuja los precios para arriba; subí las ventas estimadas o bajá los costos fijos.':'');
+        o.err='El margen de '+pct1(m*100)+' no se puede cobrar: con '+pct1(eff(p,'com'))+' de comisión, '+pct1(eff(p,'imp'))+' de impuestos'+(ven?' y '+pct1(fp*100)+' de gastos del mes':'')+', el <b>máximo posible es '+pct1(Math.max(avail,0)*100)+'</b>. El margen se calcula sobre el precio de venta, por eso nunca puede llegar a 100 %. Bajalo por debajo de ese máximo.'+(ven&&fp>0.3?' Ojo: tus gastos del mes ('+pct1(fp*100)+' de las ventas) son lo que más empuja los precios para arriba; subí el total vendido o bajá los gastos del mes.':'');
       }
     }
     else if(c<=0&&fu<=0){o.ok=false;o.err=null}
     else{
-      var base=rec?(ven?c*(1+k)/den:(c*(1+k)+fu)/den):(c+fu)/den,iv=ivaOf(p);
-      o.iva=iv;o.pf=rup(base*(1+iv),step);o.price=o.pf/(1+iv);
+      var base=rec?(ven?c*(1+k)/den:(c*(1+k)+fu)/den):(c+fu)/den;
+      completar(rup(base*(1+ivaOf(p)),step));
+    }
+    function completar(precio){
+      var iv=ivaOf(p),dm=1-r-fp;
+      o.iva=iv;o.pf=precio;o.price=precio/(1+iv);
       o.fee=r*o.price;
       o.fixed=ven?o.price*fp:fu;
-      o.gain=o.price-c-o.fee-o.fixed;
+      o.deja=o.price-c;
+      o.gain=o.deja-o.fee-o.fixed;
       o.margin=o.price>0?o.gain/o.price*100:0;
-      o.minp=(ven?c/(1-r-fp):(c+fu)/(1-r))*(1+iv);
-      o.floor=c/(1-r)*(1+iv);
+      o.minp=ven?(dm>0.0001?c/dm*(1+iv):null):(c+fu)/(1-r)*(1+iv);
       o.contrib=o.price*(1-r)-c;
-      o.newp=rup(base*(1+a)*(1+iv),step);
-      var ref=num(p.ref);
-      if(ref>0){var rn=ref/(1+iv);o.ref=ref;o.refgain=rn-c-r*rn-(ven?rn*fp:fu);o.refmargin=o.refgain/rn*100}
-      if(o.price>0){nok++;sumCR+=o.contrib/o.price;sumCost+=c/o.price;sumFee+=r}
-      rev+=o.price*q;vc+=c*q;fee+=o.fee*q;contrib+=o.contrib*q;
+      if(o.price>0){nok++;sumCR+=o.contrib/o.price;sumCost+=c/o.price;sumFee+=r;sumCom+=o.com}
+      rev+=o.price*q;vc+=c*q;fee+=o.fee*q;com+=o.com*o.price*q;contrib+=o.contrib*q;
     }
     R.byId[p.id]=o;R.rows.push(o);
-    var k=o.cat;(R.cat[k]=R.cat[k]||{n:0,sm:0,ok:0});R.cat[k].n++;if(o.ok&&o.price>0){R.cat[k].ok++;R.cat[k].sm+=o.margin}
+    k=o.cat;(R.cat[k]=R.cat[k]||{n:0,sm:0,ok:0});R.cat[k].n++;if(o.ok&&o.price>0){R.cat[k].ok++;R.cat[k].sm+=R.sabe?o.margin:o.contrib/o.price*100}
   });
   R.nok=nok;R.missQ=0;if(!ven&&Q>0)S.prods.forEach(function(p){if(!(num(p.q)>0)&&(cst(p))>0)R.missQ++});
   if(ven){
     var cr=nok?sumCR/nok:0;
-    R.cr=cr;R.rev=Y;R.vc=Y*(nok?sumCost/nok:0);R.fee=Y*(nok?sumFee/nok:0);R.contrib=Y*cr;
+    R.cr=cr;R.rev=Y;R.vc=Y*(nok?sumCost/nok:0);R.fee=Y*(nok?sumFee/nok:0);R.com=Y*(nok?sumCom/nok:0);R.contrib=Y*cr;
     R.profit=R.contrib-F;R.be=cr>0?F/cr:null;
   }else{
-    R.rev=rev;R.vc=vc;R.fee=fee;R.contrib=contrib;R.profit=rev-vc-fee-F;R.be=contrib>0?Q*F/contrib:null;
+    R.rev=rev;R.vc=vc;R.fee=fee;R.com=com;R.contrib=contrib;R.profit=rev-vc-fee-F;R.be=contrib>0?Q*F/contrib:null;
   }
   return R;
 }
 
 /* ---------- vistas ---------- */
 function renderBar(){
-  var m=S.ejemplo==='almacen'?'Ejemplo de almacén (datos ficticios): 5 rubros, 14 productos y los costos fijos repartidos según lo que se vende por mes. Cambialos por los tuyos o empezá desde cero.':S.ejemplo==='velas'?'Ejemplo de emprendimiento (datos ficticios): 1 rubro, 2 productos y los costos fijos repartidos según las unidades de cada producto. Cambialos por los tuyos o empezá desde cero.':S.ejemplo?'Estás viendo un ejemplo con datos ficticios.':'Tus datos quedan guardados en este dispositivo.';
+  var m=S.ejemplo?'Estás viendo un ejemplo con datos inventados. Cambialos por los tuyos o empezá desde cero.':'Tus datos quedan guardados en este dispositivo.';
   $('barmsg').textContent=m;
-  var b=[['almacen','Ejemplo: almacén (muchos productos)'],['velas','Ejemplo: emprendimiento (pocos productos)']];
+  var b=[['almacen','Ejemplo: almacén'],['velas','Ejemplo: emprendimiento']];
   var h=b.map(function(x){return '<button class="btn sm" type="button" data-ex="'+x[0]+'">'+(armKey===x[0]?'Tocá de nuevo para reemplazar':x[1])+'</button>'}).join('');
   h+='<button class="btn sm" type="button" data-ex="blank">'+(armKey==='blank'?'Tocá de nuevo para borrar todo':'Empezar desde cero')+'</button>';
   $('barbtns').innerHTML=h;
@@ -612,9 +649,9 @@ function loadEx(k){
 }
 function renderFijos(){
   $('fijos').innerHTML=S.fijos.map(function(f,i){
-    return '<div class="fix"><div class="fld"><label for="fn'+i+'">Concepto</label><input class="txt" id="fn'+i+'" data-f="n" data-i="'+i+'" value="'+esc(f.n)+'" autocomplete="off"></div>'+
-      '<div class="fld"><label for="fv'+i+'">Monto por mes</label><div class="in"><b>$</b><input id="fv'+i+'" data-f="v" data-i="'+i+'" inputmode="decimal" autocomplete="off" value="'+esc(fv(f.v))+'"></div></div>'+
-      '<button class="x" type="button" data-delf="'+i+'" aria-label="Quitar '+esc(f.n||'costo')+'">✕</button></div>';
+    return '<div class="fix"><div class="fld"><label for="fn'+i+'">Gasto</label><input class="txt" id="fn'+i+'" data-f="n" data-i="'+i+'" value="'+esc(f.n)+'" autocomplete="off"></div>'+
+      '<div class="fld"><label for="fv'+i+'">$ por mes</label><div class="in"><b>$</b><input id="fv'+i+'" data-f="v" data-i="'+i+'" inputmode="decimal" autocomplete="off" value="'+esc(fv(f.v))+'"></div></div>'+
+      '<button class="x" type="button" data-delf="'+i+'" aria-label="Quitar '+esc(f.n||'gasto')+'">✕</button></div>';
   }).join('');
 }
 function catIn(cid,k,label,val){
@@ -624,7 +661,7 @@ function renderCats(){
   $('cats').innerHTML=S.cats.map(function(c){
     return '<div class="cat"><div class="nm"><div class="fld"><label for="cn'+c.id+'">Nombre del rubro</label><input class="txt" id="cn'+c.id+'" data-ck="n" data-cid="'+c.id+'" value="'+esc(c.n)+'" autocomplete="off"></div>'+
       '<button class="x" type="button" data-delc="'+c.id+'" aria-label="Quitar el rubro '+esc(c.n)+'"'+(S.cats.length<2?' disabled style="opacity:.4"':'')+'>✕</button></div>'+
-      catIn(c.id,mk(),S.mm==='recargo'?'Recargo deseado sobre el costo':'Margen deseado',c[mk()])+catIn(c.id,'com','Comisión de venta',c.com)+catIn(c.id,'imp','Impuestos sobre la venta',c.imp)+(S.ri?catIn(c.id,'iva','IVA (21 si no sabés)',c.iva):'')+'</div>';
+      catIn(c.id,'com','Comisión',c.com)+catIn(c.id,'imp','Impuestos',c.imp)+(pub()?'':catIn(c.id,mk(),S.mm==='recargo'?'Recargo':'Margen',c[mk()]))+(S.ri?catIn(c.id,'iva','IVA',c.iva):'')+'</div>';
   }).join('');
   var sel='<option value="todos">Todos los productos</option>'+S.cats.map(function(c){return '<option value="'+c.id+'">'+esc(c.n)+'</option>'}).join('');
   var cur=$('aumscope').value;$('aumscope').innerHTML=sel;$('aumscope').value=catById(cur)?cur:'todos';
@@ -648,39 +685,44 @@ function pf(label,k,p,val,suf,ph){
   return '<div class="fld"><label for="'+id+'">'+label+'</label><div class="in">'+((suf||k==='q'||k==='L')?'':'<b>$</b>')+'<input id="'+id+'" data-p="'+k+'" data-id="'+p.id+'" inputmode="decimal" autocomplete="off" value="'+esc(suf?val:fv(val))+'"'+(ph!=null?' placeholder="'+esc(ph)+'"':'')+'>'+(suf?'<b>%</b>':'')+'</div></div>';
 }
 function editor(p){
-  var c=catOf(p);
+  var c=catOf(p),por=(p.u||'').trim();
   var opts=S.cats.map(function(x){return '<option value="'+x.id+'"'+(x.id===c.id?' selected':'')+'>'+esc(x.n||'Sin nombre')+'</option>'}).join('');
-  var ph=function(k){return has(c[k])?String(c[k]):'0'};
-  var h='<div class="ped" data-ed="'+p.id+'">'+
-   '<div class="ped-top"><div class="ped-h"><div class="fld"><label for="pn'+p.id+'">Nombre del producto</label><input class="txt" id="pn'+p.id+'" data-p="n" data-id="'+p.id+'" value="'+esc(p.n)+'" placeholder="Ej: Remera lisa" autocomplete="off"></div>'+
-   '<div class="fld"><label for="pcat'+p.id+'">Rubro</label><select class="txt" id="pcat'+p.id+'" data-p="cat" data-id="'+p.id+'">'+opts+'</select></div></div></div>'+
+  var ph=function(k){return has(c[k])?String(c[k]):'0'},nota=function(t){return '<div class="hint" style="font-size:12px;margin-top:-4px">'+t+'</div>'};
+  var mas=['o','mer','com','imp','L','u'].some(function(k){return has(p[k])});
+  var cuesta=pf('Lo que te cuesta'+(S.ri?' (sin IVA)':''),'c',p,p.c),publico=pf(pub()?'Valor al público'+(S.ri?' (con IVA)':''):'Tu valor al público de hoy (opcional)','ref',p,p.ref);
+  return '<div class="ped" data-ed="'+p.id+'">'+
+   '<div class="ped-top"><div class="ped-h"><div class="fld"><label for="pn'+p.id+'">Nombre</label><input class="txt" id="pn'+p.id+'" data-p="n" data-id="'+p.id+'" value="'+esc(p.n)+'" placeholder="Por ejemplo, alfajor triple" autocomplete="off"></div>'+
+   '<div class="fld"><label for="pcat'+p.id+'">Rubro</label><select class="txt" id="pcat'+p.id+'" data-p="cat" data-id="'+p.id+'">'+opts+'</select></div></div>'+
+   '<div class="ped-h">'+cuesta+(pub()?publico:pf(S.mm==='recargo'?'Recargo que querés':'Margen que querés',mk(),p,p[mk()],1,ph(mk())))+'</div></div>'+
    '<div class="ptop" id="ptop'+p.id+'" aria-live="polite"></div>'+
-   '<div style="display:grid;gap:10px;min-width:0">'+
-     '<div class="grid2">'+pf('Costo de reposición por unidad, kilo o litro','c',p,p.c)+pf('Otros costos por unidad','o',p,p.o)+'</div>'+
-     '<div class="hint" style="font-size:12px;margin-top:-4px">Si vendés <b>por kilo, por litro o a granel</b>, cargá acá el costo y más abajo el precio <b>por kilo o por litro</b>: es la misma cuenta que por unidad. Otros costos: envase, etiqueta, flete que pagás, etc.</div>'+
-     '<div class="grid2">'+pf('Merma (%) (opcional)','mer',p,p.mer,1,'0')+'<div></div></div>'+
-     '<div class="hint" style="font-size:12px;margin-top:-4px">Lo que comprás pero no podés vender: hueso o grasa de la carne, recorte del fiambre, hojas de la verdura, lo que se achica o se rompe. Con 15 % de merma, de cada 10 kg que pagás vendés 8,5, y el costo se corrige solo.</div>'+
-     '<div class="grid3">'+pf(S.mm==='recargo'?'Recargo':'Margen',mk(),p,p[mk()],1,ph(mk()))+pf('Comisión','com',p,p.com,1,ph('com'))+pf('Impuestos','imp',p,p.imp,1,ph('imp'))+'</div>'+
-     '<div class="hint" style="font-size:12px;margin-top:-4px">Si lo dejás vacío, usa lo del rubro (se ve en gris).</div>'+
-     (S.modo==='unidad'?pf('Unidades por mes','q',p,p.q)+'<div class="hint" style="font-size:12px;margin-top:-4px">Cuántas unidades de este producto pensás vender en un mes (una cantidad, no pesos). Cargalas en todos los productos: los costos fijos se reparten entre el total.</div>':'')+
-     pf('Tu precio de venta de hoy, por unidad'+(S.ri?' (con IVA)':'')+' (opcional)','ref',p,p.ref)+
-     '<div class="hint" style="font-size:12px;margin-top:-4px">A cuánto lo vendés hoy (o el de la competencia): te muestro cuánto ganás de verdad y si te conviene.</div>'+
-     '<div class="grid2">'+pf('Cantidad que comprás por vez (opcional)','L',p,p.L,0)+'<div class="fld"><label for="pu'+p.id+'">Se vende por</label><input class="txt" id="pu'+p.id+'" data-p="u" data-id="'+p.id+'" value="'+esc(p.u||'')+'" placeholder="unidad, litro, kg…" autocomplete="off"></div></div>'+
-     '<div class="hint" style="font-size:12px;margin-top:-4px">Lo que dice la factura (por ejemplo 20 escobillones o 5 litros). Con tu precio de hoy te digo cuántas unidades de esa compra pagan el costo, cuántas los costos fijos y cuántas son ganancia.</div>'+
+   '<div style="display:grid;gap:12px;min-width:0;align-content:start">'+
+     (S.modo==='unidad'?pf('Unidades que vendés por mes','q',p,p.q)+nota('Cargalas en todos los productos: los gastos del mes se reparten entre el total.'):'')+
+     (pub()?'':publico)+
+     '<details class="how"'+(mas?' open':'')+'><summary>Más datos de este producto</summary><div class="cuerpo">'+
+     '<div class="grid2"><div class="fld"><label for="pu'+p.id+'">Se vende por</label><input class="txt" id="pu'+p.id+'" data-p="u" data-id="'+p.id+'" value="'+esc(p.u||'')+'" placeholder="unidad, litro, kg" autocomplete="off"></div>'+pf('Otros costos','o',p,p.o)+'</div>'+
+     nota('Otros costos: envase, etiqueta o flete de cada unidad. Si vendés por kilo o por litro, poné todo por kilo o por litro.')+
+     '<div class="grid2">'+pf('Lo que se pierde','mer',p,p.mer,1,'0')+pf('Cantidad que comprás por vez','L',p,p.L,0)+'</div>'+
+     nota('Lo que se pierde es lo que pagás y no podés vender: hueso, recorte, lo que se rompe. Con 15 %, de cada 10 kg vendés 8,5.')+
+     '<div class="grid2">'+pf('Comisión','com',p,p.com,1,ph('com'))+pf('Impuestos','imp',p,p.imp,1,ph('imp'))+'</div>'+
+     nota('Vacío usa lo del rubro, que se ve en gris.')+'</div></details>'+
      '<div class="ped-act"><button class="btn sm" type="button" data-dup="'+p.id+'">Duplicar</button><button class="btn sm" type="button" data-delp="'+p.id+'">Eliminar producto</button><button class="btn sm" type="button" data-close="1">Cerrar</button></div>'+
    '</div>'+
    '<div class="res" id="res'+p.id+'"></div></div>';
-  return h;
+}
+/* lo que muestra cada renglón de la lista */
+function fila(p,o){
+  var ok=o&&o.ok;
+  return {cuesta:num(p.c)>0?mr(cst(p)):'—',deja:ok?mr(o.deja):'—',precio:ok?mr(o.pf):'—',gana:!ok||!R0.sabe?'—':o.gain>0?mr(o.gain):'Para gastos',
+    sub:!ok?(o&&o.err?'Revisá los porcentajes':o&&o.falta==='precio'?'Falta el valor al público':'Falta lo que te cuesta')
+      :'Te cuesta '+mr(cst(p))+'. '+(o.deja<0?'Lo vendés a menos.':!R0.sabe?'Te deja '+mr(o.deja):o.gain>0?'Ganás '+mr(o.gain):'Ayuda con los gastos')};
 }
 function rowHtml(p){
-  var o=R0.byId[p.id],c=catOf(p);
-  var price=o&&o.ok?money(o.pf):'—',gain=o&&o.ok?money(o.gain):'—',mg=o&&o.ok?pct1(o.margin):'—';
-  var isO=OPEN===p.id;
+  var c=catOf(p),x=fila(p,R0.byId[p.id]),isO=OPEN===p.id;
   var h='<button class="prow" type="button" data-open="'+p.id+'" aria-expanded="'+isO+'" data-rid="'+p.id+'">'+
     '<span class="rn">'+esc(p.n||'Producto sin nombre')+'</span>'+
-    '<span class="sub"><span class="sc">'+esc(c.n)+'</span> · costo <span class="sk">'+money(cst(p))+'</span> · <b>vendé a <span class="sv">'+price+'</span></b> · margen <span class="sm">'+mg+'</span></span>'+
-    '<span class="dc rr">'+esc(c.n)+'</span><span class="dc rk">'+money(cst(p))+'</span><span class="dc rm">'+mg+'</span>'+
-    '<span class="rp">'+price+'</span><span class="dc rg">'+gain+'</span></button>';
+    '<span class="sub">'+x.sub+'</span>'+
+    '<span class="dc rr">'+esc(c.n)+'</span><span class="dc rk">'+x.cuesta+'</span><span class="dc rm">'+x.deja+'</span>'+
+    '<span class="rp">'+x.precio+'</span><span class="dc rg">'+x.gana+'</span></button>';
   if(isO)h+=editor(p);
   return h;
 }
@@ -689,189 +731,167 @@ function renderList(){
   var f=filtered();
   var vis=f.slice(0,SHOWN);
   $('plist').style.setProperty('--filas',vis.length);
-  $('plist').innerHTML=vis.length?vis.map(rowHtml).join(''):'<p class="hint">'+(S.prods.length?'No hay productos que coincidan con el filtro.':'Todavía no cargaste productos. Tocá «+ Producto» o importá tu planilla.')+'</p>';
+  $('plist').innerHTML=vis.length?vis.map(rowHtml).join(''):'<p class="hint">'+(S.prods.length?'No hay productos que coincidan con el filtro.':'Todavía no cargaste productos. Tocá «Agregar producto» o importá tu planilla.')+'</p>';
   $('pcount').textContent=f.length?('Mostrando '+vis.length+' de '+f.length+' productos'):'';
   $('more').hidden=f.length<=vis.length;
   $('more').textContent='Mostrar '+Math.min(PAGE,f.length-vis.length)+' más';
   renderChips();
   if(OPEN)fillRes();
-  renderRev();
-  var el=OPEN&&document.querySelector('[data-ed="'+OPEN+'"]');
 }
-function bar(o){
-  var P_=o.price;if(!(P_>0))return '';
-  var parts=[['Costo del producto',o.c,'var(--s1)'],['Comisión e impuestos',o.fee,'var(--s2)'],['Costos fijos',o.fixed,'var(--s3)'],['Tu ganancia',Math.max(o.gain,0),'var(--gold)']];
-  var seg=parts.map(function(x){return '<i style="width:'+Math.max(x[1]/P_*100,0)+'%;background:'+x[2]+'"></i>'}).join('');
-  var leg=parts.map(function(x){return '<span><em style="background:'+x[2]+'"></em>'+x[0]+' '+money(x[1])+'</span>'}).join('');
-  return '<div><div class="lab" style="margin-bottom:6px">¿De qué se compone el precio?</div><div class="stack" role="img" aria-label="Composición del precio">'+seg+'</div><div class="leg" style="margin-top:8px">'+leg+'</div></div>';
+/* A dónde va lo vendido, en pesos redondos que suman justo. Mismas palabras que DOMino Caja. */
+function reparto(total,iva,costo,com,imp,queda){
+  var R=Math.round,l=[],usado=0;
+  function sumar(n,v,c){v=R(v);l.push([n,v,c||'']);usado+=v}
+  sumar('Para reponer la mercadería',costo);
+  if(com>0)sumar('Comisiones de tarjeta y QR',com);
+  if(imp>0)sumar('Impuestos',imp);
+  if(iva>0)sumar('IVA',iva);
+  var resto=R(total)-usado;
+  if(!R0.sabe){if(resto>0)l.push(['Para los gastos y tu ganancia',resto,'fin'])}
+  else if(queda<0){if(resto>0)l.push(['Para los gastos',resto,'fin'])}
+  else{
+    var f=S.fijos.map(function(x){return {n:x.n||'Gasto',v:num(x.v)}}).filter(function(x){return x.v>0}).sort(function(a,b){return b.v-a.v});
+    if(f.length>5)f=f.slice(0,4).concat({n:'Otros gastos',v:f.slice(4).reduce(function(a,x){return a+x.v},0)});
+    var g=resto-R(queda),falta=g;
+    f.forEach(function(x,i){var v=i===f.length-1?falta:R(g*x.v/R0.F);falta-=v;l.push([x.n,v,''])});
+    l.push(['Tu ganancia',R(queda),'fin']);
+  }
+  return '<div class="sum reparto">'+l.map(function(x){return '<div class="'+x[2]+'"><span>'+esc(x[0])+'</span><b>'+money(x[1])+'</b></div>'}).join('')+'</div>';
+}
+function porU(p){var u=(p.u||'').trim();return /^unidad(es)?$/i.test(u)||!u?'unidad':u}
+/* La misma frase que muestra la Caja al cargar un producto */
+function frase(p,o){
+  var por=esc(porU(p)),g=o.fee+o.fixed;
+  if(o.deja<0)return 'Lo vendés a <b>'+mr(-o.deja)+'</b> menos de lo que te cuesta.';
+  if(o.deja<0.005)return 'Lo vendés a lo mismo que te cuesta.';
+  if(!R0.sabe)return 'Te deja <b>'+mr(o.deja)+'</b> por '+por+(o.fee>0?'. Unos '+mr(o.fee)+' van a comisiones e impuestos y el resto es para los gastos y tu ganancia.':', para los gastos y tu ganancia.');
+  if(o.gain>0)return 'Te deja '+mr(o.deja)+' por '+por+'. Unos '+mr(g)+' van a los gastos y <b>'+mr(o.gain)+'</b> son tu ganancia.';
+  return 'Te deja '+mr(o.deja)+' por '+por+'. Ayuda con los gastos, pero no llega a dejar ganancia.'+(o.minp&&o.minp<o.pf*2?' Desde unos <b>'+mr(Math.ceil(o.minp/10)*10)+'</b> empieza a dejarte.':'');
 }
 function fillRes(){
   if(!OPEN)return;
-  var el=$('res'+OPEN),o=R0.byId[OPEN];if(!el||!o)return;
-  var h='',pt=$('ptop'+OPEN);
-  if(pt)pt.innerHTML=o.ok?'<div class="pt-l">Precio de venta'+(o.iva?' (con IVA)':'')+'</div><div class="pt-v">'+money(o.pf)+'</div><div class="pt-s">'+(o.iva?'sin IVA '+money(o.price)+' · ':'')+'costo '+money(o.c)+' · ganás '+money(o.gain)+' por unidad ('+pct1(o.margin)+')</div>':'<div class="pt-l">Precio de venta</div><div class="pt-v">—</div><div class="pt-s">'+(o.sinFijos?'Sin repartir costos fijos sería '+money(o.sinFijos)+'. Mirá el aviso de abajo.':(o.err?'No se puede calcular con estos números. Mirá el aviso de abajo.':'Cargá el costo para ver el precio.'))+'</div>';
-  if(!o.ok){h=o.err?'<p class="warn"><b>Revisá:</b> '+o.err+(o.sinFijos?'<br>Sin repartir costos fijos, el precio de venta sería <b>'+money(o.sinFijos)+'</b>.':'')+'</p>':'<p class="hint">Cargá el costo del producto para ver el precio.</p>'}
-  else{
-    var tipo=o.gain>=0?'ok':'bad';
-    h='<div class="big"><small>Precio de venta sugerido'+(o.iva?' (con IVA)':'')+'</small><strong>'+money(o.pf)+'</strong></div>'+
-      '<div class="kv"><div><small>Ganancia por unidad</small><b class="'+tipo+'">'+(o.gain>=0?'✓ ':'✕ ')+money(o.gain)+'</b></div>'+
-      '<div><small>Margen sobre el precio</small><b>'+pct1(o.margin)+'</b></div>'+
-      '<div><small>Precio mínimo para no perder</small><b>'+money(o.minp)+'</b></div>'+
-      '<div><small>Nunca vendas por debajo de</small><b>'+money(o.floor)+'</b></div></div>'+
-      bar(o)+
-      '<div class="hint" style="color:var(--fg)">Si tus costos suben '+pct1(num(S.aum))+': precio nuevo <b>'+money(o.newp)+'</b>.</div>';
-    if(o.ref){var rk=o.refgain>=0?'ok':'bad';h+='<div class="hint" style="color:var(--fg)">A '+money(o.ref)+': <span class="pill '+rk+'">'+(o.refgain>=0?'✓ ganás ':'✕ perdés ')+money(Math.abs(o.refgain))+' por unidad</span> ('+pct1(o.refmargin)+' de margen).</div>'}
+  var el=$('res'+OPEN),o=R0.byId[OPEN],p=prodById(OPEN);if(!el||!o)return;
+  var h='',pt=$('ptop'+OPEN),cab=function(a,b,c){return '<div class="pt-l">'+a+'</div><div class="pt-v">'+b+'</div><div class="pt-s">'+c+'</div>'};
+  if(!o.ok){
+    if(pt)pt.innerHTML=cab(pub()?'Tu ganancia por '+esc(porU(p)):'Vendelo a','—',o.err?'No se puede calcular con estos números. Mirá el aviso de abajo.':o.falta==='precio'?'Poné a cuánto lo vendés y te digo cuánto te queda.':'Poné lo que te cuesta.');
+    h=o.err?'<p class="warn"><b>Revisá:</b> '+o.err+(o.sinFijos?'<br>Sin repartir los gastos del mes, el precio sería <b>'+mr(o.sinFijos)+'</b>.':'')+'</p>':'';
+  }else{
+    if(pt)pt.innerHTML=!pub()?cab('Vendelo a'+(o.iva?' (con IVA)':''),mr(o.pf),frase(p,o))
+      :o.deja<0?cab('Te falta por '+esc(porU(p)),mr(-o.deja),frase(p,o))
+      :R0.sabe&&o.gain>0?cab('Tu ganancia por '+esc(porU(p)),mr(o.gain),frase(p,o))
+      :cab('Te deja por '+esc(porU(p)),mr(o.deja),frase(p,o));
+    h='<p class="frase">De los <b>'+mr(o.pf)+'</b> que cobrás:</p>'+reparto(o.pf,o.pf-o.price,o.c,o.com*o.price,o.fee-o.com*o.price,o.gain);
+    var L=num(p.L),x=pub()||!(num(p.ref)>0)?null:rv(p);
+    if(L>0&&o.price>0&&o.deja>=0){
+      var u=esc((p.u||'').trim()||'unidades'),a=L*o.c/o.price,b=L*(o.fee+o.fixed)/o.price,g=L-a-b;
+      h+='<p class="hint" style="color:var(--fg)">De cada compra de '+nn(L)+' '+u+', <b>'+nn(a)+'</b> son para reponer la mercadería'+(!R0.sabe?' y el resto es para los gastos y tu ganancia.':g>0?', <b>'+nn(b)+'</b> para los gastos y <b>'+nn(g)+'</b> son tu ganancia.':' y el resto ayuda con los gastos.')+'</p>';
+    }
+    if(x)h+='<p class="hint" style="color:var(--fg)">Hoy lo vendés a <b>'+mr(x.p)+'</b>'+(!R0.sabe?'.':x.gain>0?' y te quedan <b>'+mr(x.gain)+'</b>.':': ayuda con los gastos, pero no llega a dejar ganancia.')+'</p>';
   }
-  if(R0.missQ>0)h='<p class="warn"><b>Ojo:</b> faltan unidades en '+R0.missQ+' productos. Hasta cargarlas, este precio carga '+money(R0.fu)+' de costos fijos por unidad.</p>'+h;
+  if(R0.missQ>0)h='<p class="warn"><b>Ojo:</b> faltan las unidades de '+R0.missQ+' productos. Hasta cargarlas, a este le toca de más: '+mr(R0.fu)+' de gastos por unidad.</p>'+h;
   el.innerHTML=h;
 }
 function refresh(){
   var R=calc();R0=R;
   $('totfijos').textContent=money(R.F);
   [].forEach.call(document.querySelectorAll('[data-modo]'),function(b){b.setAttribute('aria-pressed',String(b.dataset.modo===S.modo))});
-  $('ventasbox').hidden=S.modo!=='ventas';
+  [].forEach.call(document.querySelectorAll('.opt[data-desde]'),function(b){b.setAttribute('aria-pressed',String(b.dataset.desde===(pub()?'publico':'porcentaje')))});
+  $('ventasbox').hidden=S.modo!=='ventas';$('unihint').hidden=S.modo==='ventas';
+  $('pctbox').hidden=pub();$('avisopct').hidden=pub();
+  $('prodhint').innerHTML=(pub()?'Poné lo que te cuesta cada producto y a cuánto lo vendés, y te digo cuánto te queda.':'Poné lo que te cuesta cada producto y te digo a cuánto venderlo.')+' <b>Lo que te cuesta</b> es lo que pagás hoy para reponerlo'+(S.ri?', sin IVA.':'.');
+  $('gdia').textContent=R.F>0?'Son '+money(R.F)+' por mes. A cada día que abrís le tocan '+money(R.F/diasMes())+'.':'';
+  ['com','imp'].forEach(function(k){
+    var e=$('g'+k),v=S.cats.map(function(c){return num(c[k])}),igual=v.every(function(x){return x===v[0]});
+    if(document.activeElement!==e)e.value=igual?(v[0]?nfi.format(v[0]):''):'';
+    e.placeholder=igual?'0':'según el rubro';
+  });
   [].forEach.call(document.querySelectorAll('[data-mm]'),function(b){b.setAttribute('aria-pressed',String(b.dataset.mm===(S.mm==='recargo'?'recargo':'margen')))});
   [].forEach.call(document.querySelectorAll('[data-ri]'),function(b){b.setAttribute('aria-pressed',String(b.dataset.ri===(S.ri?'1':'0')))});
-  var rh=$('rihelp');if(rh)rh.innerHTML=S.ri?'<b>Responsable inscripto:</b> en la factura de tu proveedor el IVA viene separado. Cargá siempre el <b>costo sin IVA</b> (el neto): el IVA que pagás al comprar lo recuperás. Los precios salen <b>sin IVA</b> (con el margen limpio que pediste) y <b>con IVA</b> (lo que paga tu cliente). Cada rubro tiene su alícuota: 21 % en general, 10,5 % en algunos alimentos y otros rubros; consultalo con tu contador. La comisión y los impuestos se calculan sobre el precio sin IVA.':'<b>Sin IVA discriminado:</b> el IVA de tus compras ya es parte del costo, así que cargá el costo tal cual lo pagaste. Los precios que ves son los que cobrás.';
-  var mh=$('mmhelp');if(mh)mh.innerHTML=S.mm==='recargo'
-    ?'<b>Recargo:</b> es tu <b>ganancia limpia expresada como % del costo</b>, después de pagar comisión, impuestos y costos fijos. Con un recargo de 100 % ganás limpio lo mismo que te costó el producto; con 1.000 %, diez veces lo que te costó. Por eso el precio sale más alto que «costo por dos»: primero hay que pagar todo lo demás. En el Paso 4 ves cuánto te queda con el precio que realmente cobrás.'
-    :'<b>Margen:</b> es tu <b>ganancia limpia sobre el precio de venta</b>, después de pagar el costo, la comisión, los impuestos y la parte de costos fijos. Un margen de 20 % significa que de cada $100 que cobrás te quedan $20 limpios. No es «sumarle un % al costo»: un margen de 100 % no existe. Si preferís pensar en «le pongo X % al costo», elegí <b>Recargo</b> arriba.';
+  $('rihelp').innerHTML=S.ri?'El IVA que pagás al comprar lo recuperás, y el que cobrás no es tuyo: lo ingresás a ARCA. Por eso la ganancia se calcula sin IVA. Cada rubro tiene el suyo: 21 % en general, 10,5 % en algunos alimentos. Consultalo con tu contador.':'';
+  $('mmhelp').innerHTML=S.mm==='recargo'
+    ?'Con un recargo de 100 % te queda limpio lo mismo que te costó el producto, después de pagar comisión, impuestos y gastos. Por eso el precio sale más alto que «costo por dos».'
+    :'Con un margen de 20 %, de cada $100 que cobrás te quedan $20 limpios, después de pagar la mercadería, la comisión, los impuestos y los gastos.';
   var fw=$('fixwarn'),fm='';
   if(S.modo==='ventas'&&R.F>0){
-    if(!(R.Y>0))fm='<b>Falta cargar las ventas estimadas.</b> Sin ese dato los costos fijos no se reparten en los precios.';
-    else if(R.F>=R.Y)fm='<b>Ojo:</b> tus costos fijos ('+money(R.F)+') son más que lo que pensás vender por mes ('+money(R.Y)+'). Con esos números no hay precio que alcance: subí las ventas estimadas o bajá los costos fijos.';
+    if(!(R.Y>0)){if(!pub())fm='<b>Falta el total vendido.</b> Para calcular precios desde un porcentaje hace falta saber qué parte de los gastos va en cada venta. Cargalo en el cuadro opcional.'}
+    else if(R.F>=R.Y)fm='<b>Revisá estos números:</b> pagás '+money(R.F)+' por mes y vendés '+money(R.Y)+'. Puede faltar un cero o sobrar un gasto.';
   }
   fw.hidden=!fm;fw.innerHTML=fm;
-  if(typeof fillRev==='function'&&$('rvlist')&&$('rvlist').children.length)fillRev();
-  $('escv').textContent=num(S.esc)+' % de lo que pensaste vender';
+  $('escv').textContent=num(S.esc)+' % de lo que vendés hoy';
   /* filas visibles */
   [].forEach.call(document.querySelectorAll('.prow'),function(r){
     var o=R.byId[r.dataset.rid];if(!o)return;
     var p=prodById(r.dataset.rid);
-    var q=function(s){return r.querySelector(s)};
-    var ok=o.ok;
-    q('.rp').textContent=ok?money(o.pf):'—';
-    q('.rg').textContent=ok?money(o.gain):'—';
-    q('.rm').textContent=ok?pct1(o.margin):'—';
-    q('.sm').textContent=ok?pct1(o.margin):'—';
-    if(q('.sv'))q('.sv').textContent=ok?money(o.pf):'—';
-    q('.rk').textContent=money(cst(p));
-    q('.sk').textContent=money(cst(p));
+    var q=function(s){return r.querySelector(s)},x=fila(p,o);
+    q('.rp').textContent=x.precio;q('.rg').textContent=x.gana;q('.rm').textContent=x.deja;q('.rk').textContent=x.cuesta;q('.sub').textContent=x.sub;
   });
   fillRes();
   /* avisos */
-  var w='';
-  if(R.ven&&R.Y<=0)w+='<p class="warn"><b>Falta un dato:</b> cargá cuánto vendés por mes (en pesos) en el Paso 1 para repartir tus costos fijos.</p>';
-  if(!R.ven&&R.Q<=0)w+='<p class="warn"><b>Falta un dato:</b> cargá cuántas unidades por mes pensás vender de cada producto, o cambiá a «Según lo que vendo por mes» en el Paso 1.</p>';
-  if(R.missQ>0)w+='<p class="warn"><b>Cuidado:</b> '+R.missQ+' productos no tienen unidades por mes. Los costos fijos ('+money(R.F)+') se están repartiendo entre solo '+nf0.format(R.Q)+' unidades, y por eso los precios salen altísimos. Cargá las unidades de todos los productos o cambiá a «Según lo que vendo por mes» en el Paso 1.</p>';
-  $('warns').innerHTML=w;
-  /* resumen por rubro */
-  var tb='';
-  S.cats.forEach(function(c){
+  $('warns').innerHTML=R.missQ>0?'<p class="warn"><b>Faltan datos:</b> '+R.missQ+' productos no tienen unidades por mes, y por eso a los demás les toca de más. Cargalas en todos, o en las opciones avanzadas elegí «Según lo que vendo por mes».</p>':'';
+  renderMes(R);
+  /* por rubro */
+  $('porrubro').hidden=!R.nok;
+  $('thdeja').textContent=R.sabe?'De cada $ 100 ganás':'De cada $ 100 te quedan para gastos y ganancia';$('thdeja').style.whiteSpace='normal';
+  $('tbody').innerHTML=S.cats.map(function(c){
     var x=R.cat[c.id]||{n:0,ok:0,sm:0};
-    tb+='<tr><td>'+esc(c.n||'Sin nombre')+'</td><td>'+x.n+'</td><td>'+(x.ok?pct1(x.sm/x.ok):'—')+'</td></tr>';
-  });
-  $('tbody').innerHTML=tb;
-  var tp=R.profit>=0?'ok':'bad';
-  var lab=R.ven?'Vendés por mes (lo que cargaste)':'Vendés por mes (ingresos)';
-  $('sum').innerHTML=
-    '<div><span>'+lab+'</span><b>'+money(R.rev)+'</b></div>'+
-    '<div><span>Costo de tus productos'+(R.ven?' (aprox.)':'')+'</span><b>'+money(R.vc)+'</b></div>'+
-    '<div><span>Comisiones e impuestos'+(R.ven?' (aprox.)':'')+'</span><b>'+money(R.fee)+'</b></div>'+
-    '<div><span>Costos fijos</span><b>'+money(R.F)+'</b></div>'+
-    '<div class="t"><span>Te queda por mes</span><b class="'+tp+'">'+(R.profit>=0?'✓ ':'✕ ')+money(R.profit)+'</b></div>';
-  var be='';
-  if(R.F<=0)be='Cargá tus costos fijos para calcular el punto de equilibrio.';
-  else if(R.be==null)be=R.nok?'Con estos precios no llegás a cubrir tus costos fijos. Revisá los costos o el margen.':'Cargá el costo de tus productos para calcular el punto de equilibrio.';
-  else if(R.ven)be='<b>Punto de equilibrio:</b> necesitás vender al menos <b>'+money(R.be)+' por mes</b>'+(R.Y>0?' ('+nf0.format(Math.round(R.be/R.Y*100))+' % de lo que pensás vender)':'')+' para no perder plata. Es aproximado: supone que vendés todos tus productos por igual.';
-  else{var rel=R.Q>0?R.be/R.Q*100:0;be='<b>Punto de equilibrio:</b> necesitás vender al menos <b>'+nf0.format(Math.ceil(R.be))+' unidades por mes</b>'+(R.Q>0?' ('+nf0.format(Math.round(rel))+' % de lo que pensás vender)':'')+' para no perder plata, manteniendo la misma mezcla de productos.'}
-  $('be').innerHTML=be;
+    return '<tr><td>'+esc(c.n||'Sin nombre')+'</td><td>'+x.n+'</td><td>'+(!x.ok?'—':R.sabe&&x.sm<=0?'Ayuda con los gastos':money(Math.round(x.sm/x.ok*10)/10))+'</td></tr>';
+  }).join('');
+  var fl=R.sabe?S.prods.filter(function(p){var o=R.byId[p.id];return o.ok&&o.gain<=0}):[];
+  $('flojos').innerHTML=fl.length?(fl.length===1?'Un producto todavía no deja':fl.length+' productos todavía no dejan')+' ganancia: '+fl.slice(0,5).map(function(p){return esc(p.n||'sin nombre')}).join(', ')+(fl.length>5?' y otros':'')+'.':'';
   /* cuenta del costado (PC) */
   if(window.cuenta){
-    var conP=S.prods.filter(function(p){return num(p.ref)>0}).length;
-    cuenta([money(R.F),String(S.cats.length),String(S.prods.length),conP?conP+' de '+S.prods.length:''],
-      [['Te queda por mes',(R.profit>=0?'✓ ':'✕ ')+money(R.profit),tp]].concat(R.be!=null&&R.F>0?[['Para no perder, vendé al menos',R.ven?money(R.be)+' por mes':nf0.format(Math.ceil(R.be))+' unidades por mes']]:[]));
+    var conP=S.prods.filter(function(p){return num(p.ref)>0}).length,be=R.be!=null&&R.F>0&&R.nok?R.ven?arriba(R.be,1000)+' por mes':nf0.format(Math.ceil(R.be))+' unidades':null;
+    cuenta([R.F>0?money(R.F):'',pub()&&conP<S.prods.length?conP+' de '+S.prods.length:String(S.prods.length)],
+      (R.rev>0&&R.nok&&R.F>0?[R.profit>=0?['Por mes te quedan unos',money(R.profit),'']:['Vas juntando para los gastos',money(Math.max(0,R.contrib)),'']]:[]).concat(be?[['Para cubrir los gastos, vendé',be]]:[]));
   }
-  /* simulador */
-  var s=num(S.esc)/100,srev=R.rev*s,sprof=R.contrib*s-R.F;
-  $('simkv').innerHTML=R.ven?'<div><small>Ventas del mes</small><b>'+money(srev)+'</b></div><div><small>Contribución antes de costos fijos</small><b>'+money(R.contrib*s)+'</b></div>':'<div><small>Unidades vendidas</small><b>'+nf0.format(Math.round(R.Q*s))+'</b></div><div><small>Ingresos del mes</small><b>'+money(srev)+'</b></div>';
-  $('simres').innerHTML=sprof>=0?'<span class="ok">✓ Ganás '+money(sprof)+' en el mes</span>':'<span class="bad">✕ Perdés '+money(-sprof)+' en el mes</span>';
+  /* si vendés menos o más */
+  $('simula').hidden=!(R.rev>0&&R.nok&&R.F>0);
+  var s=num(S.esc)/100,sprof=R.contrib*s-R.F;
+  $('simkv').innerHTML='<div><small>Vendés</small><b>'+(R.ven?money(R.rev*s):nf0.format(Math.round(R.Q*s))+' unidades')+'</b></div><div><small>Para los gastos y tu ganancia</small><b>'+money(R.contrib*s)+'</b></div>';
+  $('simres').innerHTML=sprof>=0?'<span class="ok">Ganás '+money(sprof)+' en el mes</span>':'Faltan '+money(-sprof)+' para cubrir los gastos del mes';
   /* aumento */
-  var a=num(S.aum);
-  $('aumtxt').innerHTML=a>0?'Con costos <b>+'+pct1(a)+'</b>, tus precios tienen que subir alrededor de <b>'+pct1(a)+'</b> para ganar lo mismo.':'Poné un aumento para ver cuánto tendrían que subir tus precios.';
+  $('aumhint').textContent=pub()?'Sube lo que te cuesta y el valor al público de los productos que elijas. No toca tus gastos del mes.':'Sube lo que te cuestan los productos que elijas y recalcula sus precios. No toca tus gastos del mes.';
+  if(!armAum)$('aumgo').textContent=TXTAUM();
+}
+function TXTAUM(){return pub()?'Aumentar costos y precios':'Aumentar costos'}
+/* Lo que queda en el mes, con las palabras de «Hoy ganaste» de la Caja */
+function renderMes(R){
+  var h='',gran=function(t,n,x){return '<p class="frase">'+t+'</p><div class="gran">'+n+'</div>'+(x?'<p class="frase">'+x+'</p>':'')};
+  var unos=R.ven?'unos':'unas';
+  var aprox=R.ven&&S.prods.length>1?'<p class="hint">Es aproximado: supone que vendés todos tus productos por igual.</p>':'';
+  var be=R.be==null?'':R.ven?arriba(R.be,1000):nf0.format(Math.ceil(R.be))+' unidades',bd=R.be==null?'':R.ven?arriba(R.be/diasMes(),100):nf0.format(Math.ceil(R.be/diasMes()))+' unidades';
+  if(!R.nok)h='<p class="frase">'+(pub()?'Cargá en Productos lo que te cuestan y a cuánto los vendés, y acá vas a ver cuánto te queda.':'Cargá en Productos lo que te cuestan, y acá vas a ver cuánto te queda.')+'</p>';
+  else if(!(R.F>0))h='<p class="frase">Si cargás lo que pagás por mes, te digo cuánto es ganancia.</p><div><button class="btn sm" type="button" data-ira="fv0">Cargar mis gastos del mes</button></div>';
+  else if(R.be==null)h='<p class="frase">Con estos precios, lo vendido no llega a cubrir la mercadería. Revisá los precios de lo que más sale.</p>';
+  else if(!(R.rev>0))h=gran('Para cubrir los gastos del mes tenés que vender '+unos,be,'Son '+unos+' <b>'+bd+'</b> por día si abrís '+diasMes()+' días. Lo que vendas después de eso ya es ganancia.')+aprox+
+    (R.ven?'<p class="hint" style="color:var(--fg)">¿Querés ver cuánto te queda por mes y en cada producto? Contame cuánto vendiste en total. Es opcional.</p><div><button class="btn sm" type="button" data-ira="ventas">Cargar lo que vendí</button></div>':'<p class="hint">Para ver cuánto te queda, cargá cuántas unidades vendés por mes de cada producto.</p>');
+  else if(R.profit>=0)h=gran('Por mes te quedan unos',money(R.profit),'Es tuyo: los gastos del mes ya están cubiertos.')+'<p class="frase">'+(R.ven?'Vendés <b>'+money(R.rev)+'</b>':'Con las unidades que cargaste vendés <b>'+money(R.rev)+'</b>')+'. Se reparte así:</p>'+reparto(R.rev,0,R.vc,R.com,R.fee-R.com,R.profit)+
+    '<p class="hint" style="color:var(--fg)">Con '+unos+' <b>'+be+'</b> por mes ('+bd+' por día) cubrís los gastos. Lo que sigue es ganancia.</p>'+aprox;
+  else h=gran('En el mes vas juntando para los gastos',money(Math.max(0,R.contrib)),'Tus gastos son de <b>'+money(R.F)+'</b>. '+(R.ven?'Con unos <b>'+arriba(R.be-R.Y,1000)+'</b> más de ventas':'Con unas <b>'+nf0.format(Math.ceil(R.be-R.Q))+' unidades</b> más')+' los cubrís, y lo que sigue es ganancia.')+
+    '<p class="frase">Vendés <b>'+money(R.rev)+'</b>. Se reparte así:</p>'+reparto(R.rev,0,R.vc,R.com,R.fee-R.com,R.profit)+aprox;
+  $('mes').innerHTML=h;
 }
 function renderAll(){
   renderFijos();renderCats();
   $('round').value=String(num(S.round));
-  $('ventas').value=fv(S.ventas);
+  if(S.fact==null)S.fact=S.ventas;
+  $('ventas').value=fv(S.fact);$('meses').value=num(S.meses)===6?'6':'1';$('dias').value=diasMes();
+  $('detfac').open=S.modo==='ventas'&&num(S.ventas)>0;$('detcom').open=S.cats.some(function(c){return num(c.com)>0||num(c.imp)>0});
   $('aum').value=S.aum;$('esc').value=num(S.esc);
   renderBar();
   R0=calc();renderList();refresh();
 }
 
 
-/* ---------- Revisá tus precios de hoy (cálculo inverso) ---------- */
-var SHOWN2=PAGE;
+/* ---------- lo que deja el valor al público de hoy (para el modo por porcentaje) ---------- */
 function rv(p){
   var P_=num(p.ref);if(!(P_>0))return null;
   var R=R0,c=cst(p),r=(eff(p,'com')+eff(p,'imp'))/100,ven=R.ven,iv=ivaOf(p),Pn=P_/(1+iv);
   var fixed=ven?Pn*R.fp:R.fu;
-  var gain=Pn-c-r*Pn-fixed,net=gain/Pn;
-  var o={p:P_,pn:Pn,iva:iv,c:c,r:r,fixed:fixed,gain:gain,net:net,markup:c>0?(Pn-c)/c:null,gross:(Pn-c)/Pn,contr:1-r-c/Pn};
-  var v=net>=0.15?['ok','✓ Buen negocio']:net>=0.05?['ok','Justo, con poco margen']:net>=0?['mid','Casi sin ganancia']:['bad','✕ Perdés plata'];
-  o.vk=v[0];o.vt=v[1];
-  var L=num(p.L);
-  if(L>0){
-    o.L=L;o.cu=L*c/(Pn*(1-r));o.fu_=ven?L*R.fp/(1-r):L*R.fu/(Pn*(1-r));o.gu=L-o.cu-o.fu_;
-  }
-  return o;
+  var gain=Pn-c-r*Pn-fixed;
+  return {p:P_,c:c,gain:gain,net:gain/Pn};
 }
-function iv0(p){return ivaOf(p)>0}
-function uni(p,n){var u=(p.u||'').trim()||'unidades';return u}
 function nn(x){return (Math.round(x*10)/10).toString().replace('.',',')}
-function renderRev(){
-  var f=filtered(),vis=f.slice(0,SHOWN2),z=$('rvlist');if(!z)return;
-  z.innerHTML=vis.length?vis.map(function(p){
-    return '<div class="rv" data-rv="'+p.id+'"><div class="rv-h"><span class="rv-n">'+esc(p.n||'Producto sin nombre')+'</span><span class="rv-c">costo '+money(cst(p))+'</span></div>'+
-      '<div class="rv-in"><label for="rvp'+p.id+'">Vendés a'+(S.ri?' (con IVA)':'')+'</label><div class="in"><b>$</b><input id="rvp'+p.id+'" data-p="ref" data-id="'+p.id+'" inputmode="decimal" autocomplete="off" value="'+esc(fv(p.ref))+'"></div></div>'+
-      '<div class="rv-out" id="rvo'+p.id+'"></div></div>';
-  }).join(''):'<p class="hint">Cargá productos en el Paso 3 para revisar sus precios.</p>';
-  $('rvcount').textContent=f.length?('Mostrando '+vis.length+' de '+f.length+' productos'):'';
-  $('rvmore').hidden=f.length<=vis.length;
-  fillRev();
-}
-function fillRev(){
-  var R=R0;if(!$('rvlist'))return;
-  [].forEach.call(document.querySelectorAll('[data-rv]'),function(el){
-    var p=prodById(el.dataset.rv),out=$('rvo'+el.dataset.rv);if(!p||!out)return;
-    var o=rv(p),c=R.byId[p.id];
-    if(!o){out.innerHTML='<span class="hint">Escribí tu precio para ver cuánto ganás.</span>';return}
-    var h='<span class="pill '+(o.vk==='ok'?'ok':o.vk==='bad'?'bad':'')+'">'+o.vt+'</span> '+
-      '<div class="rv-k"><span>Recargo sobre el costo <b>'+(o.markup==null?'—':pct1(o.markup*100))+'</b></span><span>Margen sobre el precio, antes de costos fijos <b>'+pct1(o.gross*100)+'</b></span><span>Margen real, ya con todo <b class="'+(o.net>=0?'ok':'bad')+'">'+pct1(o.net*100)+'</b></span><span>Ganás por unidad <b class="'+(o.gain>=0?'ok':'bad')+'">'+money(o.gain)+'</b></span></div>';
-    if(c&&c.ok)h+='<div class="hint" style="color:var(--fg)">Para tu '+(S.mm==='recargo'?'recargo deseado':'margen deseado')+' ('+pct1(eff(p,mk()))+') tendrías que cobrar <b>'+money(c.pf)+'</b>'+(iv0(p)?' con IVA':'')+(c.pf>o.p?' (hoy cobrás '+money(o.p)+').':'.')+'</div>';
-    if(o.L){var u=uni(p);h+='<div class="hint" style="color:var(--fg)">De cada compra de <b>'+nn(o.L)+' '+esc(u)+'</b> vendiendo a '+money(o.p)+': <b>'+nn(o.cu)+'</b> pagan el costo (y la comisión e impuestos), <b>'+nn(o.fu_)+'</b> pagan los costos fijos y '+(o.gu>=0?'<b class="ok">'+nn(o.gu)+'</b> son ganancia.':'<b class="bad">faltan '+nn(-o.gu)+'</b>: la compra no alcanza a cubrirse.')+'</div>'}
-    out.innerHTML=h;
-  });
-  /* resumen general */
-  var withP=S.prods.filter(function(p){return num(p.ref)>0}),sm=$('rvsum');
-  if(!withP.length){sm.innerHTML='<p class="hint">Todavía no cargaste ningún precio de venta. Escribilo en cada producto de abajo (o en su ficha del Paso 3).</p>';return}
-  var cr=0,rev=0,cont=0,n=0,bad=0;
-  withP.forEach(function(p){var o=rv(p);if(!o)return;cr+=o.contr;n++;if(o.net<0)bad++;var q=num(p.q);rev+=o.pn*q;cont+=(o.pn*(1-o.r)-o.c)*q});
-  var ven=R.ven,avgC,sales,fijo=R.F,profit,be;
-  if(ven){avgC=n?cr/n:0;sales=R.Y;profit=sales>0?sales*avgC-fijo:null;be=avgC>0?fijo/avgC:null}
-  else{avgC=rev>0?cont/rev:0;sales=rev;profit=rev>0?cont-fijo:null;be=avgC>0?fijo/avgC:null}
-  var realNet=(sales>0&&avgC>0)?avgC-fijo/sales:null;
-  var h='<div class="kv">'+
-   '<div><small>De cada $100 que vendés, quedan para costos fijos y ganancia</small><b>'+money(avgC*100)+'</b></div>'+
-   '<div><small>Ventas mínimas del mes para cubrir tus costos fijos</small><b>'+(be==null?'—':money(be))+'</b></div>'+
-   '<div><small>Lo que pensás vender por mes</small><b>'+(sales>0?money(sales):'—')+'</b></div>'+
-   '<div><small>Ganancia estimada del mes</small><b class="'+(profit==null?'':profit>=0?'ok':'bad')+'">'+(profit==null?'—':(profit>=0?'✓ ':'✕ ')+money(profit))+'</b></div></div>';
-  if(realNet!=null)h+='<p class="hint" style="color:var(--fg)">Con tus precios de hoy, tu <b>margen real</b> promedio es <b class="'+(realNet>=0?'ok':'bad')+'">'+pct1(realNet*100)+'</b> sobre el precio de venta'+(realNet>0?'. Es el margen que podés cargar en el Paso 2 para que la calculadora te devuelva tus precios actuales.':'. Con esos precios y esos costos fijos no estás ganando.')+'</p>';
-  if(be!=null&&sales>0&&be>sales)h+='<p class="warn"><b>Ojo:</b> para cubrir tus costos fijos tendrías que vender '+money(be)+' por mes y cargaste '+money(sales)+'. Revisá si las ventas estimadas y los costos fijos son los reales: si el negocio funciona, alguno de los dos está mal cargado.</p>';
-  if(bad)h+='<p class="hint"><b class="bad">'+bad+'</b> de tus '+n+' productos con precio te hacen perder plata (el margen real es negativo).</p>';
-  if(realNet!=null&&realNet>0)h+='<div class="tools"><button class="btn sm" type="button" id="usemarg">Usar este margen en mis rubros</button><span class="hint" id="usemsg" role="status"></span></div>';
-  sm.innerHTML=h;
-}
 function cambiarMM(modo){
   var nuevo=modo==='recargo'?'recargo':'margen';if((S.mm||'margen')===nuevo)return;
   var R=calc(),fp=R.ven?R.fp:0,fu=R.ven?0:R.fu;
@@ -894,12 +914,31 @@ function cambiarMM(modo){
   S.cats.forEach(function(x){cv(x,false)});S.prods.forEach(function(x){cv(x,true)});
   S.mm=nuevo;touch();renderCats();renderList();refresh();save();
 }
+/* Carga en cada rubro el porcentaje que hoy dejan sus valores al público */
+function porcentajeDeHoy(){
+  var por={},n=0,k=mk();
+  S.prods.forEach(function(p){var o=rv(p);if(!o||!(o.c>0))return;var g=por[catOf(p).id]=por[catOf(p).id]||{s:0,n:0};g.s+=k==='k'?o.gain/o.c:o.net;g.n++});
+  S.cats.forEach(function(c){var g=por[c.id];if(g){var m=Math.round(g.s/g.n*1000)/10;if(m>0){c[k]=String(m).replace('.',',');n++}}});
+  return n;
+}
 function usarMargenReal(){
-  var R=R0,por={},n=0;
-  S.prods.forEach(function(p){var o=rv(p);if(!o)return;var k=catOf(p).id;(por[k]=por[k]||{s:0,n:0});por[k].s+=o.net;por[k].n++});
-  S.cats.forEach(function(c){var g=por[c.id];if(g&&g.n){var m=Math.round(g.s/g.n*1000)/10;if(m>0){c.m=String(m).replace('.',',');n++}}});
+  var n=porcentajeDeHoy();
   touch();renderCats();renderList();refresh();save();
-  $('usemsg').textContent=n?('Listo: cargué el margen real en '+n+' rubros.'):'No hay margen positivo para cargar.';
+  $('usemsg').textContent=n?'Listo: lo cargué en '+n+(n===1?' rubro.':' rubros.'):'Tus valores de hoy no dejan un porcentaje para cargar.';
+}
+function cambiarDesde(d){
+  if(d===(pub()?'publico':'porcentaje'))return;
+  if(d==='publico'){ /* los que no tenían valor al público toman el precio que ya estaba calculado */
+    var R=calc();S.prods.forEach(function(p){var o=R.byId[p.id];if(!(num(p.ref)>0)&&o.ok)p.ref=fv(Math.round(o.pf*100)/100)});
+  }else if(!S.cats.concat(S.prods).some(function(x){return has(x[mk()])}))porcentajeDeHoy();
+  S.desde=d;touch();R0=calc();renderCats();renderList();refresh();save();
+}
+/* En la PC cada paso es una pantalla: primero se abre la que corresponde */
+function irA(id){
+  var e=$(id);if(!e)return;
+  var v=e.closest('.vista'),i=[].indexOf.call(document.querySelectorAll('.vista'),v),b=$('cuenta').children[i];if(b)b.click();
+  var d=e.closest('details');if(d)d.open=true;
+  e.scrollIntoView({block:'center'});e.focus({preventScroll:true});
 }
 
 /* ---------- eventos ---------- */
@@ -907,7 +946,7 @@ var dt;function later(){clearTimeout(dt);dt=setTimeout(save,250)}
 function touch(){if(S.ejemplo){S.ejemplo=false;renderBar()}}
 document.addEventListener('input',function(e){
   var t=e.target;
-  if(t.id==='qs'){QS=t.value;SHOWN=PAGE;SHOWN2=PAGE;OPEN=null;renderList();return}
+  if(t.id==='qs'){QS=t.value;SHOWN=PAGE;OPEN=null;renderList();return}
   if(t.dataset.f){S.fijos[+t.dataset.i][t.dataset.f]=t.value}
   else if(t.dataset.ck){var c=catById(t.dataset.cid);if(!c)return;c[t.dataset.ck]=t.value}
   else if(t.dataset.p&&t.dataset.id){
@@ -916,7 +955,9 @@ document.addEventListener('input',function(e){
     if(t.dataset.p==='n'){var rr=document.querySelector('[data-rid="'+p.id+'"] .rn');if(rr)rr.textContent=t.value||'Producto sin nombre'}
     if(t.dataset.p==='cat'){touch();renderList();refresh();save();return}
   }
-  else if(t.id==='ventas'){S.ventas=t.value}
+  else if(t.dataset.gen){S.cats.forEach(function(c){c[t.dataset.gen]=t.value})}
+  else if(t.id==='ventas'){S.fact=t.value;S.ventas=num(S.fact)/(num(S.meses)||1)||''}
+  else if(t.id==='dias'){S.dias=t.value}
   else if(t.id==='aum'){S.aum=t.value}
   else if(t.id==='esc'){S.esc=t.value}
   else return;
@@ -925,6 +966,9 @@ document.addEventListener('input',function(e){
 document.addEventListener('change',function(e){
   var t=e.target;
   if(t.id==='round'){S.round=t.value;touch();refresh();save()}
+  else if(t.id==='meses'){S.meses=t.value;S.ventas=num(S.fact)/(num(S.meses)||1)||'';touch();refresh();save()}
+  else if(t.dataset.gen){renderCats()}
+  else if(t.id==='dias'){t.value=diasMes()}
   else if(t.dataset.ck==='n'){renderChips();renderCats();renderList();save()}
   else if(t.id==='impfile'&&t.files&&t.files[0]){var fr=new FileReader();fr.onload=function(){$('imptxt').value=String(fr.result||'')};fr.readAsText(t.files[0])}
 });
@@ -932,7 +976,7 @@ document.addEventListener('focusout',function(e){
   var t=e.target,o,key;
   if(t.dataset.f==='v'){o=S.fijos[+t.dataset.i];key='v'}
   else if(t.dataset.p&&/^(c|o|ref|q|L)$/.test(t.dataset.p)){o=prodById(t.dataset.id);key=t.dataset.p}
-  else if(t.id==='ventas'){o=S;key='ventas'}
+  else if(t.id==='ventas'){o=S;key='fact'}
   else return;
   if(!o)return;
   var v=num(o[key]);if(v>0){var f=nfi.format(v);o[key]=f;t.value=f;save()}
@@ -942,7 +986,10 @@ document.addEventListener('click',function(e){
   var t=e.target.closest('button');if(!t)return;
   var d=t.dataset;
   if(d.ex){loadEx(d.ex)}
-  else if(d.modo){S.modo=d.modo;touch();renderList();refresh();save()}
+  else if(t.id==='veravz'){var ab=$('avz').classList.toggle('abierta');t.setAttribute('aria-expanded',ab);t.textContent=ab?'Ocultar opciones':'Ver opciones'}
+  else if(d.ira){irA(d.ira)}
+  else if(d.desde){cambiarDesde(d.desde)}
+  else if(d.modo){S.modo=d.modo;touch();R0=calc();renderList();refresh();save()}
   else if(d.delf!=null){S.fijos.splice(+d.delf,1);touch();renderFijos();refresh();save()}
   else if(t.id==='addfijo'){S.fijos.push({n:'',v:''});touch();renderFijos();refresh();save();var l=$('fn'+(S.fijos.length-1));if(l)l.focus()}
   else if(t.id==='addcat'){S.cats.push({id:uid(),n:'',m:S.cats[0]?S.cats[0].m:'',k:S.cats[0]?S.cats[0].k:'',com:S.cats[0]?S.cats[0].com:'',imp:S.cats[0]?S.cats[0].imp:''});touch();renderCats();renderList();refresh();save();var cn=$('cn'+S.cats[S.cats.length-1].id);if(cn)cn.focus()}
@@ -958,9 +1005,8 @@ document.addEventListener('click',function(e){
   else if(d.open){OPEN=OPEN===d.open?null:d.open;renderList();if(OPEN){var ed=document.querySelector('[data-ed="'+OPEN+'"]');if(ed&&ed.scrollIntoView)ed.scrollIntoView({block:'nearest'})}}
   else if(d.close){OPEN=null;renderList()}
   else if(t.id==='more'){SHOWN+=PAGE;renderList()}
-  else if(t.id==='rvmore'){SHOWN2+=PAGE;renderRev()}
   else if(d.mm){cambiarMM(d.mm)}
-  else if(d.ri!==undefined){S.ri=d.ri==='1';touch();renderCats();renderList();refresh();save()}
+  else if(d.ri!==undefined){S.ri=d.ri==='1';touch();R0=calc();renderCats();renderList();refresh();save()}
   else if(t.id==='usemarg'){usarMargenReal()}
   else if(t.id==='addprod'){
     var cid=(FIL!=='todos'&&catById(FIL))?FIL:S.cats[0].id;
@@ -974,7 +1020,7 @@ document.addEventListener('click',function(e){
   else if(d.delp){S.prods=S.prods.filter(function(p){return p.id!==d.delp});OPEN=null;renderList();refresh();save()}
   else if(t.id==='btnimp'){$('imp').hidden=!$('imp').hidden}
   else if(t.id==='impno'){$('imp').hidden=true}
-  else if(t.id==='imphead'){copyText('Producto\tRubro\tCosto\tOtros costos\tUnidades por mes\tCantidad comprada',$('impmsg'),'Encabezado copiado. Pegalo en la primera fila de tu planilla.')}
+  else if(t.id==='imphead'){copyText('Producto\tRubro\tCosto\tValor al público\tOtros costos\tUnidades por mes\tCantidad comprada',$('impmsg'),'Encabezado copiado. Pegalo en la primera fila de tu planilla.')}
   else if(t.id==='impgo'){importar()}
   else if(t.id==='impundo'){deshacerImport()}
   else if(t.id==='copyprompt'){copyText('Te paso la foto de una factura de un proveedor. Extraé cada producto y devolvelo SOLO como tabla separada por tabulaciones, sin encabezado, sin numeración y sin texto extra.\n\nREGLA CLAVE: un producto por línea. Cada producto va en su propia línea nueva (salto de línea al final de cada producto). Nunca pongas dos productos en la misma línea ni todo seguido. Si en la foto hay 35 productos, tu respuesta tiene que tener exactamente 35 líneas.\n\nCada línea tiene exactamente 6 columnas separadas por tabulación, en este orden: Producto, Rubro, Costo, Otros costos, Unidades por mes, Cantidad comprada. Si una columna no figura, dejala vacía pero mantené las tabulaciones (siempre 5 tabulaciones por línea).\n\nCosto: el precio por la misma unidad en que se factura, SIN IVA si la factura lo discrimina, con números sin el signo $ ni separador de miles (decimales con coma). Cantidad comprada: la cantidad que figura en la factura para ese producto (unidades, litros o kilos), solo el número. Dejá siempre vacías las columnas Rubro, Otros costos y Unidades por mes, salvo que figuren. No inventes datos: si algo no se lee bien, dejá la celda vacía.\n\nDevolvé la tabla dentro de un bloque de código para que se conserven los saltos de línea. Antes de responder, contá las líneas y verificá que coincidan con la cantidad de productos de la factura.',$('promptmsg'),'Texto copiado. Pegalo en tu IA junto con la foto.')}
@@ -993,6 +1039,15 @@ function deshacerImport(){
   OPEN=null;renderCats();renderList();refresh();save();
   $('impundo').hidden=true;$('impmsg').textContent='Listo: volvió a como estaba antes de importar ('+S.prods.length+' productos).';
 }
+/* Si la primera fila tiene títulos, cada columna se reconoce por su nombre */
+function encabezado(f){
+  var m=[['n',/producto|nombre|descrip|articulo/],['cat',/rubro|categor/],['o',/otros/],['c',/costo|cuesta/],['ref',/precio|publico/],['q',/unidades/],['L',/cantidad/]],r={};
+  f.forEach(function(t,i){
+    t=String(t).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+    for(var j=0;j<m.length;j++)if(m[j][1].test(t)){if(!(m[j][0] in r))r[m[j][0]]=i;break}
+  });
+  return 'n' in r&&'c' in r&&!f.some(looksNum)?r:null;
+}
 function importar(){
   var txt=$('imptxt').value,msg=$('impmsg');
   var lines=txt.split(/\r?\n/).map(function(l){return l.replace(/\s+$/,'')}).filter(function(l){return l.trim()});
@@ -1002,15 +1057,20 @@ function importar(){
   var junto=0;
   /* La IA a veces manda todo en una sola línea: si son 5 columnas por producto, lo separo de a 5. */
   if(rows.length===1&&sep==='\t'&&rows[0].length>=10){var fl=rows[0],w=(fl.length%6===0||fl.length%6>=4)?6:((fl.length%5===0||fl.length%5>=3)?5:0);if(w){while(fl.length%w)fl.push('');rows=[];for(var k=0;k<fl.length;k+=w)rows.push(fl.slice(k,k+w));junto=w}}
-  var out=[],skipped=0;
+  var out=[],skipped=0,cab=encabezado(rows[0]);if(cab)rows.shift();
   rows.forEach(function(c,i){
-    var n=c[0],cat='',cost,oth='',un='',lot='';
+    var n=c[0],cat='',cost,oth='',un='',lot='',ref='';
+    if(cab){
+      var v=function(k){return k in cab?c[cab[k]]||'':''};
+      if(!v('n')||!looksNum(v('c'))){skipped++;return}
+      out.push({n:v('n'),cat:v('cat'),c:v('c'),o:v('o'),q:v('q'),L:v('L'),ref:v('ref')});return;
+    }
     if(c.length<2){skipped++;return}
-    if(looksNum(c[1])){cost=c[1];oth=c[2]||'';un=c[3]||'';lot=c[4]||''}
+    if(looksNum(c[1])){cost=c[1];oth=c[2]||'';un=c[3]||'';lot=c[4]||'';if(c.length===3&&num(oth)>=num(cost)){ref=oth;oth=''}} /* producto, costo y valor al público, sin encabezado */
     else{cat=c[1];cost=c[2];oth=c[3]||'';un=c[4]||'';lot=c[5]||''}
     if(i===0&&!looksNum(cost)){return}
     if(!n||!looksNum(cost)){skipped++;return}
-    out.push({n:n,cat:cat,c:cost,o:oth,q:un,L:lot});
+    out.push({n:n,cat:cat,c:cost,o:oth,q:un,L:lot,ref:ref});
   });
   if(!out.length){msg.textContent='No encontré productos con costo. Revisá el orden de las columnas.';return}
   var nuevas=0,actualizados=0;
@@ -1022,43 +1082,44 @@ function importar(){
       if(!cat){var b=S.cats[0];cat={id:uid(),n:x.cat,m:b.m,k:b.k,com:b.com,imp:b.imp};S.cats.push(cat);nuevas++}}
     else cat=S.cats[0];
     var igual=null;S.prods.forEach(function(q){if(String(q.n).trim().toLowerCase()===x.n.trim().toLowerCase())igual=q});
-    if(igual){igual.c=fv(x.c);if(has(x.o))igual.o=fv(x.o);if(has(x.q))igual.q=fv(x.q);if(has(x.L))igual.L=fv(x.L);actualizados++}
-    else S.prods.push(P(x.n,cat.id,fv(x.c),has(x.o)?fv(x.o):'',has(x.q)?fv(x.q):'',has(x.L)?fv(x.L):''));
+    if(igual){igual.c=fv(x.c);if(has(x.o))igual.o=fv(x.o);if(has(x.q))igual.q=fv(x.q);if(has(x.L))igual.L=fv(x.L);if(num(x.ref)>0)igual.ref=fv(x.ref);actualizados++}
+    else S.prods.push(P(x.n,cat.id,fv(x.c),has(x.o)?fv(x.o):'',has(x.q)?fv(x.q):'',has(x.L)?fv(x.L):'',num(x.ref)>0?fv(x.ref):''));
   });
   touch();FIL='todos';QS='';$('qs').value='';SHOWN=PAGE;OPEN=null;
   renderCats();renderList();refresh();save();
   $('imptxt').value='';$('impundo').hidden=false;
-  msg.textContent=(junto?'Venía todo en una sola línea: lo separé de a '+junto+' columnas por producto. ':'')+'Listo: '+(out.length-actualizados)+' productos nuevos'+(actualizados?' y '+actualizados+' ya cargados con el costo actualizado (no se duplican)':'')+'. Ahora tenés '+S.prods.length+' en total'+(nuevas?' y creé '+nuevas+' rubros nuevos':'')+(skipped?' ('+skipped+' filas sin costo, salteadas)':'')+'. Revisá el margen de cada rubro.';
+  msg.textContent=(junto?'Venía todo en una sola línea: lo separé de a '+junto+' columnas por producto. ':'')+'Listo: '+(out.length-actualizados)+' productos nuevos'+(actualizados?' y '+actualizados+' ya cargados con el costo actualizado (no se duplican)':'')+'. Ahora tenés '+S.prods.length+' en total'+(nuevas?' y creé '+nuevas+' rubros nuevos':'')+(skipped?' ('+skipped+' filas sin costo, salteadas)':'')+'.'+(pub()&&S.prods.some(function(p){return !(num(p.ref)>0)})?' Ahora poné el valor al público de los que faltan.':'');
 }
 /* ---------- aumento masivo ---------- */
 function aplicarAumento(){
   var a=num(S.aum),msg=$('aummsg');
   if(a<=0){msg.textContent='Poné primero el porcentaje de aumento.';return}
   var sc=$('aumscope').value,btn=$('aumgo');
-  if(!armAum){armAum=true;btn.textContent='Tocá de nuevo para aplicar';clearTimeout(armAumT);armAumT=setTimeout(function(){armAum=false;btn.textContent='Subir el costo de esos productos'},4000);return}
-  armAum=false;clearTimeout(armAumT);btn.textContent='Subir el costo de esos productos';
+  if(!armAum){armAum=true;btn.textContent='Tocá de nuevo para aplicar';clearTimeout(armAumT);armAumT=setTimeout(function(){armAum=false;btn.textContent=TXTAUM()},4000);return}
+  armAum=false;clearTimeout(armAumT);btn.textContent=TXTAUM();
   var n=0;
   S.prods.forEach(function(p){
     if(sc!=='todos'&&catOf(p).id!==sc)return;
-    ['c','o'].forEach(function(k){var v=num(p[k]);if(v>0)p[k]=nfi.format(Math.round(v*(1+a/100)*100)/100)});n++;
+    ['c','o'].forEach(function(k){var v=num(p[k]);if(v>0)p[k]=nfi.format(Math.round(v*(1+a/100)*100)/100)});
+    if(pub()&&num(p.ref)>0)p.ref=nfi.format(Math.round(rup(num(p.ref)*(1+a/100),num(S.round))*100)/100);n++;
   });
   touch();renderList();refresh();save();
-  msg.textContent='Listo: subí el costo de '+n+' productos un '+pct1(a)+'.';
+  msg.textContent='Listo: '+n+' productos con '+pct1(a)+' de aumento.';
 }
 /* ---------- copiar ---------- */
+/* DOMino Caja lee «Costos fijos por mes:» del resumen y los títulos Producto, Rubro, Costo y Precio de la lista: no cambiarlos. */
 function resumen(){
   var R=calc(),L=['DOMino Ganancias · resumen',''];
   L.push('Rubros: '+S.cats.map(function(c){return c.n+' ('+(R.cat[c.id]?R.cat[c.id].n:0)+')'}).join(', '));
   L.push('Costos fijos por mes: '+money(R.F));
-  L.push((R.ven?'Ventas estimadas por mes: ':'Ingresos por mes: ')+money(R.rev));
-  L.push('Te queda por mes: '+money(R.profit));
-  if(R.be!=null&&R.F>0)L.push('Punto de equilibrio: '+(R.ven?money(R.be)+' por mes':nf0.format(Math.ceil(R.be))+' unidades por mes'));
+  if(R.rev>0){L.push('Ventas por mes: '+money(R.rev));if(R.nok)L.push((R.profit>=0?'Te queda por mes: ':'Falta por mes para cubrir los gastos: ')+money(Math.abs(R.profit)))}
+  if(R.be!=null&&R.F>0&&R.nok)L.push('Para cubrir los gastos: vender '+(R.ven?money(R.be):nf0.format(Math.ceil(R.be))+' unidades')+' por mes');
   L.push('');L.push('Hecho con DOMino Ganancias · The DOM Studio Web · https://thedomstudioweb.github.io/');
   return L.join('\n');
 }
 function lista(){
-  var R=calc(),L=['Producto\tRubro\tCosto\tPrecio sugerido\tGanancia por unidad'];
-  S.prods.forEach(function(p){var o=R.byId[p.id];L.push([p.n||'',catOf(p).n,Math.round((cst(p))*100)/100,o&&o.ok?o.pf:'',o&&o.ok?Math.round(o.gain*100)/100:''].join('\t'))});
+  var R=calc(),L=['Producto\tRubro\tCosto\tPrecio (valor al público)\tGanancia por unidad'];
+  S.prods.forEach(function(p){var o=R.byId[p.id];L.push([p.n||'',catOf(p).n,Math.round((cst(p))*100)/100,o&&o.ok?o.pf:'',o&&o.ok&&R.sabe?Math.round(o.gain*100)/100:''].join('\t'))});
   return L.join('\n');
 }
 function copyText(txt,msgEl,okMsg){
