@@ -311,7 +311,7 @@
   "bajada": "Equipos de venta",
   "gondola": "centros",
   "icono": "ciudad/iconos/hub.svg",
-  "url": "https://thedomstudioweb.github.io/hub-comercial-demo/",
+  "url": "https://hub-comercial-neutro.web.app/",
   "modelo": "centro",
   "precio": "Precio según su negocio",
   "descripcion": "Un tablero para que cada consulta avance por el embudo: a quién llamar hoy, entrevistas, contratos y números del equipo desde el celular.",
@@ -320,7 +320,7 @@
    "A quién llamar hoy",
    "Entrevistas, contratos e informes"
   ],
-  "aviso": "Para entrar a la demo: usuario «Andrea Gerencia» y clave «demo».",
+  "aviso": "Se entra sin clave: toque «Entrar a la demo» y elija desde qué puesto mirarla. Todo es inventado y se borra cada noche.",
   "tipo": "web"
  },
  {
